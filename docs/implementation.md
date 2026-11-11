@@ -141,7 +141,7 @@ Causal consistency rules (logged as `timeline_adjustments`):
   - Continuous sounds (roll/whoosh/footstep) attach to the start of their linked action.
   - Physical contacts the planner forgot get *derived* sounds.
   - A bug where a continuous sound "stole" a contact anchor was found in Test 1 and fixed: contact sounds are processed first, and types must be compatible.
-- **Synthesis:** numpy (impact = pitch-dropping sine + noise click; bounce, thud, whoosh, footstep, roll rumble). 48 kHz mono, licence: generated in this project. Optional dialogue uses the local macOS `say` TTS (no network, no cost); the planner produced no dialogue for the test prompts, so it is implemented but not exercised.
+- **Synthesis:** numpy (impact = pitch-dropping sine + noise click; bounce, thud, whoosh, footstep, roll rumble, and an engine hum that revs up over, and lasts for, its linked action). 48 kHz mono, licence: generated in this project. Optional dialogue uses the local macOS `say` TTS (no network, no cost); the planner produced no dialogue for the test prompts, so it is implemented but not exercised.
 - The WAV length is exactly `n_frames / fps`; FFmpeg muxes with `-t duration`.
 
 ## 10. Verification (`src/agents/verification.py`)
