@@ -56,3 +56,18 @@ Figures referenced are in `docs/evidence/`. Each number here comes from
 10. **Conclusion and remaining-work timeline**
     - The MVP runs end to end with verifiable outputs. The original scope is **not** complete; see the 5-week plan in progress_report §5.
     - Questions for the advisor: acceptance of the API-based models, and the rigging-model priority.
+
+## Alignment with the approved proposal (deck as published)
+
+| Proposal section | Deck slide |
+|---|---|
+| Title and §3 Background (consistency, controllability, agentic engineering) | 1 Cover, 2 Motivation |
+| References [1]–[9] (+ Holodeck, 3D-GPT as added related work) | 3 Related work |
+| Positioning against SceneCraft [2] | 4 Different goal from SceneCraft |
+| §4 Objectives (a)–(e) | 5 Objectives (e marked open: cloud-API build) |
+| §5 Scope (a)–(f) and out-of-scope list | 6 Scope |
+| §3 Specification · harnessing · verification · control | 7 Architecture |
+| Figure 1 pipeline stages | 8–9 Workflow diagrams |
+| §5 Structured intermediate specification | 10 Scene planning |
+| §5 Verification levels 1–5 | 16 Verification levels |
+| §6 Expected benefits (a)–(h) | 20 Roadmap speaker notes (b, c, d, f, g, h demonstrated; a, e not established) |
