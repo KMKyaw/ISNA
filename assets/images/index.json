@@ -1,0 +1,130 @@
+{
+  "4e7623801d916bcd": {
+    "object": "red_ball",
+    "description": "shiny red rubber ball, smooth surface",
+    "prompt": "A single shiny red rubber ball, smooth surface, one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+    "model": "gpt-image-1-mini",
+    "quality": "medium",
+    "size": "1024x1024",
+    "key": "4e7623801d916bcd",
+    "image": "/Users/kaungmyatkyaw/ISNA/assets/images/red_ball_4e7623801d916bcd/raw.png",
+    "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/red_ball_4e7623801d916bcd/rgba.png",
+    "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/red_ball_4e7623801d916bcd/triposr_input.png",
+    "alpha_method": "api_transparency",
+    "foreground_fraction": 0.3885,
+    "api_info": {
+      "transparent_requested": true,
+      "usage": {
+        "input_tokens": 75,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 75
+        },
+        "output_tokens": 1056,
+        "total_tokens": 1131,
+        "output_tokens_details": {
+          "image_tokens": 1056,
+          "text_tokens": 0
+        }
+      }
+    },
+    "seconds": 15.68,
+    "created": "2026-11-11 11:09:51"
+  },
+  "50349ae4113b4d30": {
+    "object": "robot",
+    "description": "humanoid bipedal robot with exposed joints, metallic body, about human size",
+    "prompt": "A single humanoid bipedal robot with exposed joints, metallic body, about human size, standing upright in a neutral pose with both legs and arms clearly visible, one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+    "model": "gpt-image-1-mini",
+    "quality": "medium",
+    "size": "1024x1024",
+    "key": "50349ae4113b4d30",
+    "image": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_50349ae4113b4d30/raw.png",
+    "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_50349ae4113b4d30/rgba.png",
+    "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_50349ae4113b4d30/triposr_input.png",
+    "alpha_method": "api_transparency",
+    "foreground_fraction": 0.1954,
+    "api_info": {
+      "transparent_requested": true,
+      "usage": {
+        "input_tokens": 98,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 98
+        },
+        "output_tokens": 1056,
+        "total_tokens": 1154,
+        "output_tokens_details": {
+          "image_tokens": 1056,
+          "text_tokens": 0
+        }
+      }
+    },
+    "seconds": 13.59,
+    "created": "2026-11-11 11:10:05"
+  },
+  "006914230d6c3f2a": {
+    "object": "wooden_chair",
+    "description": "A classic wooden dining chair with a slatted back, warm medium-brown varnished wood, slightly worn edges.",
+    "prompt": "A single A classic wooden dining chair with a slatted back, warm medium-brown varnished wood, slightly worn edges., one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+    "model": "gpt-image-1-mini",
+    "quality": "medium",
+    "size": "1024x1024",
+    "key": "006914230d6c3f2a",
+    "image": "/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/raw.png",
+    "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/rgba.png",
+    "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/triposr_input.png",
+    "alpha_method": "api_transparency",
+    "foreground_fraction": 0.2604,
+    "api_info": {
+      "transparent_requested": true,
+      "usage": {
+        "input_tokens": 90,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 90
+        },
+        "output_tokens": 1056,
+        "total_tokens": 1146,
+        "output_tokens_details": {
+          "image_tokens": 1056,
+          "text_tokens": 0
+        }
+      }
+    },
+    "seconds": 14.37,
+    "created": "2026-11-11 11:10:19"
+  },
+  "a8389ec386ca5cb8": {
+    "object": "round_table",
+    "description": "A small round wooden table with a smooth top and a single central pedestal base, matching warm brown wood tones.",
+    "prompt": "A single A small round wooden table with a smooth top and a single central pedestal base, matching warm brown wood tones., one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+    "model": "gpt-image-1-mini",
+    "quality": "medium",
+    "size": "1024x1024",
+    "key": "a8389ec386ca5cb8",
+    "image": "/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/raw.png",
+    "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/rgba.png",
+    "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/triposr_input.png",
+    "alpha_method": "api_transparency",
+    "foreground_fraction": 0.3039,
+    "api_info": {
+      "transparent_requested": true,
+      "usage": {
+        "input_tokens": 89,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 89
+        },
+        "output_tokens": 1056,
+        "total_tokens": 1145,
+        "output_tokens_details": {
+          "image_tokens": 1056,
+          "text_tokens": 0
+        }
+      }
+    },
+    "seconds": 12.21,
+    "created": "2026-11-11 11:10:31"
+  }
+}

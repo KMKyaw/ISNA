@@ -1,0 +1,77 @@
+{
+  "started": "2026-11-11 04:13:04",
+  "stages": [
+    {
+      "stage": "env",
+      "t": 6.31,
+      "gpu": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+      "internet": true
+    },
+    {
+      "stage": "manifest",
+      "t": 6.56,
+      "job_id": "20261111-111240-15720c",
+      "n_items": 4
+    },
+    {
+      "stage": "pip",
+      "t": 13.69,
+      "rc": 0
+    },
+    {
+      "stage": "code",
+      "t": 25.01,
+      "commit": "107cefdc244c39106fa830359024f6a2f1c78871"
+    },
+    {
+      "stage": "worker",
+      "t": 61.24,
+      "attempt": 1,
+      "rc": 1,
+      "seconds": 36.2
+    },
+    {
+      "stage": "pip_fallback",
+      "t": 104.58,
+      "pin": "transformers==4.44.2",
+      "rc": 1
+    },
+    {
+      "stage": "worker",
+      "t": 119.83,
+      "attempt": 2,
+      "rc": 1,
+      "seconds": 15.2
+    }
+  ],
+  "items": [],
+  "errors": [
+    "worker attempt 1 rc=1: ermediate.dense.bias\", \"image_tokenizer.model.encoder.layer.10.output.dense.weight\", \"image_tokenizer.model.encoder.layer.10.output.dense.bias\", \"image_tokenizer.model.encoder.layer.10.layernorm_before.weight\", \"image_tokenizer.model.encoder.layer.10.layernorm_before.bias\", \"image_tokenizer.model.encoder.layer.10.layernorm_after.weight\", \"image_tokenizer.model.encoder.layer.10.layernorm_after.bias\", \"image_tokenizer.model.encoder.layer.11.attention.attention.query.weight\", \"image_tokenizer.model.encoder.layer.11.attention.attention.query.bias\", \"image_tokenizer.model.encoder.layer.11.attention.attention.key.weight\", \"image_tokenizer.model.encoder.layer.11.attention.attention.key.bias\", \"image_tokenizer.model.encoder.layer.11.attention.attention.value.weight\", \"image_tokenizer.model.encoder.layer.11.attention.attention.value.bias\", \"image_tokenizer.model.encoder.layer.11.attention.output.dense.weight\", \"image_tokenizer.model.encoder.layer.11.attention.output.dense.bias\", \"image_tokenizer.model.encoder.layer.11.intermediate.dense.weight\", \"image_tokenizer.model.encoder.layer.11.intermediate.dense.bias\", \"image_tokenizer.model.encoder.layer.11.output.dense.weight\", \"image_tokenizer.model.encoder.layer.11.output.dense.bias\", \"image_tokenizer.model.encoder.layer.11.layernorm_before.weight\", \"image_tokenizer.model.encoder.layer.11.layernorm_before.bias\", \"image_tokenizer.model.encoder.layer.11.layernorm_after.weight\", \"image_tokenizer.model.encoder.layer.11.layernorm_after.bias\". \n",
+    "worker attempt 2 rc=1: ermediate.dense.bias\", \"image_tokenizer.model.encoder.layer.10.output.dense.weight\", \"image_tokenizer.model.encoder.layer.10.output.dense.bias\", \"image_tokenizer.model.encoder.layer.10.layernorm_before.weight\", \"image_tokenizer.model.encoder.layer.10.layernorm_before.bias\", \"image_tokenizer.model.encoder.layer.10.layernorm_after.weight\", \"image_tokenizer.model.encoder.layer.10.layernorm_after.bias\", \"image_tokenizer.model.encoder.layer.11.attention.attention.query.weight\", \"image_tokenizer.model.encoder.layer.11.attention.attention.query.bias\", \"image_tokenizer.model.encoder.layer.11.attention.attention.key.weight\", \"image_tokenizer.model.encoder.layer.11.attention.attention.key.bias\", \"image_tokenizer.model.encoder.layer.11.attention.attention.value.weight\", \"image_tokenizer.model.encoder.layer.11.attention.attention.value.bias\", \"image_tokenizer.model.encoder.layer.11.attention.output.dense.weight\", \"image_tokenizer.model.encoder.layer.11.attention.output.dense.bias\", \"image_tokenizer.model.encoder.layer.11.intermediate.dense.weight\", \"image_tokenizer.model.encoder.layer.11.intermediate.dense.bias\", \"image_tokenizer.model.encoder.layer.11.output.dense.weight\", \"image_tokenizer.model.encoder.layer.11.output.dense.bias\", \"image_tokenizer.model.encoder.layer.11.layernorm_before.weight\", \"image_tokenizer.model.encoder.layer.11.layernorm_before.bias\", \"image_tokenizer.model.encoder.layer.11.layernorm_after.weight\", \"image_tokenizer.model.encoder.layer.11.layernorm_after.bias\". \n"
+  ],
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "gpu": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "internet": true,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "torch_arch_list": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "manifest_path": "/kaggle/input/datasets/kaungmyatkyaw/agentic3d-recon-inputs/job_manifest.json",
+  "job_id": "20261111-111240-15720c",
+  "triposr_commit": "107cefdc244c39106fa830359024f6a2f1c78871",
+  "transformers": "5.20.2",
+  "transformers_fallback": "transformers==4.44.2",
+  "success": false,
+  "total_seconds": 119.83
+}

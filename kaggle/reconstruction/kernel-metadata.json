@@ -1,0 +1,17 @@
+{
+  "id": "kaungmyatkyaw/agentic3d-triposr-recon",
+  "title": "agentic3d-triposr-recon",
+  "code_file": "reconstruct.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kaungmyatkyaw/agentic3d-recon-inputs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

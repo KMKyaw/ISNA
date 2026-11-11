@@ -96,6 +96,7 @@ class _ObjState:
 
 KICK_CONTACT_FRAC = 0.5
 DEFAULT_ROLL_TIME = 2.5
+MIN_KICK_S = 0.6
 
 
 def _radius(dims) -> float:
@@ -105,6 +106,12 @@ def _radius(dims) -> float:
 def plan_actions(spec: SceneSpec, tl: Timeline) -> list[Action]:
     """Copy of the actions with kick->target-motion consistency enforced."""
     acts = [a.model_copy() for a in spec.actions]
+    for k in [a for a in acts if a.type == ActionType.kick]:
+        if k.end_time - k.start_time < MIN_KICK_S:
+            old = k.end_time
+            k.end_time = min(spec.duration_seconds, k.start_time + MIN_KICK_S)
+            tl.adjustments.append(f"{k.id}: kick lengthened {old - k.start_time:.2f}s -> "
+                                  f"{k.end_time - k.start_time:.2f}s (min readable kick duration)")
     for k in [a for a in acts if a.type == ActionType.kick]:
         contact = k.start_time + KICK_CONTACT_FRAC * (k.end_time - k.start_time)
         follow = [a for a in acts if a.actor == k.target and

@@ -1,0 +1,142 @@
+"""Unit tests for deterministic components (no network, no Blender)."""
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pytest
+from pydantic import ValidationError
+
+from src.agents.audio import AudioAgent, SR, synth
+from src.agents.layout import check_relation, solve_layout
+from src.agents.motion import build_timeline
+from src.agents.verification import detect_onsets, relation_on_bboxes
+from src.schemas.scene import RelationType, SceneSpec
+from src.utils.agent_base import Agent, RunLogger, ToolPermissionError
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def base(**kw):
+    d = {"scene_id": "t", "description": "d", "duration_seconds": 6, "fps": 24,
+         "objects": [{"id": "robot", "description": "robot", "category": "robot", "size_m": 1.2},
+                     {"id": "ball", "description": "ball", "category": "ball", "size_m": 0.3,
+                      "asset_type": "primitive", "primitive_fallback": "sphere"}]}
+    d.update(kw)
+    return d
+
+
+# ---------------------------------------------------------------- schema
+def test_rejects_unsupported_action():
+    with pytest.raises(ValidationError):
+        SceneSpec.model_validate(base(actions=[{"actor": "robot", "type": "fly", "start_time": 0, "end_time": 1}]))
+
+
+def test_rejects_unknown_reference_and_bad_time():
+    with pytest.raises(ValidationError):
+        SceneSpec.model_validate(base(relationships=[{"subject": "robot", "predicate": "left_of", "object": "cat"}]))
+    with pytest.raises(ValidationError):
+        SceneSpec.model_validate(base(actions=[{"actor": "robot", "type": "move", "start_time": 2, "end_time": 1}]))
+    with pytest.raises(ValidationError):
+        SceneSpec.model_validate(base(actions=[{"actor": "robot", "type": "kick", "start_time": 0, "end_time": 1}]))
+
+
+def test_rejects_code_like_ids():
+    with pytest.raises(ValidationError):
+        SceneSpec.model_validate(base(objects=[{"id": "__import__('os')", "description": "x"}]))
+
+
+def test_planner_specs_validate():
+    for f in sorted((ROOT / "outputs" / "m2_planner").glob("test*_spec.json")):
+        SceneSpec.model_validate_json(f.read_text())
+
+
+# ---------------------------------------------------------------- layout
+@pytest.mark.parametrize("pred", [p for p in RelationType])
+def test_layout_satisfies_each_relation(pred):
+    spec = SceneSpec.model_validate(base(relationships=[{"subject": "ball", "predicate": pred.value, "object": "robot"}]))
+    dims = {"robot": (0.6, 0.5, 1.2), "ball": (0.3, 0.3, 0.3)}
+    P = solve_layout(spec, dims)
+    ok, det = check_relation(P["ball"], pred, P["robot"])
+    assert ok, det
+
+
+def test_approach_gets_space():
+    spec = SceneSpec.model_validate(base(
+        relationships=[{"subject": "robot", "predicate": "near", "object": "ball"}],
+        actions=[{"actor": "robot", "type": "approach", "target": "ball", "start_time": 0, "end_time": 2}]))
+    P = solve_layout(spec, {"robot": (0.6, 0.5, 1.2), "ball": (0.3, 0.3, 0.3)})
+    assert math.dist(P["robot"].position[:2], P["ball"].position[:2]) >= 2.2
+
+
+# ---------------------------------------------------------------- motion
+def kick_spec():
+    return SceneSpec.model_validate(base(
+        relationships=[{"subject": "robot", "predicate": "left_of", "object": "ball"}],
+        actions=[{"id": "a0", "actor": "robot", "type": "approach", "target": "ball", "start_time": 0, "end_time": 2},
+                 {"id": "a1", "actor": "robot", "type": "kick", "target": "ball", "start_time": 2, "end_time": 2.2},
+                 {"id": "a2", "actor": "ball", "type": "roll", "start_time": 2.5, "end_time": 5}],
+        audio_events=[{"type": "impact", "time": 2.5, "linked_action": "a1"}]))
+
+
+def test_kick_contact_anchors_roll_and_sound():
+    spec = kick_spec()
+    dims = {"robot": (0.6, 0.5, 1.2), "ball": (0.3, 0.3, 0.3)}
+    P = solve_layout(spec, dims)
+    tl = build_timeline(spec, P, dims)
+    contact = [e for e in tl.events if e.type == "contact"][0]
+    assert abs(contact.time - 2.3) < 1e-6           # kick lengthened to 0.6 s, contact at midpoint
+    fr = tl.frames["ball"]
+    c = contact.frame
+    # ball static before contact, moving after
+    assert fr[c - 3]["location"][:2] == fr[0]["location"][:2]
+    assert math.dist(fr[-1]["location"][:2], fr[c]["location"][:2]) > 1.0
+    # robot ends approach touching the ball
+    rob_end = tl.frames["robot"][spec.t2f(2.0) - 1]["location"]
+    gap = abs(fr[0]["location"][0] - rob_end[0]) - 0.3 - 0.15
+    assert gap < 0.1
+    # sound anchored to the animation contact, not the planner time
+    ev = AudioAgent.anchor(AudioAgent.__new__(AudioAgent), spec, tl)
+    imp = [e for e in ev if e["type"] == "impact"][0]
+    assert imp["anchored_to"] == contact.id and abs(imp["time"] - 2.3) < 1e-6
+
+
+def test_roll_no_slip_and_stays_on_ground():
+    spec = SceneSpec.model_validate(base(actions=[{"actor": "ball", "type": "roll", "start_time": 0, "end_time": 3,
+                                                   "distance_m": 2.0, "direction": [1, 0]}]))
+    dims = {"robot": (0.6, 0.5, 1.2), "ball": (0.3, 0.3, 0.3)}
+    tl = build_timeline(spec, solve_layout(spec, dims), dims)
+    for f in tl.frames["ball"]:
+        assert abs(f["location"][2] - 0.0) < 0.31   # origin compensation keeps centre at r
+
+
+# ---------------------------------------------------------------- audio / verification
+def test_onset_detection_precision():
+    n = int(3 * SR)
+    x = np.zeros(n, np.float32)
+    rng = np.random.default_rng(0)
+    for t in (0.5, 1.75):
+        s = synth("impact", rng)
+        i = int(t * SR)
+        x[i:i + len(s)] += s[: n - i]
+    on = detect_onsets(x)
+    assert len(on) == 2 and all(abs(a - b) < 0.01 for a, b in zip(on, (0.5, 1.75)))
+
+
+def test_relation_on_measured_bboxes():
+    s = {"bbox_min": [-2, -0.2, 0], "bbox_max": [-1.6, 0.2, 0.4]}
+    o = {"bbox_min": [-0.5, -0.5, 0], "bbox_max": [0.5, 0.5, 1]}
+    assert relation_on_bboxes(RelationType.left_of, s, o)[0]
+    assert not relation_on_bboxes(RelationType.right_of, s, o)[0]
+
+
+# ---------------------------------------------------------------- harness
+def test_tool_permissions_enforced(tmp_path):
+    class A(Agent):
+        name = "a"
+        allowed_tools = frozenset({"ok"})
+
+        def run(self, p):
+            return self.tool("forbidden")
+    r = A(RunLogger(tmp_path / "l.jsonl"), {"ok": lambda: 1, "forbidden": lambda: 2}).execute({})
+    assert r.status == "failed" and any("permission" in e for e in r.errors) and r.attempts == 1

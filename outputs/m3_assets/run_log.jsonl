@@ -1,0 +1,14 @@
+{"ts": 1794370176.138, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1794370176.138, "agent": "asset_generation", "event": "tool_call", "tool": "billing_charge", "ok": true, "duration_s": 0.0}
+{"ts": 1794370191.572, "agent": "asset_generation", "event": "tool_call", "tool": "openai_image", "ok": true, "duration_s": 15.433}
+{"ts": 1794370191.823, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 15.685, "fallbacks": [], "errors": []}
+{"ts": 1794370191.824, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1794370191.825, "agent": "asset_generation", "event": "tool_call", "tool": "billing_charge", "ok": true, "duration_s": 0.001}
+{"ts": 1794370205.171, "agent": "asset_generation", "event": "tool_call", "tool": "openai_image", "ok": true, "duration_s": 13.346}
+{"ts": 1794370205.416, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 13.592, "fallbacks": [], "errors": []}
+{"ts": 1794370205.418, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1794370205.419, "agent": "asset_generation", "event": "tool_call", "tool": "billing_charge", "ok": true, "duration_s": 0.0}
+{"ts": 1794370219.56, "agent": "asset_generation", "event": "tool_call", "tool": "openai_image", "ok": true, "duration_s": 14.141}
+{"ts": 1794370219.787, "agent": "asset_generation", "event": "tool_call", "tool": "billing_charge", "ok": true, "duration_s": 0.0}
+{"ts": 1794370231.731, "agent": "asset_generation", "event": "tool_call", "tool": "openai_image", "ok": true, "duration_s": 11.945}
+{"ts": 1794370231.995, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 26.577, "fallbacks": [], "errors": []}

@@ -1,0 +1,19 @@
+{'quota_raw': 'resource  used   remaining  total   refreshAt            \n--------  -----  ---------  ------  -------------------  \nGPU       2.60h  27.40h     30.00h  2026-11-14T00:00:00  \nTPU       0.00h  20.00h     20.00h  2026-11-14T00:00:00', 'gpu_used_h': 2.6, 'gpu_remaining_h': 27.4, 'gpu_total_h': 30.0, 'auth_ok': True}
+[{'asset_id': 'red_ball_4e7623801d916bcd', 'path': '/Users/kaungmyatkyaw/ISNA/assets/images/red_ball_4e7623801d916bcd/triposr_input.png'}, {'asset_id': 'robot_50349ae4113b4d30', 'path': '/Users/kaungmyatkyaw/ISNA/assets/images/robot_50349ae4113b4d30/triposr_input.png'}, {'asset_id': 'wooden_chair_006914230d6c3f2a', 'path': '/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/triposr_input.png'}, {'asset_id': 'round_table_a8389ec386ca5cb8', 'path': '/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/triposr_input.png'}]
+[kaggle] staged job 20261111-111240-15720c with 4 images
+[kaggle] dataset create: kaungmyatkyaw/agentic3d-recon-inputs
+[kaggle] dataset ready
+[kaggle] kernel pushed (submission 1): Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/kaungmyatkyaw/agentic3d-triposr-recon
+[kaggle] status=running elapsed=1s
+[kaggle] status=running elapsed=33s
+[kaggle] status=running elapsed=64s
+[kaggle] status=running elapsed=95s
+[kaggle] status=running elapsed=126s
+[kaggle] status=complete elapsed=157s
+[kaggle] kernel pushed (submission 2): Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/kaungmyatkyaw/agentic3d-triposr-recon
+[kaggle] status=running elapsed=1s
+[kaggle] status=running elapsed=33s
+[kaggle] status=running elapsed=64s
+[kaggle] status=running elapsed=94s
+[kaggle] status=running elapsed=126s
+[kaggle] status=complete elapsed=157s

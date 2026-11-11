@@ -9,3 +9,8 @@ __pycache__/
 outputs/**/frames/
 assets/cache/
 kaggle/inputs_staging/
+assets/meshes/kaggle_jobs/*/TripoSR/
+assets/meshes/kaggle_jobs/*/tsr_worker.py
+kaggle/push_staging/
+outputs/openai_models.json
+scratch_*.py

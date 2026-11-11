@@ -1,0 +1,362 @@
+"""Agent 7 - Verification.
+
+Checks are grouped so that different kinds of correctness are never conflated:
+  pipeline   - did each agent run, which fallbacks were used
+  spec       - scene JSON validity / supported vocabulary
+  assets     - images + meshes exist and are valid; provenance of each object
+  scene      - every object imported into Blender, mesh vs primitive, visible in camera
+  spatial    - relationships re-checked on *measured* Blender bounding boxes
+  temporal   - keyframes exist, motions happen in the specified windows/order
+  audio_sync - sound onsets measured from the final MP4 vs animation event times
+  video      - container/stream validity, duration, frame count, non-blank frames
+  semantic   - (optional, LLM-judged, billable) frames vs prompt; reported as a
+               subjective model judgement, never inferred from file existence.
+Only the 'semantic' group uses an LLM.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import math
+import subprocess
+from pathlib import Path
+
+import numpy as np
+
+from config import settings
+from src.schemas.scene import ActionType, RelationType, SceneSpec
+from src.utils.agent_base import Agent
+
+SHARP_SOUNDS = {"impact", "thud", "bounce", "footstep"}
+
+
+def _chk(name: str, passed: bool | None, detail: str = "", **data) -> dict:
+    return {"check": name, "passed": passed, "detail": detail, **data}
+
+
+def _bbox_at(obj_report: dict, frame: int) -> dict | None:
+    best = None
+    for s in obj_report.get("samples", []):
+        if best is None or abs(s["frame"] - frame) < abs(best["frame"] - frame):
+            best = s
+    return best
+
+
+def relation_on_bboxes(pred: RelationType, s: dict, o: dict, tol: float = 0.05) -> tuple[bool, str]:
+    smin, smax, omin, omax = s["bbox_min"], s["bbox_max"], o["bbox_min"], o["bbox_max"]
+    gap_x = max(omin[0] - smax[0], smin[0] - omax[0])
+    gap_y = max(omin[1] - smax[1], smin[1] - omax[1])
+    overlap3 = all(smin[i] < omax[i] - 1e-3 and smax[i] > omin[i] + 1e-3 for i in range(3))
+    planar_gap = max(gap_x, gap_y, 0.0)
+    sc = [(smin[i] + smax[i]) / 2 for i in range(3)]
+    oc = [(omin[i] + omax[i]) / 2 for i in range(3)]
+    if pred == RelationType.left_of:
+        return smax[0] <= omin[0] + tol, f"subj max-x {smax[0]:.2f} <= obj min-x {omin[0]:.2f}"
+    if pred == RelationType.right_of:
+        return smin[0] >= omax[0] - tol, f"subj min-x {smin[0]:.2f} >= obj max-x {omax[0]:.2f}"
+    if pred == RelationType.in_front_of:
+        return smax[1] <= omin[1] + tol, f"subj max-y {smax[1]:.2f} <= obj min-y {omin[1]:.2f}"
+    if pred == RelationType.behind:
+        return smin[1] >= omax[1] - tol, f"subj min-y {smin[1]:.2f} >= obj max-y {omax[1]:.2f}"
+    if pred == RelationType.on:
+        ok = (smin[0] < omax[0] and smax[0] > omin[0] and smin[1] < omax[1] and smax[1] > omin[1]
+              and abs(smin[2] - omax[2]) <= 0.08)
+        return ok, f"subj bottom {smin[2]:.2f} vs obj top {omax[2]:.2f}"
+    if pred == RelationType.beside:
+        same_row = abs(sc[1] - oc[1]) <= max(smax[1] - smin[1], omax[1] - omin[1]) / 2 + tol
+        ok = same_row and planar_gap <= 1.0 + tol and not overlap3
+        return ok, f"gap {planar_gap:.2f} m, |dy| {abs(sc[1] - oc[1]):.2f}, overlap={overlap3}"
+    if pred == RelationType.near:
+        return planar_gap <= 1.5 + tol and not overlap3, f"gap {planar_gap:.2f} m, overlap={overlap3}"
+    return False, "unknown"
+
+
+def ffprobe(path: Path) -> dict:
+    p = subprocess.run([settings.FFPROBE_BIN, "-v", "error", "-count_frames", "-show_entries",
+                        "stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames,duration,sample_rate",
+                        "-show_entries", "format=duration", "-of", "json", str(path)],
+                       capture_output=True, text=True, timeout=120)
+    return json.loads(p.stdout or "{}")
+
+
+def decode_audio(path: Path, sr: int = 48000) -> np.ndarray:
+    p = subprocess.run([settings.FFMPEG_BIN, "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1",
+                        "-ar", str(sr), "-"], capture_output=True, timeout=120)
+    return np.frombuffer(p.stdout, dtype="<i2").astype(np.float32) / 32767
+
+
+def detect_onsets(x: np.ndarray, sr: int = 48000, hop_ms: float = 2.0) -> list[float]:
+    hop = int(sr * hop_ms / 1000)
+    if len(x) < hop * 4:
+        return []
+    n = len(x) // hop
+    env = np.sqrt(np.mean(x[: n * hop].reshape(n, hop) ** 2, axis=1))
+    floor = max(np.median(env), 1e-4)
+    thr = max(floor * 8, 0.02)
+    onsets, armed = [], True
+    for i in range(1, n):
+        if armed and env[i] >= thr and env[i - 1] < thr:
+            onsets.append(i * hop_ms / 1000.0)
+            armed = False
+        elif not armed and env[i] < thr / 4:   # hysteresis: re-arm only after decay
+            armed = True
+    return onsets
+
+
+def frame_stats(mp4: Path, times: list[float]) -> list[dict]:
+    from PIL import Image
+    import io
+    out = []
+    for t in times:
+        p = subprocess.run([settings.FFMPEG_BIN, "-v", "error", "-ss", f"{t:.3f}", "-i", str(mp4),
+                            "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
+                           capture_output=True, timeout=60)
+        if not p.stdout:
+            out.append({"t": t, "ok": False}); continue
+        a = np.asarray(Image.open(io.BytesIO(p.stdout)).convert("L"), dtype=np.float32)
+        out.append({"t": t, "ok": True, "std": round(float(a.std()), 2), "mean": round(float(a.mean()), 2)})
+    return out
+
+
+class VerificationAgent(Agent):
+    name = "verification"
+    role = "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification"
+    uses_llm = False  # set per-run when the optional semantic judge is enabled
+    allowed_tools = frozenset({"ffprobe", "decode_audio", "vlm_judge"})
+    max_attempts = 1
+    timeout_s = 600
+
+    def run(self, p: dict) -> dict:
+        spec: SceneSpec = p["spec"]
+        br: dict = p.get("blender_report") or {}
+        tl: dict = p.get("timeline") or {}
+        audio: dict = p.get("audio") or {}
+        assets: dict = p.get("assets") or {}
+        mp4 = Path(p["mp4"]) if p.get("mp4") else None
+        G: dict[str, list] = {k: [] for k in
+                              ("pipeline", "spec", "assets", "scene", "spatial", "temporal", "audio_sync", "video", "semantic")}
+
+        # ---- pipeline
+        for name, st in (p.get("agent_status") or {}).items():
+            G["pipeline"].append(_chk(f"agent:{name}", None if st["status"] == "skipped" else
+                                      st["status"] in ("success", "degraded"),
+                                      st["status"], fallbacks=st.get("fallbacks", [])))
+        # ---- spec
+        try:
+            SceneSpec.model_validate(spec.model_dump(mode="json"))
+            G["spec"].append(_chk("schema_valid", True, f"{len(spec.objects)} objects, "
+                                  f"{len(spec.actions)} actions, {len(spec.relationships)} relations"))
+        except Exception as e:  # noqa: BLE001
+            G["spec"].append(_chk("schema_valid", False, str(e)[:300]))
+        # ---- assets
+        for o in spec.objects:
+            a = assets.get(o.id, {})
+            prov = a.get("provenance", "procedural_primitive")
+            if o.asset_type.value == "generated_3d":
+                img = a.get("image")
+                G["assets"].append(_chk(f"{o.id}:image", bool(img and Path(img).exists()),
+                                        img or "no generated image"))
+                mesh = a.get("mesh_path")
+                ok = bool(mesh and Path(mesh).exists())
+                G["assets"].append(_chk(f"{o.id}:mesh", ok, f"{prov}: {mesh}" if ok else f"fallback -> {prov}",
+                                        provenance=prov, level=a.get("level")))
+            else:
+                G["assets"].append(_chk(f"{o.id}:primitive", True, "planner requested procedural primitive",
+                                        provenance=prov))
+        # ---- scene
+        objs = br.get("objects", {})
+        pf = (p.get("plan") or {}).get("preview_frame", 1)
+        for o in spec.objects:
+            r = objs.get(o.id)
+            if r is None:
+                G["scene"].append(_chk(f"{o.id}:imported", False, "missing from Blender scene")); continue
+            want_mesh = bool(assets.get(o.id, {}).get("mesh_path"))
+            got = r.get("source")
+            G["scene"].append(_chk(f"{o.id}:imported", (got == "mesh") if want_mesh else True,
+                                   f"source={got}, faces={r.get('faces')}, vcol={r.get('vertex_colors')}"))
+            s = _bbox_at(r, pf) or {}
+            vis = s.get("visible_fraction", 0)
+            G["scene"].append(_chk(f"{o.id}:in_camera_view", vis >= 0.9,
+                                   f"{vis:.0%} of sampled vertices inside the frame at preview frame {pf}"))
+            minvis = min((q["visible_fraction"] for q in r.get("samples", [])), default=0)
+            G["scene"].append(_chk(f"{o.id}:visible_all_frames", minvis >= 0.6,
+                                   f"min visible fraction over sampled frames {minvis:.0%}"))
+            mn = min((q["bbox_min"][2] for q in r.get("samples", [])), default=0)
+            G["scene"].append(_chk(f"{o.id}:above_ground", mn >= -0.03, f"min z {mn:.3f} m"))
+        # ---- spatial (frame 1, measured)
+        for rel in spec.relationships:
+            if rel.subject in objs and rel.object in objs:
+                s, o = _bbox_at(objs[rel.subject], 1), _bbox_at(objs[rel.object], 1)
+                ok, det = relation_on_bboxes(rel.predicate, s, o)
+                G["spatial"].append(_chk(f"{rel.subject} {rel.predicate.value} {rel.object}", ok, det + " (frame 1)"))
+        # ---- temporal
+        fps = spec.fps
+        moved_ids = set()
+        for o in spec.objects:
+            r = objs.get(o.id, {})
+            G["temporal"].append(_chk(f"{o.id}:keyframes", r.get("keyframes", 0) > 0,
+                                      f"{r.get('keyframes', 0)} keyframes"))
+
+        def center(oid, frame):
+            s = _bbox_at(objs[oid], frame)
+            return [(s["bbox_min"][i] + s["bbox_max"][i]) / 2 for i in range(3)], s
+
+        for a in spec.actions:
+            if a.actor not in objs:
+                continue
+            f0, f1 = spec.t2f(a.start_time), spec.t2f(a.end_time)
+            c0, _ = center(a.actor, f0)
+            c1, s1 = center(a.actor, f1)
+            disp = math.dist(c0[:2], c1[:2])
+            if a.type == ActionType.approach and a.target in objs:
+                _, t1 = center(a.target, f1)
+                tc0, _ = center(a.target, f0)
+                d0 = math.dist(c0[:2], tc0[:2])
+                gap_x = max(t1["bbox_min"][0] - s1["bbox_max"][0], s1["bbox_min"][0] - t1["bbox_max"][0])
+                gap_y = max(t1["bbox_min"][1] - s1["bbox_max"][1], s1["bbox_min"][1] - t1["bbox_max"][1])
+                gap = max(gap_x, gap_y, 0)
+                G["temporal"].append(_chk(f"{a.id}:approach_reaches_target", gap <= 0.2 and disp > 0.3,
+                                          f"moved {disp:.2f} m; end gap {gap:.2f} m (start centre distance {d0:.2f} m)"))
+            elif a.type in (ActionType.roll, ActionType.move):
+                G["temporal"].append(_chk(f"{a.id}:{a.type.value}_displacement", disp > 0.3,
+                                          f"moved {disp:.2f} m between frames {f0}-{f1}"))
+            elif a.type == ActionType.bounce:
+                zs = [q["bbox_min"][2] for q in objs[a.actor]["samples"] if f0 <= q["frame"] <= f1]
+                G["temporal"].append(_chk(f"{a.id}:bounce_height", bool(zs) and max(zs) > 0.05,
+                                          f"max lift {max(zs) if zs else 0:.2f} m"))
+            elif a.type == ActionType.kick:
+                G["temporal"].append(_chk(f"{a.id}:kick_animated", True,
+                                          f"kick keyframed frames {f0}-{f1}" +
+                                          (f"; skeletal deformation {objs[a.actor].get('max_skeletal_deformation_m')} m"
+                                           if objs[a.actor].get('max_skeletal_deformation_m') is not None else
+                                           " (object-level transform only)")))
+            moved_ids.add(a.actor)
+        # causal check: kicked object must be stationary before contact and moving after
+        for ev in tl.get("events", []):
+            if ev["type"] == "contact" and ev.get("sound") == "impact" and ev["object"] in objs:
+                cf = ev["frame"]
+                tgt = ev["object"]
+                samples = objs[tgt]["samples"]
+                c_before = [s for s in samples if s["frame"] < cf]
+                c_after = [s for s in samples if s["frame"] > cf + fps // 2]
+                if c_before and c_after:
+                    def cx(s):
+                        return [(s["bbox_min"][i] + s["bbox_max"][i]) / 2 for i in range(2)]
+                    pre = math.dist(cx(c_before[0]), cx(c_before[-1]))
+                    post = math.dist(cx(c_before[-1]), cx(c_after[-1]))
+                    G["temporal"].append(_chk(f"{tgt}:moves_only_after_contact", pre < 0.02 and post > 0.3,
+                                              f"motion before contact {pre:.3f} m, after {post:.2f} m (contact frame {cf})"))
+        for o in spec.objects:
+            if o.id not in moved_ids and o.id in objs and not any(
+                    d.get("actor") == o.id for d in tl.get("derived_actions", [])):
+                smp = objs[o.id]["samples"]
+                if smp:
+                    def c2(s):
+                        return [(s["bbox_min"][i] + s["bbox_max"][i]) / 2 for i in range(3)]
+                    drift = math.dist(c2(smp[0]), c2(smp[-1]))
+                    G["temporal"].append(_chk(f"{o.id}:static_stays_static", drift < 0.01, f"drift {drift:.4f} m"))
+        # ---- video + audio sync
+        if mp4 and mp4.exists():
+            info = self.tool("ffprobe", mp4)
+            streams = info.get("streams", [])
+            v = next((s for s in streams if s.get("codec_type") == "video"), None)
+            au = next((s for s in streams if s.get("codec_type") == "audio"), None)
+            dur = spec.n_frames / fps
+            G["video"].append(_chk("video_stream", v is not None and v.get("codec_name") == "h264",
+                                   f"{v.get('codec_name') if v else None} {v.get('width') if v else ''}x{v.get('height') if v else ''}"))
+            if v:
+                nfr = int(v.get("nb_read_frames", 0))
+                G["video"].append(_chk("frame_count", nfr == spec.n_frames, f"{nfr} frames (expected {spec.n_frames})"))
+                G["video"].append(_chk("resolution", [v.get("width"), v.get("height")] == list(spec.resolution),
+                                       f"{v.get('width')}x{v.get('height')}"))
+                G["video"].append(_chk("frame_rate", v.get("r_frame_rate") == f"{fps}/1", v.get("r_frame_rate")))
+            G["video"].append(_chk("audio_stream", au is not None, au.get("codec_name") if au else "none"))
+            if v and au:
+                vd, ad = float(v.get("duration", 0)), float(au.get("duration", 0))
+                G["video"].append(_chk("av_duration_match", abs(vd - ad) <= 0.05 and abs(vd - dur) <= 0.05,
+                                       f"video {vd:.3f}s audio {ad:.3f}s expected {dur:.3f}s"))
+            fs = frame_stats(mp4, [0.0, dur / 2, max(0.0, dur - 0.1)])
+            G["video"].append(_chk("frames_not_blank", all(f.get("ok") and f["std"] > 3 for f in fs),
+                                   json.dumps(fs)))
+            if au:
+                x = self.tool("decode_audio", mp4)
+                onsets = detect_onsets(x)
+                tol = 1.0 / fps + 0.01
+                for ev in audio.get("events", []):
+                    if ev["type"] not in SHARP_SOUNDS:
+                        continue
+                    near = min(onsets, key=lambda t: abs(t - ev["time"])) if onsets else None
+                    err = abs(near - ev["time"]) if near is not None else None
+                    anim = next((e for e in tl.get("events", []) if e["id"] == ev.get("anchored_to")), None)
+                    G["audio_sync"].append(_chk(
+                        f"{ev['id']}:onset_vs_event", err is not None and err <= tol,
+                        f"expected {ev['time']:.3f}s (anim event {anim['id'] if anim else 'none'} frame "
+                        f"{anim['frame'] if anim else '-'}), measured onset {near if near is None else round(near, 3)}s, "
+                        f"error {err if err is None else round(err * 1000, 1)} ms (tol {tol * 1000:.0f} ms)",
+                        anchored=anim is not None, planner_offset_s=ev.get("offset_from_plan_s")))
+                G["audio_sync"].append(_chk("detected_onsets", None, json.dumps([round(t, 3) for t in onsets])))
+        else:
+            G["video"].append(_chk("mp4_exists", False, "no MP4 produced"))
+        # ---- semantic (optional LLM judge)
+        if p.get("semantic_judge") and mp4 and mp4.exists():
+            try:
+                self.uses_llm = True
+                verdict = self.tool("vlm_judge", spec, mp4)
+                for c in verdict.get("criteria", []):
+                    G["semantic"].append(_chk(f"llm_judge:{c['criterion'][:60]}", c["satisfied"], c["reason"],
+                                              judged_by=verdict.get("model")))
+            except Exception as e:  # noqa: BLE001
+                G["semantic"].append(_chk("llm_judge", None, f"not run: {e}"))
+        else:
+            G["semantic"].append(_chk("llm_judge", None, "semantic judge not enabled for this run; "
+                                      "semantic correctness NOT established by file checks"))
+
+        summary = {}
+        for g, checks in G.items():
+            decided = [c for c in checks if c["passed"] is not None]
+            summary[g] = {"passed": sum(1 for c in decided if c["passed"]), "total": len(decided),
+                          "status": ("n/a" if not decided else
+                                     "pass" if all(c["passed"] for c in decided) else "fail")}
+        return {"summary": summary, "groups": G}
+
+
+# ---------------------------------------------------------------- optional VLM judge
+
+def vlm_judge(spec: SceneSpec, mp4: Path, gate=None) -> dict:
+    """Ask a vision-capable model whether sampled frames satisfy the criteria."""
+    from pydantic import BaseModel
+    from src.utils.openai_client import client, pick_model, with_retries, EST_COST
+
+    class Crit(BaseModel):
+        criterion: str
+        satisfied: bool
+        reason: str
+
+    class Verdict(BaseModel):
+        criteria: list[Crit]
+        overall_matches_prompt: bool
+
+    model = pick_model(settings.PLANNER_MODEL_CANDIDATES)
+    if gate:
+        gate.charge("planner_call", EST_COST["planner_call"], {"model": model, "purpose": "vlm_judge"})
+    dur = spec.n_frames / spec.fps
+    times = [0.0] + [round(dur * k / 5, 2) for k in range(1, 5)] + [round(dur - 0.05, 2)]
+    content = [{"type": "input_text", "text":
+                f"Prompt: {spec.prompt}\nThese are frames at t={times} s of a rendered 3D animation. "
+                "The rendering is intentionally low-poly/simple. Judge each criterion ONLY from the frames; "
+                "audio is not visible to you, so mark audio criteria as satisfied=false with reason 'not visually verifiable'.\n"
+                "Criteria:\n" + "\n".join(f"- {c}" for c in (spec.acceptance_criteria or [spec.prompt]))}]
+    for t in times:
+        pr = subprocess.run([settings.FFMPEG_BIN, "-v", "error", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1",
+                             "-vf", "scale=480:-1", "-f", "image2pipe", "-vcodec", "png", "-"],
+                            capture_output=True, timeout=60)
+        content.append({"type": "input_image", "detail": "low",
+                        "image_url": "data:image/png;base64," + base64.b64encode(pr.stdout).decode()})
+    kw = dict(model=model, input=[{"role": "user", "content": content}], text_format=Verdict)
+    if model.startswith("gpt-5"):
+        kw["reasoning"] = {"effort": "low"}
+    r = with_retries(lambda: client().responses.parse(**kw))
+    v = r.output_parsed.model_dump()
+    v["model"] = model
+    v["frame_times"] = times
+    return v

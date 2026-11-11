@@ -356,17 +356,40 @@ def count_keyframes(id_owner):
 
 
 def mesh_deformation(obj, depsgraph, frame_a, frame_b):
-    """Max local-space vertex displacement between two frames (skeletal check)."""
+    """Skeletal check: local-space vertex displacement between two frames.
+
+    Returns (max displacement, centroid displacement of 'kick_leg'-weighted
+    vertices). Local -Y is the character's front, so a forward kick shows a
+    negative Y component.
+    """
     scn = bpy.context.scene
-    scn.frame_set(frame_a)
-    a = [v.co.copy() for v in obj.evaluated_get(depsgraph).to_mesh().vertices]
-    obj.evaluated_get(depsgraph).to_mesh_clear()
-    scn.frame_set(frame_b)
-    b = [v.co.copy() for v in obj.evaluated_get(depsgraph).to_mesh().vertices]
-    obj.evaluated_get(depsgraph).to_mesh_clear()
+    vg = obj.vertex_groups.get("kick_leg")
+    leg_idx = set()
+    if vg:
+        for v in obj.data.vertices:
+            for g in v.groups:
+                if g.group == vg.index and g.weight > 0.5:
+                    leg_idx.add(v.index)
+
+    def grab(f):
+        scn.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        ev = obj.evaluated_get(dg)
+        m = ev.to_mesh()
+        co = [v.co.copy() for v in m.vertices]
+        ev.to_mesh_clear()
+        return co
+    a, b = grab(frame_a), grab(frame_b)
     if len(a) != len(b) or not a:
-        return 0.0
-    return max((x - y).length for x, y in zip(a, b))
+        return 0.0, None
+    mx = max((x - y).length for x, y in zip(a, b))
+    cen = None
+    if leg_idx:
+        n = len(leg_idx)
+        ca = sum((a[i] for i in leg_idx), Vector()) / n
+        cb = sum((b[i] for i in leg_idx), Vector()) / n
+        cen = [round(c, 4) for c in (cb - ca)]
+    return mx, cen
 
 
 # ------------------------------------------------------------------ main
@@ -470,8 +493,9 @@ def main(plan_path):
             r["bone_keyframes_counted"] = count_keyframes(root)  # includes pose bones
             kw = [w for w in tl.get("kick_windows", []) if w["actor"] == oid]
             if kw:
-                r["max_skeletal_deformation_m"] = round(
-                    mesh_deformation(obj, depsgraph, kw[0]["start_frame"], kw[0]["contact_frame"]), 4)
+                mx, cen = mesh_deformation(obj, depsgraph, kw[0]["start_frame"], kw[0]["contact_frame"])
+                r["max_skeletal_deformation_m"] = round(mx, 4)
+                r["kick_leg_centroid_shift_local"] = cen
     report["camera"] = {"location": list(cam.location), "lens": cam.data.lens}
 
     os.makedirs(os.path.dirname(out["blend"]), exist_ok=True)

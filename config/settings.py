@@ -26,9 +26,9 @@ KAGGLE_DIR = ROOT / "kaggle"
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 # Preferred models, in order; the first one available to the key is used.
 PLANNER_MODEL_CANDIDATES = [m for m in os.getenv(
-    "PLANNER_MODELS", "gpt-5-mini,gpt-5,gpt-4.1-mini,gpt-4o-mini").split(",") if m]
+    "PLANNER_MODELS", "gpt-5-mini,gpt-5.4-mini,gpt-4.1-mini").split(",") if m]
 IMAGE_MODEL_CANDIDATES = [m for m in os.getenv(
-    "IMAGE_MODELS", "gpt-image-1-mini,gpt-image-1,gpt-image-1.5").split(",") if m]
+    "IMAGE_MODELS", "gpt-image-1-mini,gpt-image-1.5").split(",") if m]
 IMAGE_SIZE = os.getenv("IMAGE_SIZE", "1024x1024")
 IMAGE_QUALITY = os.getenv("IMAGE_QUALITY", "medium")
 # Billable calls require explicit opt-in on every run (CLI flag or env).

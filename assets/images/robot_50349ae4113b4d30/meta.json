@@ -1,0 +1,32 @@
+{
+  "object": "robot",
+  "description": "humanoid bipedal robot with exposed joints, metallic body, about human size",
+  "prompt": "A single humanoid bipedal robot with exposed joints, metallic body, about human size, standing upright in a neutral pose with both legs and arms clearly visible, one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+  "model": "gpt-image-1-mini",
+  "quality": "medium",
+  "size": "1024x1024",
+  "key": "50349ae4113b4d30",
+  "image": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_50349ae4113b4d30/raw.png",
+  "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_50349ae4113b4d30/rgba.png",
+  "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_50349ae4113b4d30/triposr_input.png",
+  "alpha_method": "api_transparency",
+  "foreground_fraction": 0.1954,
+  "api_info": {
+    "transparent_requested": true,
+    "usage": {
+      "input_tokens": 98,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 98
+      },
+      "output_tokens": 1056,
+      "total_tokens": 1154,
+      "output_tokens_details": {
+        "image_tokens": 1056,
+        "text_tokens": 0
+      }
+    }
+  },
+  "seconds": 13.59,
+  "created": "2026-11-11 11:10:05"
+}

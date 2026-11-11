@@ -1,0 +1,38 @@
+[
+  {
+    "prompt": "A red ball rolls toward a blue cube.",
+    "status": "success",
+    "attempts": 1,
+    "model": "gpt-5-mini",
+    "usage": {
+      "input_tokens": 1570,
+      "output_tokens": 1029
+    },
+    "duration_s": 16.372,
+    "errors": []
+  },
+  {
+    "prompt": "A robot approaches a ball and kicks it.",
+    "status": "success",
+    "attempts": 1,
+    "model": "gpt-5-mini",
+    "usage": {
+      "input_tokens": 1570,
+      "output_tokens": 1305
+    },
+    "duration_s": 18.136,
+    "errors": []
+  },
+  {
+    "prompt": "A wooden chair stands beside a round table.",
+    "status": "success",
+    "attempts": 1,
+    "model": "gpt-5-mini",
+    "usage": {
+      "input_tokens": 1570,
+      "output_tokens": 525
+    },
+    "duration_s": 7.765,
+    "errors": []
+  }
+]
