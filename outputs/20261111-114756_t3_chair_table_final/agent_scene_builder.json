@@ -1,0 +1,155 @@
+{
+  "agent": "scene_builder",
+  "status": "success",
+  "output": {
+    "dims": {
+      "wooden_chair": [
+        0.6065861049044973,
+        0.7076866478446875,
+        1.0
+      ],
+      "round_table": [
+        0.8830642277736677,
+        0.9012164459564134,
+        1.0
+      ]
+    },
+    "placements": {
+      "wooden_chair": {
+        "id": "wooden_chair",
+        "dims": [
+          0.6065861049044973,
+          0.7076866478446875,
+          1.0
+        ],
+        "position": [
+          0.9448251663390825,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "beside round_table (gap 0.20)"
+        ]
+      },
+      "round_table": {
+        "id": "round_table",
+        "dims": [
+          0.8830642277736677,
+          0.9012164459564134,
+          1.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "layout root"
+        ]
+      }
+    },
+    "objects": [
+      {
+        "id": "wooden_chair",
+        "size_m": 1.0,
+        "color": [
+          0.47,
+          0.3,
+          0.18
+        ],
+        "provenance": "triposr_kaggle_cached",
+        "rig": false,
+        "source": "mesh",
+        "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.ply",
+        "axis_fix_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ],
+        "orient_matrix": [
+          [
+            0.000461,
+            0.999786,
+            -0.020686
+          ],
+          [
+            -0.999007,
+            -0.000461,
+            -0.044549
+          ],
+          [
+            -0.044549,
+            0.020686,
+            0.998793
+          ]
+        ],
+        "tilt_corrected_deg": 2.82,
+        "dims_target": [
+          0.6066,
+          0.7077,
+          1.0
+        ]
+      },
+      {
+        "id": "round_table",
+        "size_m": 1.0,
+        "color": [
+          0.45,
+          0.28,
+          0.16
+        ],
+        "provenance": "triposr_kaggle_cached",
+        "rig": false,
+        "source": "mesh",
+        "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.ply",
+        "axis_fix_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ],
+        "orient_matrix": [
+          [
+            9.4e-05,
+            0.999999,
+            0.001693
+          ],
+          [
+            -0.993863,
+            -9.4e-05,
+            0.110617
+          ],
+          [
+            0.110617,
+            -0.001693,
+            0.993862
+          ]
+        ],
+        "tilt_corrected_deg": 6.35,
+        "dims_target": [
+          0.8831,
+          0.9012,
+          1.0
+        ]
+      }
+    ]
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.144,
+  "tool_calls": [
+    {
+      "tool": "measure_mesh",
+      "ok": true,
+      "duration_s": 0.112
+    },
+    {
+      "tool": "measure_mesh",
+      "ok": true,
+      "duration_s": 0.03
+    }
+  ],
+  "metrics": {}
+}

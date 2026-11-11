@@ -1,0 +1,440 @@
+{
+  "job_id": "20261111-112042-91bdbf",
+  "status": "complete",
+  "submitted": true,
+  "seconds": 195.2,
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf",
+  "report": {
+    "started": "2026-11-11 04:21:02",
+    "stages": [
+      {
+        "stage": "env",
+        "t": 9.5,
+        "gpu": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+        "internet": true
+      },
+      {
+        "stage": "manifest",
+        "t": 9.69,
+        "job_id": "20261111-112042-91bdbf",
+        "n_items": 4
+      },
+      {
+        "stage": "pip",
+        "t": 18.68,
+        "rc": 0
+      },
+      {
+        "stage": "code",
+        "t": 32.66,
+        "commit": "107cefdc244c39106fa830359024f6a2f1c78871"
+      },
+      {
+        "stage": "worker",
+        "t": 108.21,
+        "attempt": 1,
+        "rc": 0,
+        "seconds": 75.6
+      }
+    ],
+    "items": [
+      {
+        "asset_id": "red_ball_4e7623801d916bcd",
+        "ok": true,
+        "input_sha256": "fc946eb6ae709f323a413ae2847cdb1d1512b7c5498a05303eec65703f353958",
+        "input_sha256_match": true,
+        "inference_s": 5.633,
+        "extract_s": 2.45,
+        "raw_faces": 118388,
+        "components_total": 13,
+        "components_kept": 1,
+        "faces_inverted": true,
+        "volume": 0.1377449752738339,
+        "faces": 116872,
+        "vertices": 58420,
+        "watertight": true,
+        "extents": [
+          0.5976430177688599,
+          0.7860123813152313,
+          0.7946563959121704
+        ],
+        "bounds": [
+          [
+            -0.2516787052154541,
+            -0.38632938265800476,
+            -0.30737829208374023
+          ],
+          [
+            0.34596431255340576,
+            0.39968299865722656,
+            0.4872781038284302
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      },
+      {
+        "asset_id": "robot_50349ae4113b4d30",
+        "ok": true,
+        "input_sha256": "c50be07f0246866b4d4aa90a19ab30a50c6687731b9af625276dce6e6a94ad05",
+        "input_sha256_match": true,
+        "inference_s": 0.823,
+        "extract_s": 2.177,
+        "raw_faces": 42532,
+        "faces_inverted": true,
+        "volume": 0.013242750450534649,
+        "faces": 42532,
+        "vertices": 21268,
+        "watertight": true,
+        "extents": [
+          0.3770363926887512,
+          0.3866537809371948,
+          0.9944946765899658
+        ],
+        "bounds": [
+          [
+            -0.15579277276992798,
+            -0.1868983507156372,
+            -0.5067371129989624
+          ],
+          [
+            0.22124361991882324,
+            0.19975543022155762,
+            0.4877575635910034
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      },
+      {
+        "asset_id": "wooden_chair_006914230d6c3f2a",
+        "ok": true,
+        "input_sha256": "f1179190135eed52de7175fdc572028e456752378632a497e866facd6e754f9f",
+        "input_sha256_match": true,
+        "inference_s": 0.833,
+        "extract_s": 2.214,
+        "raw_faces": 49340,
+        "components_total": 2,
+        "components_kept": 1,
+        "faces_inverted": true,
+        "volume": 0.014330396634702368,
+        "faces": 49332,
+        "vertices": 24652,
+        "watertight": true,
+        "extents": [
+          0.5773087739944458,
+          0.504471480846405,
+          0.8181198239326477
+        ],
+        "bounds": [
+          [
+            -0.3029071092605591,
+            -0.25570279359817505,
+            -0.3715366721153259
+          ],
+          [
+            0.2744016647338867,
+            0.24876868724822998,
+            0.4465831518173218
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      },
+      {
+        "asset_id": "round_table_a8389ec386ca5cb8",
+        "ok": true,
+        "input_sha256": "687eabfc09f5d30a5894c63781ddfed9f5a245d0de210478e05883502043256e",
+        "input_sha256_match": true,
+        "inference_s": 0.841,
+        "extract_s": 2.182,
+        "raw_faces": 60436,
+        "faces_inverted": true,
+        "volume": 0.023952411285015938,
+        "faces": 60436,
+        "vertices": 30220,
+        "watertight": true,
+        "extents": [
+          0.6250014305114746,
+          0.5801094174385071,
+          0.6845622658729553
+        ],
+        "bounds": [
+          [
+            -0.2749825716018677,
+            -0.2401311993598938,
+            -0.3303843140602112
+          ],
+          [
+            0.35001885890960693,
+            0.3399782180786133,
+            0.35417795181274414
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      }
+    ],
+    "errors": [],
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "gpu": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+    "internet": true,
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_capability": [
+      7,
+      5
+    ],
+    "torch_arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "manifest_path": "/kaggle/input/datasets/kaungmyatkyaw/agentic3d-recon-inputs/job_manifest.json",
+    "job_id": "20261111-112042-91bdbf",
+    "triposr_commit": "107cefdc244c39106fa830359024f6a2f1c78871",
+    "transformers": "5.20.2",
+    "model_load_s": 30.84,
+    "device": "cuda:0",
+    "load_info": {
+      "ckpt_tensors": 549,
+      "model_tensors": 549,
+      "unmatched_model": [
+        "image_tokenizer.model.layers.0.attention.q_proj.weight",
+        "image_tokenizer.model.layers.0.attention.q_proj.bias",
+        "image_tokenizer.model.layers.0.attention.k_proj.weight",
+        "image_tokenizer.model.layers.0.attention.k_proj.bias",
+        "image_tokenizer.model.layers.0.attention.v_proj.weight",
+        "image_tokenizer.model.layers.0.attention.v_proj.bias",
+        "image_tokenizer.model.layers.0.attention.o_proj.weight",
+        "image_tokenizer.model.layers.0.attention.o_proj.bias",
+        "image_tokenizer.model.layers.0.layernorm_before.weight",
+        "image_tokenizer.model.layers.0.layernorm_before.bias",
+        "image_tokenizer.model.layers.0.layernorm_after.weight",
+        "image_tokenizer.model.layers.0.layernorm_after.bias"
+      ],
+      "unmatched_ckpt": [
+        "image_tokenizer.model.encoder.layer.0.attention.attention.query.weight",
+        "image_tokenizer.model.encoder.layer.0.attention.attention.query.bias",
+        "image_tokenizer.model.encoder.layer.0.attention.attention.key.weight",
+        "image_tokenizer.model.encoder.layer.0.attention.attention.key.bias",
+        "image_tokenizer.model.encoder.layer.0.attention.attention.value.weight",
+        "image_tokenizer.model.encoder.layer.0.attention.attention.value.bias",
+        "image_tokenizer.model.encoder.layer.0.attention.output.dense.weight",
+        "image_tokenizer.model.encoder.layer.0.attention.output.dense.bias",
+        "image_tokenizer.model.encoder.layer.0.intermediate.dense.weight",
+        "image_tokenizer.model.encoder.layer.0.intermediate.dense.bias",
+        "image_tokenizer.model.encoder.layer.0.output.dense.weight",
+        "image_tokenizer.model.encoder.layer.0.output.dense.bias"
+      ],
+      "n_unmatched_model": 192,
+      "n_unmatched_ckpt": 192,
+      "remapped": 192,
+      "remap_examples": [
+        "image_tokenizer.model.encoder.layer.0.attention.attention.query.weight -> image_tokenizer.model.layers.0.attention.q_proj.weight",
+        "image_tokenizer.model.encoder.layer.0.attention.attention.query.bias -> image_tokenizer.model.layers.0.attention.q_proj.bias",
+        "image_tokenizer.model.encoder.layer.0.attention.attention.key.weight -> image_tokenizer.model.layers.0.attention.k_proj.weight",
+        "image_tokenizer.model.encoder.layer.0.attention.attention.key.bias -> image_tokenizer.model.layers.0.attention.k_proj.bias"
+      ],
+      "strict_load_ok": true
+    },
+    "success": true,
+    "total_seconds": 108.21
+  },
+  "log_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf_sub1.log",
+  "errors": [],
+  "verified_assets": {
+    "red_ball_4e7623801d916bcd": {
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/red_ball_4e7623801d916bcd/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/red_ball_4e7623801d916bcd/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/red_ball_4e7623801d916bcd/mesh.glb",
+      "faces": 116872,
+      "vertices": 58420,
+      "extents": [
+        0.5976,
+        0.786,
+        0.7947
+      ],
+      "valid": true,
+      "kaggle_item": {
+        "asset_id": "red_ball_4e7623801d916bcd",
+        "ok": true,
+        "input_sha256": "fc946eb6ae709f323a413ae2847cdb1d1512b7c5498a05303eec65703f353958",
+        "input_sha256_match": true,
+        "inference_s": 5.633,
+        "extract_s": 2.45,
+        "raw_faces": 118388,
+        "components_total": 13,
+        "components_kept": 1,
+        "faces_inverted": true,
+        "volume": 0.1377449752738339,
+        "faces": 116872,
+        "vertices": 58420,
+        "watertight": true,
+        "extents": [
+          0.5976430177688599,
+          0.7860123813152313,
+          0.7946563959121704
+        ],
+        "bounds": [
+          [
+            -0.2516787052154541,
+            -0.38632938265800476,
+            -0.30737829208374023
+          ],
+          [
+            0.34596431255340576,
+            0.39968299865722656,
+            0.4872781038284302
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      }
+    },
+    "robot_50349ae4113b4d30": {
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/robot_50349ae4113b4d30/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/robot_50349ae4113b4d30/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/robot_50349ae4113b4d30/mesh.glb",
+      "faces": 42532,
+      "vertices": 21268,
+      "extents": [
+        0.377,
+        0.3867,
+        0.9945
+      ],
+      "valid": true,
+      "kaggle_item": {
+        "asset_id": "robot_50349ae4113b4d30",
+        "ok": true,
+        "input_sha256": "c50be07f0246866b4d4aa90a19ab30a50c6687731b9af625276dce6e6a94ad05",
+        "input_sha256_match": true,
+        "inference_s": 0.823,
+        "extract_s": 2.177,
+        "raw_faces": 42532,
+        "faces_inverted": true,
+        "volume": 0.013242750450534649,
+        "faces": 42532,
+        "vertices": 21268,
+        "watertight": true,
+        "extents": [
+          0.3770363926887512,
+          0.3866537809371948,
+          0.9944946765899658
+        ],
+        "bounds": [
+          [
+            -0.15579277276992798,
+            -0.1868983507156372,
+            -0.5067371129989624
+          ],
+          [
+            0.22124361991882324,
+            0.19975543022155762,
+            0.4877575635910034
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      }
+    },
+    "wooden_chair_006914230d6c3f2a": {
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.glb",
+      "faces": 49332,
+      "vertices": 24652,
+      "extents": [
+        0.5773,
+        0.5045,
+        0.8181
+      ],
+      "valid": true,
+      "kaggle_item": {
+        "asset_id": "wooden_chair_006914230d6c3f2a",
+        "ok": true,
+        "input_sha256": "f1179190135eed52de7175fdc572028e456752378632a497e866facd6e754f9f",
+        "input_sha256_match": true,
+        "inference_s": 0.833,
+        "extract_s": 2.214,
+        "raw_faces": 49340,
+        "components_total": 2,
+        "components_kept": 1,
+        "faces_inverted": true,
+        "volume": 0.014330396634702368,
+        "faces": 49332,
+        "vertices": 24652,
+        "watertight": true,
+        "extents": [
+          0.5773087739944458,
+          0.504471480846405,
+          0.8181198239326477
+        ],
+        "bounds": [
+          [
+            -0.3029071092605591,
+            -0.25570279359817505,
+            -0.3715366721153259
+          ],
+          [
+            0.2744016647338867,
+            0.24876868724822998,
+            0.4465831518173218
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      }
+    },
+    "round_table_a8389ec386ca5cb8": {
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.glb",
+      "faces": 60436,
+      "vertices": 30220,
+      "extents": [
+        0.625,
+        0.5801,
+        0.6846
+      ],
+      "valid": true,
+      "kaggle_item": {
+        "asset_id": "round_table_a8389ec386ca5cb8",
+        "ok": true,
+        "input_sha256": "687eabfc09f5d30a5894c63781ddfed9f5a245d0de210478e05883502043256e",
+        "input_sha256_match": true,
+        "inference_s": 0.841,
+        "extract_s": 2.182,
+        "raw_faces": 60436,
+        "faces_inverted": true,
+        "volume": 0.023952411285015938,
+        "faces": 60436,
+        "vertices": 30220,
+        "watertight": true,
+        "extents": [
+          0.6250014305114746,
+          0.5801094174385071,
+          0.6845622658729553
+        ],
+        "bounds": [
+          [
+            -0.2749825716018677,
+            -0.2401311993598938,
+            -0.3303843140602112
+          ],
+          [
+            0.35001885890960693,
+            0.3399782180786133,
+            0.35417795181274414
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "red_ball": {
+    "position": [
+      -0.8487485297982471,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      0.19749705959649422,
+      0.14869082420574328,
+      0.2
+    ],
+    "notes": [
+      "left_of blue_cube (gap 0.60)"
+    ],
+    "support": null
+  },
+  "blue_cube": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      0.3,
+      0.3,
+      0.3
+    ],
+    "notes": [
+      "layout root"
+    ],
+    "support": null
+  }
+}

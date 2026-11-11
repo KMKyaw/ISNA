@@ -1,0 +1,8 @@
+{
+  "wav": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-112431_t3_chair_table/audio.wav",
+  "sample_rate": 48000,
+  "duration_s": 6.0,
+  "events": [],
+  "dialogue": [],
+  "license": "procedurally synthesized in this project (numpy); no third-party samples"
+}

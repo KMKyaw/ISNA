@@ -1,0 +1,33 @@
+{
+  "wav": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-112950_t2_robot_kick_full/audio.wav",
+  "sample_rate": 48000,
+  "duration_s": 6.0,
+  "events": [
+    {
+      "id": "s1_roll",
+      "type": "roll",
+      "planned_time": 2.4,
+      "time": 2.4,
+      "frame": 59,
+      "anchored_to": null,
+      "anchor_method": "planner_time",
+      "offset_from_plan_s": 0.0,
+      "volume": 0.8,
+      "derived": false
+    },
+    {
+      "id": "s0_impact",
+      "type": "impact",
+      "planned_time": 2.4,
+      "time": 2.5,
+      "frame": 61,
+      "anchored_to": "a1_contact",
+      "anchor_method": "linked_action",
+      "offset_from_plan_s": 0.1,
+      "volume": 0.8,
+      "derived": false
+    }
+  ],
+  "dialogue": [],
+  "license": "procedurally synthesized in this project (numpy); no third-party samples"
+}

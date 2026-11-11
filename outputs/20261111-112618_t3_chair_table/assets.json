@@ -1,0 +1,124 @@
+{
+  "wooden_chair": {
+    "image": "/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/raw.png",
+    "image_cache": "hit",
+    "asset_id": "wooden_chair_006914230d6c3f2a",
+    "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.obj",
+    "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.ply",
+    "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.glb",
+    "faces": 49332,
+    "extents": [
+      0.5773,
+      0.5045,
+      0.8181
+    ],
+    "job_id": "20261111-112042-91bdbf",
+    "kaggle_item": {
+      "asset_id": "wooden_chair_006914230d6c3f2a",
+      "ok": true,
+      "input_sha256": "f1179190135eed52de7175fdc572028e456752378632a497e866facd6e754f9f",
+      "input_sha256_match": true,
+      "inference_s": 0.833,
+      "extract_s": 2.214,
+      "raw_faces": 49340,
+      "components_total": 2,
+      "components_kept": 1,
+      "faces_inverted": true,
+      "volume": 0.014330396634702368,
+      "faces": 49332,
+      "vertices": 24652,
+      "watertight": true,
+      "extents": [
+        0.5773087739944458,
+        0.504471480846405,
+        0.8181198239326477
+      ],
+      "bounds": [
+        [
+          -0.3029071092605591,
+          -0.25570279359817505,
+          -0.3715366721153259
+        ],
+        [
+          0.2744016647338867,
+          0.24876868724822998,
+          0.4465831518173218
+        ]
+      ],
+      "has_vertex_colors": true,
+      "peak_gpu_mem_mb": 2379.5
+    },
+    "source_image": "/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/raw.png",
+    "model": "TripoSR (stabilityai/TripoSR)",
+    "backend": "Kaggle Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+    "registered": "2026-11-11 11:24:08",
+    "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.ply",
+    "axis_fix_deg": [
+      0.0,
+      0.0,
+      -90.0
+    ],
+    "provenance": "triposr_kaggle_cached",
+    "level": "L2_cached_reconstruction"
+  },
+  "round_table": {
+    "image": "/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/raw.png",
+    "image_cache": "hit",
+    "asset_id": "round_table_a8389ec386ca5cb8",
+    "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.obj",
+    "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.ply",
+    "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.glb",
+    "faces": 60436,
+    "extents": [
+      0.625,
+      0.5801,
+      0.6846
+    ],
+    "job_id": "20261111-112042-91bdbf",
+    "kaggle_item": {
+      "asset_id": "round_table_a8389ec386ca5cb8",
+      "ok": true,
+      "input_sha256": "687eabfc09f5d30a5894c63781ddfed9f5a245d0de210478e05883502043256e",
+      "input_sha256_match": true,
+      "inference_s": 0.841,
+      "extract_s": 2.182,
+      "raw_faces": 60436,
+      "faces_inverted": true,
+      "volume": 0.023952411285015938,
+      "faces": 60436,
+      "vertices": 30220,
+      "watertight": true,
+      "extents": [
+        0.6250014305114746,
+        0.5801094174385071,
+        0.6845622658729553
+      ],
+      "bounds": [
+        [
+          -0.2749825716018677,
+          -0.2401311993598938,
+          -0.3303843140602112
+        ],
+        [
+          0.35001885890960693,
+          0.3399782180786133,
+          0.35417795181274414
+        ]
+      ],
+      "has_vertex_colors": true,
+      "peak_gpu_mem_mb": 2379.5
+    },
+    "source_image": "/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/raw.png",
+    "model": "TripoSR (stabilityai/TripoSR)",
+    "backend": "Kaggle Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+    "registered": "2026-11-11 11:24:08",
+    "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.ply",
+    "axis_fix_deg": [
+      0.0,
+      0.0,
+      -90.0
+    ],
+    "provenance": "triposr_kaggle_cached",
+    "level": "L2_cached_reconstruction"
+  }
+}

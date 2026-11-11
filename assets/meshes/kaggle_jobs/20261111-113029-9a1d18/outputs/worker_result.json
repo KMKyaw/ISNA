@@ -1,0 +1,83 @@
+{
+  "model_load_s": 30.9,
+  "device": "cuda:0",
+  "items": [
+    {
+      "asset_id": "robot_1b8e48568efd4dc3",
+      "ok": true,
+      "input_sha256": "bce188bf9e00c1c7fc4693bc98731161df0dfc7528464330d759a293b1d15001",
+      "input_sha256_match": true,
+      "inference_s": 4.094,
+      "extract_s": 2.425,
+      "raw_faces": 71372,
+      "components_total": 5,
+      "components_kept": 1,
+      "faces_inverted": true,
+      "volume": 0.03616774797809034,
+      "faces": 71368,
+      "vertices": 35684,
+      "watertight": true,
+      "extents": [
+        0.5501988530158997,
+        0.5000689029693604,
+        0.9473393261432648
+      ],
+      "bounds": [
+        [
+          -0.2894544005393982,
+          -0.23565006256103516,
+          -0.4946320354938507
+        ],
+        [
+          0.26074445247650146,
+          0.2644188404083252,
+          0.45270729064941406
+        ]
+      ],
+      "has_vertex_colors": true,
+      "peak_gpu_mem_mb": 2379.5
+    }
+  ],
+  "load_info": {
+    "ckpt_tensors": 549,
+    "model_tensors": 549,
+    "unmatched_model": [
+      "image_tokenizer.model.layers.0.attention.q_proj.weight",
+      "image_tokenizer.model.layers.0.attention.q_proj.bias",
+      "image_tokenizer.model.layers.0.attention.k_proj.weight",
+      "image_tokenizer.model.layers.0.attention.k_proj.bias",
+      "image_tokenizer.model.layers.0.attention.v_proj.weight",
+      "image_tokenizer.model.layers.0.attention.v_proj.bias",
+      "image_tokenizer.model.layers.0.attention.o_proj.weight",
+      "image_tokenizer.model.layers.0.attention.o_proj.bias",
+      "image_tokenizer.model.layers.0.layernorm_before.weight",
+      "image_tokenizer.model.layers.0.layernorm_before.bias",
+      "image_tokenizer.model.layers.0.layernorm_after.weight",
+      "image_tokenizer.model.layers.0.layernorm_after.bias"
+    ],
+    "unmatched_ckpt": [
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.value.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.value.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.output.dense.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.output.dense.bias",
+      "image_tokenizer.model.encoder.layer.0.intermediate.dense.weight",
+      "image_tokenizer.model.encoder.layer.0.intermediate.dense.bias",
+      "image_tokenizer.model.encoder.layer.0.output.dense.weight",
+      "image_tokenizer.model.encoder.layer.0.output.dense.bias"
+    ],
+    "n_unmatched_model": 192,
+    "n_unmatched_ckpt": 192,
+    "remapped": 192,
+    "remap_examples": [
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.weight -> image_tokenizer.model.layers.0.attention.q_proj.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.bias -> image_tokenizer.model.layers.0.attention.q_proj.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.weight -> image_tokenizer.model.layers.0.attention.k_proj.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.bias -> image_tokenizer.model.layers.0.attention.k_proj.bias"
+    ],
+    "strict_load_ok": true
+  }
+}

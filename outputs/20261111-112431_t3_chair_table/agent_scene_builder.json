@@ -1,0 +1,119 @@
+{
+  "agent": "scene_builder",
+  "status": "success",
+  "output": {
+    "dims": {
+      "wooden_chair": [
+        0.6166229763525887,
+        0.7056530805223138,
+        1.0
+      ],
+      "round_table": [
+        0.8474165848138742,
+        0.9129942762978199,
+        1.0
+      ]
+    },
+    "placements": {
+      "wooden_chair": {
+        "id": "wooden_chair",
+        "dims": [
+          0.6166229763525887,
+          0.7056530805223138,
+          1.0
+        ],
+        "position": [
+          0.9320197805832313,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "beside round_table (gap 0.20)"
+        ]
+      },
+      "round_table": {
+        "id": "round_table",
+        "dims": [
+          0.8474165848138742,
+          0.9129942762978199,
+          1.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "layout root"
+        ]
+      }
+    },
+    "objects": [
+      {
+        "id": "wooden_chair",
+        "size_m": 1.0,
+        "color": [
+          0.47,
+          0.3,
+          0.18
+        ],
+        "provenance": "triposr_kaggle_cached",
+        "rig": false,
+        "source": "mesh",
+        "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.ply",
+        "axis_fix_deg": [
+          0.0,
+          0.0,
+          90.0
+        ],
+        "dims_target": [
+          0.6166,
+          0.7057,
+          1.0
+        ]
+      },
+      {
+        "id": "round_table",
+        "size_m": 1.0,
+        "color": [
+          0.45,
+          0.28,
+          0.16
+        ],
+        "provenance": "triposr_kaggle_cached",
+        "rig": false,
+        "source": "mesh",
+        "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.ply",
+        "axis_fix_deg": [
+          0.0,
+          0.0,
+          90.0
+        ],
+        "dims_target": [
+          0.8474,
+          0.913,
+          1.0
+        ]
+      }
+    ]
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.115,
+  "tool_calls": [
+    {
+      "tool": "measure_mesh",
+      "ok": true,
+      "duration_s": 0.091
+    },
+    {
+      "tool": "measure_mesh",
+      "ok": true,
+      "duration_s": 0.023
+    }
+  ],
+  "metrics": {}
+}

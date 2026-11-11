@@ -107,27 +107,35 @@ class AudioAgent(Agent):
     max_attempts = 2
     timeout_s = 300
 
+    CONTACT_COMPAT = {"impact": {"impact", "thud"}, "thud": {"thud", "impact", "bounce"},
+                      "bounce": {"bounce", "thud"}}
+
     def anchor(self, spec: SceneSpec, tl: Timeline) -> list[dict]:
+        """Contact sounds -> matching animation contact events; continuous sounds
+        (roll/whoosh/footstep) -> start of their linked action; else planner time."""
         sound_events = [e for e in tl.events if e.sound]
+        starts = {e.action_id: e for e in tl.events if e.type == "action_start"}
         used = set()
         out = []
-        for ev in spec.audio_events:
-            cand = None
-            how = "planner_time"
-            if ev.linked_action:
-                c = [e for e in sound_events if e.action_id == ev.linked_action and e.id not in used]
-                if c:
-                    cand = min(c, key=lambda e: abs(e.time - ev.time)); how = "linked_action"
-            if cand is None:
-                compat = {"impact": {"impact", "thud"}, "thud": {"thud", "impact", "bounce"},
-                          "bounce": {"bounce", "thud"}}.get(ev.type.value, {ev.type.value})
-                c = [e for e in sound_events if e.sound in compat and e.id not in used
-                     and abs(e.time - ev.time) <= 1.5]
-                if c:
-                    cand = min(c, key=lambda e: abs(e.time - ev.time)); how = "nearest_same_type"
-            t = cand.time if cand else ev.time
-            if cand:
-                used.add(cand.id)
+        # contact sounds first so continuous sounds can never steal their anchors
+        order = sorted(spec.audio_events, key=lambda e: e.type.value not in self.CONTACT_COMPAT)
+        for ev in order:
+            cand, how, t = None, "planner_time", ev.time
+            compat = self.CONTACT_COMPAT.get(ev.type.value)
+            if compat:
+                pool = [e for e in sound_events if e.sound in compat and e.id not in used]
+                if ev.linked_action:
+                    c = [e for e in pool if e.action_id == ev.linked_action]
+                    if c:
+                        cand = min(c, key=lambda e: abs(e.time - ev.time)); how = "linked_action_contact"
+                if cand is None:
+                    c = [e for e in pool if abs(e.time - ev.time) <= 1.5]
+                    if c:
+                        cand = min(c, key=lambda e: abs(e.time - ev.time)); how = "nearest_contact_same_type"
+                if cand:
+                    used.add(cand.id); t = cand.time
+            elif ev.linked_action and ev.linked_action in starts:
+                cand = starts[ev.linked_action]; how = "linked_action_start"; t = cand.time
             out.append({"id": ev.id, "type": ev.type.value, "planned_time": ev.time,
                         "time": round(t, 4), "frame": spec.t2f(t), "anchored_to": cand.id if cand else None,
                         "anchor_method": how, "offset_from_plan_s": round(t - ev.time, 4),

@@ -137,8 +137,12 @@ def prepare_mesh_asset(spec):
     obj = import_mesh(spec["mesh_path"])
     info = {"source": "mesh", "mesh_path": spec["mesh_path"],
             "faces_raw": len(obj.data.polygons), "verts_raw": len(obj.data.vertices)}
-    rx, ry, rz = [math.radians(a) for a in spec.get("axis_fix_deg", [0, 0, 0])]
-    rot = (Matrix.Rotation(rz, 4, "Z") @ Matrix.Rotation(ry, 4, "Y") @ Matrix.Rotation(rx, 4, "X"))
+    if spec.get("orient_matrix"):
+        rot = Matrix(spec["orient_matrix"]).to_4x4()   # axis fix + ground alignment
+        info["tilt_corrected_deg"] = spec.get("tilt_corrected_deg")
+    else:
+        rx, ry, rz = [math.radians(a) for a in spec.get("axis_fix_deg", [0, 0, 0])]
+        rot = (Matrix.Rotation(rz, 4, "Z") @ Matrix.Rotation(ry, 4, "Y") @ Matrix.Rotation(rx, 4, "X"))
     obj.data.transform(rot)
     mn, mx = mesh_bounds(obj)
     ext = mx - mn
@@ -226,8 +230,9 @@ def add_procedural_rig(obj, spec, kick_windows):
     for w in kick_windows:
         s, c, e = w["start_frame"], w["contact_frame"], w["end_frame"]
         wind = s + int(0.7 * (c - s))
-        for fr, leg_ang, body_ang in ((s, 0, 0), (wind, -40, 5), (c, 55, -8), (e, 0, 0)):
-            # bone local X axis: positive swings the foot forward (-Y)
+        for fr, leg_ang, body_ang in ((s, 0, 0), (wind, 40, -5), (c, -55, 8), (e, 0, 0)):
+            # sign verified by measurement: negative X rotation of the downward
+            # leg bone moves the foot towards local -Y (the character's front)
             pb_leg.rotation_euler = (math.radians(leg_ang), 0, 0)
             pb_body.rotation_euler = (math.radians(body_ang), 0, 0)
             pb_leg.keyframe_insert("rotation_euler", frame=fr)
@@ -297,6 +302,11 @@ def configure_camera(cam_spec):
     for k in cam_spec.get("target_keys", []):
         target.location = k["location"]
         target.keyframe_insert("location", frame=k["frame"])
+    for k in cam_spec.get("track_keys", []):          # tracking camera
+        target.location = k["target"]
+        target.keyframe_insert("location", frame=k["frame"])
+        cam.location = k["location"]
+        cam.keyframe_insert("location", frame=k["frame"])
     bpy.context.scene.camera = cam
     return cam
 

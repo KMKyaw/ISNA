@@ -1,0 +1,26 @@
+{"ts": 1794372320.397, "agent": "orchestrator", "event": "spec_loaded", "msg": "outputs/m2_planner/test1_spec.json"}
+{"ts": 1794372320.399, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1794372320.399, "agent": "asset_generation", "event": "cache_hit", "msg": "red_ball -> /Users/kaungmyatkyaw/ISNA/assets/images/red_ball_4e7623801d916bcd/raw.png"}
+{"ts": 1794372320.399, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 0.0, "fallbacks": [], "errors": []}
+{"ts": 1794372320.399, "agent": "reconstruction", "event": "start", "msg": "Turn generated object images into 3D meshes with TripoSR on Kaggle GPUs", "uses_llm": false, "allowed_tools": ["kaggle_check", "kaggle_run_job"]}
+{"ts": 1794372320.4, "agent": "reconstruction", "event": "cache_hit", "msg": "red_ball <- job 20261111-112042-91bdbf"}
+{"ts": 1794372320.4, "agent": "reconstruction", "event": "end", "status": "success", "duration_s": 0.001, "fallbacks": [], "errors": []}
+{"ts": 1794372320.4, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794372320.537, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 0.137}
+{"ts": 1794372320.538, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 0.137, "fallbacks": [], "errors": []}
+{"ts": 1794372320.538, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1794372320.542, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.004, "fallbacks": [], "errors": []}
+{"ts": 1794372320.544, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1794372320.548, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.004}
+{"ts": 1794372320.55, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1794372320.551, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.001}
+{"ts": 1794372320.552, "agent": "audio", "event": "end", "status": "success", "duration_s": 0.007, "fallbacks": [], "errors": []}
+{"ts": 1794372320.556, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794372383.516, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 62.959}
+{"ts": 1794372383.525, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 62.967, "fallbacks": [], "errors": []}
+{"ts": 1794372384.225, "agent": "audio", "event": "tool_call", "tool": "ffmpeg_mux", "ok": true, "duration_s": 0.698}
+{"ts": 1794372384.227, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1794372384.318, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.085}
+{"ts": 1794372384.62, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.052}
+{"ts": 1794372394.611, "agent": "verification", "event": "tool_call", "tool": "vlm_judge", "ok": true, "duration_s": 9.962}
+{"ts": 1794372394.612, "agent": "verification", "event": "end", "status": "success", "duration_s": 10.385, "fallbacks": [], "errors": []}

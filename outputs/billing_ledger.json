@@ -48,8 +48,57 @@
       "est_usd": 0.015,
       "object": "round_table",
       "prompt_hash": "a8389ec386ca5cb8"
+    },
+    {
+      "ts": 1794371390.889575,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "attempt": 1
+    },
+    {
+      "ts": 1794371407.849657,
+      "kind": "image:gpt-image-1-mini:medium",
+      "est_usd": 0.015,
+      "object": "robot",
+      "prompt_hash": "1b8e48568efd4dc3"
+    },
+    {
+      "ts": 1794371850.332992,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794372158.602031,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794372384.654546,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794372458.413297,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794372623.641833,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
     }
   ],
-  "est_total_usd": 0.12,
-  "images": 4
+  "est_total_usd": 0.255,
+  "images": 5
 }

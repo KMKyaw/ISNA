@@ -1,0 +1,274 @@
+{
+  "agent": "verification",
+  "status": "success",
+  "output": {
+    "summary": {
+      "pipeline": {
+        "passed": 6,
+        "total": 6,
+        "status": "pass"
+      },
+      "spec": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "assets": {
+        "passed": 3,
+        "total": 3,
+        "status": "pass"
+      },
+      "scene": {
+        "passed": 8,
+        "total": 8,
+        "status": "pass"
+      },
+      "spatial": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "temporal": {
+        "passed": 4,
+        "total": 4,
+        "status": "pass"
+      },
+      "audio_sync": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "video": {
+        "passed": 7,
+        "total": 7,
+        "status": "pass"
+      },
+      "semantic": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      }
+    },
+    "groups": {
+      "pipeline": [
+        {
+          "check": "agent:scene_planner",
+          "passed": null,
+          "detail": "skipped",
+          "fallbacks": [
+            "spec loaded from outputs/m2_planner/test1_spec.json"
+          ]
+        },
+        {
+          "check": "agent:asset_generation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:reconstruction",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:animation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:audio",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder_render",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        }
+      ],
+      "spec": [
+        {
+          "check": "schema_valid",
+          "passed": true,
+          "detail": "2 objects, 1 actions, 1 relations"
+        }
+      ],
+      "assets": [
+        {
+          "check": "red_ball:image",
+          "passed": true,
+          "detail": "/Users/kaungmyatkyaw/ISNA/assets/images/red_ball_4e7623801d916bcd/raw.png"
+        },
+        {
+          "check": "red_ball:mesh",
+          "passed": true,
+          "detail": "triposr_kaggle_cached: /Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/red_ball_4e7623801d916bcd/mesh.ply",
+          "provenance": "triposr_kaggle_cached",
+          "level": "L2_cached_reconstruction"
+        },
+        {
+          "check": "blue_cube:primitive",
+          "passed": true,
+          "detail": "planner requested procedural primitive",
+          "provenance": "procedural_primitive"
+        }
+      ],
+      "scene": [
+        {
+          "check": "red_ball:imported",
+          "passed": true,
+          "detail": "source=mesh, faces=12000, vcol=Col"
+        },
+        {
+          "check": "red_ball:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 49"
+        },
+        {
+          "check": "red_ball:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "red_ball:above_ground",
+          "passed": true,
+          "detail": "min z -0.001 m"
+        },
+        {
+          "check": "blue_cube:imported",
+          "passed": true,
+          "detail": "source=primitive, faces=None, vcol=None"
+        },
+        {
+          "check": "blue_cube:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 49"
+        },
+        {
+          "check": "blue_cube:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "blue_cube:above_ground",
+          "passed": true,
+          "detail": "min z 0.000 m"
+        }
+      ],
+      "spatial": [
+        {
+          "check": "red_ball left_of blue_cube",
+          "passed": true,
+          "detail": "subj max-x -0.75 <= obj min-x -0.15 (frame 1)"
+        }
+      ],
+      "temporal": [
+        {
+          "check": "red_ball:keyframes",
+          "passed": true,
+          "detail": "1008 keyframes"
+        },
+        {
+          "check": "blue_cube:keyframes",
+          "passed": true,
+          "detail": "1008 keyframes"
+        },
+        {
+          "check": "a0:roll_displacement",
+          "passed": true,
+          "detail": "moved 0.55 m between frames 1-49"
+        },
+        {
+          "check": "blue_cube:static_stays_static",
+          "passed": true,
+          "detail": "drift 0.0000 m"
+        }
+      ],
+      "audio_sync": [
+        {
+          "check": "s1_impact:onset_vs_event",
+          "passed": true,
+          "detail": "expected 2.000s (anim event a0_arrival frame 49), measured onset 2.0s, error 0.0 ms (tol 52 ms)",
+          "anchored": true,
+          "planner_offset_s": 1.0
+        },
+        {
+          "check": "detected_onsets",
+          "passed": null,
+          "detail": "[0.002, 2.0, 2.33]"
+        }
+      ],
+      "video": [
+        {
+          "check": "video_stream",
+          "passed": true,
+          "detail": "h264 640x480"
+        },
+        {
+          "check": "frame_count",
+          "passed": true,
+          "detail": "144 frames (expected 144)"
+        },
+        {
+          "check": "resolution",
+          "passed": true,
+          "detail": "640x480"
+        },
+        {
+          "check": "frame_rate",
+          "passed": true,
+          "detail": "24/1"
+        },
+        {
+          "check": "audio_stream",
+          "passed": true,
+          "detail": "aac"
+        },
+        {
+          "check": "av_duration_match",
+          "passed": true,
+          "detail": "video 6.000s audio 6.000s expected 6.000s"
+        },
+        {
+          "check": "frames_not_blank",
+          "passed": true,
+          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 23.23, \"mean\": 168.38}, {\"t\": 3.0, \"ok\": true, \"std\": 23.45, \"mean\": 168.49}, {\"t\": 5.9, \"ok\": true, \"std\": 23.46, \"mean\": 168.48}]"
+        }
+      ],
+      "semantic": [
+        {
+          "check": "llm_judge",
+          "passed": null,
+          "detail": "semantic judge not enabled for this run; semantic correctness NOT established by file checks"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 2.069,
+  "tool_calls": [
+    {
+      "tool": "ffprobe",
+      "ok": true,
+      "duration_s": 0.59
+    },
+    {
+      "tool": "decode_audio",
+      "ok": true,
+      "duration_s": 0.371
+    }
+  ],
+  "metrics": {}
+}

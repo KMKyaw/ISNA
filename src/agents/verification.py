@@ -89,17 +89,25 @@ def detect_onsets(x: np.ndarray, sr: int = 48000, hop_ms: float = 2.0) -> list[f
     hop = int(sr * hop_ms / 1000)
     if len(x) < hop * 4:
         return []
+    # transient emphasis: first difference acts as a high-pass filter, so slow
+    # continuous sounds (roll rumble) do not mask the onset of an impact
+    x = np.diff(x, prepend=x[:1]) * 8.0
     n = len(x) // hop
     env = np.sqrt(np.mean(x[: n * hop].reshape(n, hop) ** 2, axis=1))
-    floor = max(np.median(env), 1e-4)
-    thr = max(floor * 8, 0.02)
+    floor = max(float(np.median(env)), 1e-4)
+    abs_thr = max(floor * 8, 0.02)
+    look = max(1, int(60 / hop_ms))            # 60 ms background window
     onsets, armed = [], True
     for i in range(1, n):
+        bg = float(np.median(env[max(0, i - look):i]))
+        thr = max(abs_thr, 5.0 * bg)            # must stand out from what is already sounding
         if armed and env[i] >= thr and env[i - 1] < thr:
             onsets.append(i * hop_ms / 1000.0)
             armed = False
-        elif not armed and env[i] < thr / 4:   # hysteresis: re-arm only after decay
+        elif not armed and env[i] < 2.0 * bg + abs_thr / 4:
             armed = True
+        elif not armed and onsets and (i * hop_ms / 1000.0 - onsets[-1]) > 0.08 and env[i] >= 5.0 * bg and env[i] > abs_thr * 2:
+            onsets.append(i * hop_ms / 1000.0)  # new transient on top of a sustained sound
     return onsets
 
 
@@ -289,7 +297,7 @@ class VerificationAgent(Agent):
                     err = abs(near - ev["time"]) if near is not None else None
                     anim = next((e for e in tl.get("events", []) if e["id"] == ev.get("anchored_to")), None)
                     G["audio_sync"].append(_chk(
-                        f"{ev['id']}:onset_vs_event", err is not None and err <= tol,
+                        f"{ev['id']}:onset_vs_event", err is not None and err <= tol and anim is not None,
                         f"expected {ev['time']:.3f}s (anim event {anim['id'] if anim else 'none'} frame "
                         f"{anim['frame'] if anim else '-'}), measured onset {near if near is None else round(near, 3)}s, "
                         f"error {err if err is None else round(err * 1000, 1)} ms (tol {tol * 1000:.0f} ms)",
@@ -301,10 +309,15 @@ class VerificationAgent(Agent):
         if p.get("semantic_judge") and mp4 and mp4.exists():
             try:
                 self.uses_llm = True
-                verdict = self.tool("vlm_judge", spec, mp4)
+                ev_t = [e["time"] for e in tl.get("events", []) if e.get("sound") or e["type"] == "contact"]
+                verdict = self.tool("vlm_judge", spec, mp4, ev_t)
                 for c in verdict.get("criteria", []):
-                    G["semantic"].append(_chk(f"llm_judge:{c['criterion'][:60]}", c["satisfied"], c["reason"],
-                                              judged_by=verdict.get("model")))
+                    vv = getattr(c["verdict"], "value", c["verdict"])
+                    pv = {"satisfied": True, "not_satisfied": False}.get(vv)
+                    G["semantic"].append(_chk(f"llm_judge:{c['criterion'][:60]}", pv,
+                                              f"[{vv}] {c['reason']}", judged_by=verdict.get("model")))
+                G["semantic"].append(_chk("llm_judge:overall_matches_prompt", verdict.get("overall_matches_prompt"),
+                                          f"frames at {verdict.get('frame_times')}", judged_by=verdict.get("model")))
             except Exception as e:  # noqa: BLE001
                 G["semantic"].append(_chk("llm_judge", None, f"not run: {e}"))
         else:
@@ -322,14 +335,21 @@ class VerificationAgent(Agent):
 
 # ---------------------------------------------------------------- optional VLM judge
 
-def vlm_judge(spec: SceneSpec, mp4: Path, gate=None) -> dict:
+def vlm_judge(spec: SceneSpec, mp4: Path, gate=None, event_times: list[float] | None = None) -> dict:
     """Ask a vision-capable model whether sampled frames satisfy the criteria."""
     from pydantic import BaseModel
     from src.utils.openai_client import client, pick_model, with_retries, EST_COST
 
+    from enum import Enum
+
+    class V(str, Enum):
+        satisfied = "satisfied"
+        not_satisfied = "not_satisfied"
+        not_visually_verifiable = "not_visually_verifiable"
+
     class Crit(BaseModel):
         criterion: str
-        satisfied: bool
+        verdict: V
         reason: str
 
     class Verdict(BaseModel):
@@ -340,11 +360,18 @@ def vlm_judge(spec: SceneSpec, mp4: Path, gate=None) -> dict:
     if gate:
         gate.charge("planner_call", EST_COST["planner_call"], {"model": model, "purpose": "vlm_judge"})
     dur = spec.n_frames / spec.fps
-    times = [0.0] + [round(dur * k / 5, 2) for k in range(1, 5)] + [round(dur - 0.05, 2)]
+    times = [0.0] + [round(dur * k / 4, 2) for k in range(1, 4)] + [round(dur - 0.05, 2)]
+    # add frames at key animation events (e.g. kick contact) so interactions are visible
+    for t in sorted(set(round(t, 2) for t in (event_times or [])))[:4]:
+        if all(abs(t - u) > 0.2 for u in times):
+            times.append(t)
+    times = sorted(times)
     content = [{"type": "input_text", "text":
-                f"Prompt: {spec.prompt}\nThese are frames at t={times} s of a rendered 3D animation. "
-                "The rendering is intentionally low-poly/simple. Judge each criterion ONLY from the frames; "
-                "audio is not visible to you, so mark audio criteria as satisfied=false with reason 'not visually verifiable'.\n"
+                f"Prompt: {spec.prompt}\nThe images are frames at t={times} s (in order) of a rendered 3D animation. "
+                "The rendering is intentionally low-poly/simple. Judge each criterion ONLY from what the frames show. "
+                "Use verdict 'not_visually_verifiable' for anything frames cannot show (sound, exact distances). "
+                "The animation engine may shift planned timestamps by up to 0.3 s to keep interactions consistent; "
+                f"actual interaction event times are {event_times or []} s - judge timing against those.\n"
                 "Criteria:\n" + "\n".join(f"- {c}" for c in (spec.acceptance_criteria or [spec.prompt]))}]
     for t in times:
         pr = subprocess.run([settings.FFMPEG_BIN, "-v", "error", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1",

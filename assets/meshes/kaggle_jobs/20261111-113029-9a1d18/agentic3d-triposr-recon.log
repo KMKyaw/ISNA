@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":7.806846425,"data":"[stage] {\"stage\": \"env\", \"t\": 7.11, \"gpu\": \"Tesla T4, 15360 MiB, 580.178.04\\nTesla T4, 15360 MiB, 580.178.04\", \"internet\": true}\n"}
+,{"stream_name":"stdout","time":8.216574714,"data":"[stage] {\"stage\": \"manifest\", \"t\": 7.52, \"job_id\": \"20261111-113029-9a1d18\", \"n_items\": 1}\n"}
+,{"stream_name":"stdout","time":15.195443408,"data":"[stage] {\"stage\": \"pip\", \"t\": 14.5, \"rc\": 0}\n"}
+,{"stream_name":"stdout","time":28.068889217,"data":"[stage] {\"stage\": \"code\", \"t\": 27.37, \"commit\": \"107cefdc244c39106fa830359024f6a2f1c78871\"}\n"}
+,{"stream_name":"stdout","time":78.561801309,"data":"[stage] {\"stage\": \"worker\", \"t\": 77.86, \"attempt\": 1, \"rc\": 0, \"seconds\": 50.5}\n"}
+,{"stream_name":"stdout","time":78.561853864,"data":"[item] {\"asset_id\": \"robot_1b8e48568efd4dc3\", \"ok\": true, \"input_sha256\": \"bce188bf9e00c1c7fc4693bc98731161df0dfc7528464330d759a293b1d15001\", \"input_sha256_match\": true, \"inference_s\": 4.094, \"extract_s\": 2.425, \"raw_faces\": 71372, \"components_total\": 5, \"components_kept\": 1, \"faces_inverted\": true, \"volume\": 0.03616774797809034, \"faces\": 71368, \"vertices\": 35684, \"watertight\": true, \"extents\": [0.5501988530158997, 0.5000689029693604, 0.9473393261432648], \"bounds\": [[-0.2894544005393982, -0.23565006256103516, -0.4946320354938507], [0.26074445247650146, 0.2644188404083252, 0.45270729064941406]], \"has_\n"}
+,{"stream_name":"stdout","time":78.561867877,"data":"\n"}
+,{"stream_name":"stdout","time":78.561875462,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":78.561878751,"data":"/tmp/TripoSR/tsr/utils.py:376: UserWarning: Using torch.cross without specifying the dim arg is deprecated.\n"}
+,{"stream_name":"stdout","time":78.561881924,"data":"Please either pass the dim explicitly or simply use torch.linalg.cross.\n"}
+,{"stream_name":"stdout","time":78.561884912,"data":"The default value of dim will change to agree with that of linalg.cross in a future release. (Triggered internally at /pytorch/aten/src/ATen/native/Cross.cpp:63.)\n"}
+,{"stream_name":"stdout","time":78.561888012,"data":"  right = F.normalize(torch.cross(lookat, up), dim=-1)\n"}
+,{"stream_name":"stdout","time":78.561890888,"data":"\n"}
+,{"stream_name":"stderr","time":80.939289696,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":80.939317748,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":81.147880777,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":81.147904186,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":81.899968764,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":82.81729859000001,"data":"[NbConvertApp] Writing 312316 bytes to __results__.html\n"}
+]

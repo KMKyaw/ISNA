@@ -1,0 +1,156 @@
+# Implementation notes
+
+All facts below were observed during development on 2026-11-11, unless marked otherwise.
+
+## 1. Environment (detected, not assumed)
+
+| Item | Local | Kaggle job (from `report.json`) |
+|---|---|---|
+| OS | macOS 15.3.1, Apple Silicon (arm64) | Linux container |
+| Python | 3.14.7 (project venv) | recorded in report |
+| Blender | 5.3.0, installed with `brew install --cask blender` (it was not installed beforehand) | not used |
+| FFmpeg | 7.1.1 | – |
+| GPU | Apple integrated (used by EEVEE only; no local model inference) | **Tesla T4 15 GB**, CUDA capability 7.5 |
+| DL stack | – | torch 2.11.0+cu130, transformers 5.20.2 |
+| Kaggle CLI | 2.2.4, OAuth auth. `kaggle quota` reported GPU 27.4 h of 30 h remaining (refresh 2026-11-14) | – |
+| OpenAI SDK | 3.49.0. Models chosen from `models.list()` for this key: planner `gpt-5-mini`; images `gpt-image-1-mini` (`gpt-image-1` was not available to this key) | – |
+
+Note: the handover mentioned a local GTX 1080. This machine is an Apple Silicon Mac, so local
+CUDA inference was never an option, and all 3D reconstruction ran on Kaggle as intended.
+
+## 2. Scene specification (`src/schemas/scene.py`)
+
+- Pydantic v2 models: `SceneSpec`, `SceneObject`, `Relationship`, `Action`, `AudioEvent`, `DialogueLine`, `CameraSpec`, `EnvironmentSpec`, plus free-text `acceptance_criteria` (from proposal §5).
+- Closed enums: 6 actions, 7 relations, 6 sound types, 4 camera presets, 3 lighting presets.
+- Validation rejects:
+  - unknown actions, relations or references;
+  - `end_time ≤ start_time`, or actions past the scene end;
+  - a kick or approach without a target;
+  - ids that are not lower_snake_case (so no code-like strings);
+  - more than 5 objects.
+- Action parameters are typed and bounded fields (`distance_m`, `angle_deg`, `count`, …); there is no free-form dict.
+- The LLM sees a separate strict schema (`PlannerOutput`: all fields required, optional ones nullable) that is converted into `SceneSpec`.
+
+## 3. Scene Planner (`src/agents/scene_planner.py`)
+
+- `client.responses.parse(model, instructions, input, text_format=PlannerOutput, reasoning={"effort": "low"})` (Structured Outputs).
+- Its output is then validated with `SceneSpec`. On failure, the validation error text is sent back for a corrected spec, up to 3 attempts. In all recorded runs the first attempt validated.
+- Every call first passes the billing gate (`--allow-billable`, a persisted estimated budget, logged token usage).
+
+## 4. Asset Generation (`src/agents/asset_generation.py`)
+
+- Prompt template: one isolated object, full visibility, three-quarter view, plain light-grey background, soft light, no shadows, simple low-poly shapes. Characters additionally get "standing upright… legs and arms clearly visible", which helps the rig.
+- Requests `background="transparent", output_format="png"`. `gpt-image-1-mini` returned real alpha for all 5 images generated. A local border flood-fill mask is the fallback (not needed so far).
+- Preprocessing replicates TripoSR's reference pipeline (`tsr.utils.resize_foreground` and the grey composite in `run.py`): crop to alpha, pad square, foreground ratio 0.85, composite on 50 % grey, 512². This happens locally, so the Kaggle job never needs `rembg`.
+- Cache key: `sha256(model|quality|size|prompt)[:16]`; index at `assets/images/index.json`.
+
+## 5. Kaggle reconstruction (`kaggle/reconstruction/reconstruct.py`, `src/cloud/kaggle_runner.py`)
+
+Flow (all through the official CLI):
+
+1. `stage_inputs`: copy the images and write `job_manifest.json` (job_id, per-image SHA-256, params).
+2. `kaggle datasets create` (private by default; no `--public`), then `kaggle datasets version` on later jobs. Poll `kaggle datasets status` until `ready`.
+3. Write `kernel-metadata.json` (script kernel, `is_private: true`, `enable_gpu`, `enable_internet`, `dataset_sources`), then run `kaggle kernels push -p … -t 3600 --accelerator NvidiaTeslaT4`. A T4 was chosen deliberately: Kaggle's other default, the P100 (sm_60), is not supported by current PyTorch CUDA builds.
+4. Poll `kaggle kernels status` every 30 s (1 h timeout). Then `kaggle kernels logs` and `kaggle kernels output -p …`.
+5. `verify_outputs` checks:
+   - `report.json` exists, and its `job_id` equals the submitted id, which rejects stale outputs;
+   - every input hash matches;
+   - every mesh loads in trimesh with more than 100 faces and non-zero extents.
+6. Limits: at most 2 submissions per job, and a quota check (≥ 0.5 GPU-hours remaining) before submitting.
+
+Compatibility problems found on the 2026 Kaggle image, and their fixes:
+
+| Problem | Evidence | Fix |
+|---|---|---|
+| `torchmcubes` needs a CUDA C++ build | TripoSR `requirements.txt` | A shim module backed by `skimage.measure.marching_cubes`, returning the same `(x,y,z)` vertex order TripoSR expects (it swaps `[2,1,0]` afterwards). |
+| Inverted face winding from the shim | Signed volume < 0 for all meshes | `mesh.invert()` when the volume is negative (logged as `faces_inverted`). |
+| `rembg` is imported at module level in `tsr/utils.py` | source | Stub module. Background removal happens locally from the API alpha channel. |
+| **transformers 5.20 renamed ViT parameters** (`encoder.layer.N.attention.attention.query` → `layers.N.attention.q_proj`, `intermediate.dense` → `mlp.fc1`, `output.dense` → `mlp.fc2`, …), so TripoSR's strict `load_state_dict` failed | Job `20261111-111240-15720c` (2 submissions, both failed). Downgrading to `transformers==4.44.2` also failed to install. | An explicit rename table, verified against the `modeling_vit.py` of the transformers 5.20.2 wheel, then a **strict** load (all 549 tensors, identical shapes). The registration order also changed, so naive order-based remapping would have been wrong. |
+| Floaters from the shadow region | `components_total` 13 (ball) | Keep connected components with ≥ 5 % of the largest component's faces. |
+
+Successful job `20261111-112042-91bdbf` (4 images): 195 s end to end, of which the kernel took 108 s. Model load 30.8 s; inference 0.82–0.84 s per image (5.6 s for the first, including CUDA warm-up); marching cubes at 256³ about 2.2 s per mesh; peak GPU memory 2.38 GB. The Test 2 fresh run then reconstructed a new robot image in a second successful job (see evaluation.md).
+
+## 6. Scene Builder (`src/agents/scene_builder.py`, `src/blender/build_scene.py`)
+
+- **Normalisation:**
+  - Axis fix: TripoSR renders azimuth 0, the input view, from +X, so a raw mesh's visible front faces +X. We rotate −90° about Z so it faces the camera side (−Y). The first guess, +90°, showed the chair's back; this was caught visually and fixed.
+  - Ground alignment: fit a plane to the lowest 4 % of vertices and rotate it level. Measured tilts were 1.6–6.4°, inherited from the elevated view in the input image; corrections are capped at 15°.
+  - Uniform scale so the largest dimension equals `size_m`; origin moved to the bottom centre.
+  - Decimate to ≤ 12 k faces (the proposal targets low-poly assets).
+  - TripoSR vertex colours drive a Principled BSDF through a Color Attribute node.
+- **Layout** (`src/agents/layout.py`):
+  - Root = the most-referenced object. Relations are applied breadth-first using bounding boxes and default gaps, with inverse relations when only the subject is placed.
+  - Unrelated objects use the planner's position hint, otherwise a row.
+  - Approach actions get ≥ 2.2 m of travel; pairwise AABB collisions are resolved.
+- **Camera:**
+  - The preset direction gives the view angle.
+  - Distance is fitted to the projected width/height of the motion envelope.
+  - If tracking reduces the needed distance by ≥ 25 %, a **tracking camera** follows the smoothed centroid of all objects, which is part of proposal scope (e) "camera control".
+- **Blender 5.3 specifics:**
+  - The engine id is resolved from the enum (`BLENDER_EEVEE`).
+  - Frames render to PNG and FFmpeg muxes H.264 + AAC, avoiding Blender's changing FFmpeg-output API.
+  - Keyframe counts are read through `bpy_extras.anim_utils.action_get_channelbag_for_slot` (slotted actions).
+  - Audio is also placed in the VSE (`sequence_editor.strips.new_sound`), so the `.blend` carries the sound.
+- **Ground-truth report:**
+  - Each object's world AABB is computed from evaluated vertices (including armature deformation) at sampled and event frames.
+  - Camera-frustum visibility uses `world_to_camera_view`, plus keyframe counts and skeletal-deformation measurements.
+
+## 7. Animation (`src/agents/motion.py`, `src/agents/animation.py`)
+
+Parametric motion primitives are evaluated in scene time and sampled every frame (24 fps; frame = 1 + round(t·fps)):
+
+| Action | Model |
+|---|---|
+| move | ease-in-out translation (towards target or by direction × distance) |
+| approach | ease-in-out to touching distance (bbox extents along the direction + 3 cm); yaw turns to face the target in the first 20 % |
+| rotate | yaw by `angle_deg` |
+| roll | ease-out (decelerating) translation. **No-slip rotation** angle = distance / radius about axis Z × direction. The origin is compensated so the centre stays at radius height (an early version rotated about the bottom pivot and sank the ball into the ground; caught in a render). |
+| bounce | parabolic hops with 0.6 restitution per hop; each landing is a timed `bounce` event |
+| kick | wind-up lean back, then strike (lean forward + 17 cm lunge), contact at the midpoint, then recover |
+
+Causal consistency rules (logged as `timeline_adjustments`):
+
+- A kick shorter than 0.6 s is lengthened, so it is readable at 24 fps.
+- A kicked object's next roll/move/bounce that starts within 1 s of contact is re-anchored to start exactly at contact. If none exists, a derived roll is added.
+- A roll with a target ends with an `arrival` contact event.
+
+## 8. Procedural rig, experimental (proposal objective (b))
+
+`add_procedural_rig` in `build_scene.py`, used when the planner sets `rigging: true` on a reconstructed mesh:
+
+- A 3-bone armature (`root`, `body`, `kick_leg`) is fitted to the normalised bounding box.
+- Vertex weights are geometric with smooth falloff: lower-right region → `kick_leg`, upper body → `body`, rest → `root`.
+- An Armature modifier deforms the mesh. The armature object carries the object-level path; pose-bone keyframes drive the kick (wind-up 40°, strike −55°).
+
+**What it is:** genuine skeletal deformation of an AI-reconstructed mesh, with no neural rigging model. It is verified by measurement: max vertex displacement 0.52 m, and the kick-leg centroid moves −0.30 m along local −Y, i.e. forward. The first version kicked backwards (+0.19 m); the measurement exposed it and the sign was fixed.
+
+**What it is not:** an anatomically correct skeleton. Weights come from bounding-box heuristics, not from the mesh's actual limbs, so on a thin humanoid the deformation is coarse. UniRig/Puppeteer-style learned rigging (proposal refs [5], [6]) was not integrated.
+
+## 9. Audio (`src/agents/audio.py`)
+
+- **Anchoring:**
+  - Contact sounds (impact/thud/bounce) attach to compatible animation contact events: linked action first, then nearest within 1.5 s.
+  - Continuous sounds (roll/whoosh/footstep) attach to the start of their linked action.
+  - Physical contacts the planner forgot get *derived* sounds.
+  - A bug where a continuous sound "stole" a contact anchor was found in Test 1 and fixed: contact sounds are processed first, and types must be compatible.
+- **Synthesis:** numpy (impact = pitch-dropping sine + noise click; bounce, thud, whoosh, footstep, roll rumble). 48 kHz mono, licence: generated in this project. Optional dialogue uses the local macOS `say` TTS (no network, no cost); the planner produced no dialogue for the test prompts, so it is implemented but not exercised.
+- The WAV length is exactly `n_frames / fps`; FFmpeg muxes with `-t duration`.
+
+## 10. Verification (`src/agents/verification.py`)
+
+- Nine groups; see architecture.md.
+- **Audio-sync** decodes the AAC track back out of the final MP4 and detects onsets: a first-difference (high-pass) RMS envelope at 2 ms hop, with an adaptive threshold of 5× the preceding 60 ms background, so an impact on top of a rolling rumble is still found. The measured onsets are compared with animation event times, with a tolerance of 1 frame + 10 ms (≈ 52 ms).
+- The **semantic** group optionally sends evenly spaced frames, plus frames at interaction events, to `gpt-5-mini` with the planner's acceptance criteria. It returns satisfied / not_satisfied / not_visually_verifiable per criterion, and is reported as a model judgement.
+
+## 11. Development log of defects caught by our own checks
+
+| # | Defect | Caught by | Fix |
+|---|---|---|---|
+| 1 | Rolling ball sank into the ground (rotation about the bottom pivot) | baseline render inspection | origin compensation in the motion model |
+| 2 | Kaggle job failed: transformers 5.x key names | job report (strict load) | rename table + strict load |
+| 3 | Reconstructed chair faced away | preview render | axis fix −90° (TripoSR azimuth-0 convention) |
+| 4 | Impact sound left at the planner time (roll sound stole the anchor) | audio_sync check vs animation contact | anchoring order + type compatibility |
+| 5 | Impact onset masked by the overlapping roll sound (98 ms error) | audio_sync measured from MP4 | high-pass + adaptive onset detector; roll sound anchored to its action start |
+| 6 | Procedural kick swung backwards | `kick_leg_centroid_shift_local` > 0 | bone-angle sign flipped, re-measured |
+| 7 | Objects tiny in wide-motion scenes | contact sheet | tracking camera |
+| 8 | Judge marked audio criteria "false" and penalised 0.1 s timing shifts | semantic group | three-valued verdict + actual event times given to the judge |

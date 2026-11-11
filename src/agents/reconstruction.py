@@ -18,8 +18,9 @@ from src.utils.agent_base import Agent
 
 MESH_INDEX = settings.MESHES_DIR / "index.json"
 # TripoSR's output frame -> our frame (Z up, object front facing -Y / camera).
-# Determined empirically from multi-view renders (docs/implementation.md).
-TRIPOSR_AXIS_FIX = [0.0, 0.0, 90.0]
+# TripoSR renders azimuth 0 (= the input view) from +X, so the visible front faces +X;
+# rotate -90 deg about Z so it faces our camera side (-Y). Verified visually (docs/evidence).
+TRIPOSR_AXIS_FIX = [0.0, 0.0, -90.0]
 
 
 def _load() -> dict:

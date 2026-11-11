@@ -1,0 +1,34 @@
+{
+  "wooden_chair": {
+    "position": [
+      0.9320197805832313,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      0.6166229763525887,
+      0.7056530805223138,
+      1.0
+    ],
+    "notes": [
+      "beside round_table (gap 0.20)"
+    ],
+    "support": null
+  },
+  "round_table": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      0.8474165848138742,
+      0.9129942762978199,
+      1.0
+    ],
+    "notes": [
+      "layout root"
+    ],
+    "support": null
+  }
+}

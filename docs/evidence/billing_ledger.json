@@ -1,0 +1,104 @@
+{
+  "entries": [
+    {
+      "ts": 1794370069.236073,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "attempt": 1
+    },
+    {
+      "ts": 1794370085.6100821,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "attempt": 1
+    },
+    {
+      "ts": 1794370103.746709,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "attempt": 1
+    },
+    {
+      "ts": 1794370176.1383371,
+      "kind": "image:gpt-image-1-mini:medium",
+      "est_usd": 0.015,
+      "object": "red_ball",
+      "prompt_hash": "4e7623801d916bcd"
+    },
+    {
+      "ts": 1794370191.824886,
+      "kind": "image:gpt-image-1-mini:medium",
+      "est_usd": 0.015,
+      "object": "robot",
+      "prompt_hash": "50349ae4113b4d30"
+    },
+    {
+      "ts": 1794370205.419043,
+      "kind": "image:gpt-image-1-mini:medium",
+      "est_usd": 0.015,
+      "object": "wooden_chair",
+      "prompt_hash": "006914230d6c3f2a"
+    },
+    {
+      "ts": 1794370219.786668,
+      "kind": "image:gpt-image-1-mini:medium",
+      "est_usd": 0.015,
+      "object": "round_table",
+      "prompt_hash": "a8389ec386ca5cb8"
+    },
+    {
+      "ts": 1794371390.889575,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "attempt": 1
+    },
+    {
+      "ts": 1794371407.849657,
+      "kind": "image:gpt-image-1-mini:medium",
+      "est_usd": 0.015,
+      "object": "robot",
+      "prompt_hash": "1b8e48568efd4dc3"
+    },
+    {
+      "ts": 1794371850.332992,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794372158.602031,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794372384.654546,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794372458.413297,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794372623.641833,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    }
+  ],
+  "est_total_usd": 0.255,
+  "images": 5
+}

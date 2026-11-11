@@ -1,0 +1,112 @@
+{
+  "scene_id": "red_ball_toward_blue_cube",
+  "description": "A red ball rolls toward and hits a blue cube.",
+  "prompt": "A red ball rolls toward a blue cube.",
+  "duration_seconds": 6.0,
+  "fps": 24,
+  "resolution": [
+    640,
+    480
+  ],
+  "objects": [
+    {
+      "id": "red_ball",
+      "description": "shiny red rubber ball, smooth surface",
+      "category": "ball",
+      "asset_type": "generated_3d",
+      "primitive_fallback": "sphere",
+      "color": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "size_m": 0.2,
+      "position": null,
+      "rotation_z_deg": 0.0,
+      "rigging": false
+    },
+    {
+      "id": "blue_cube",
+      "description": "matte blue wooden cube",
+      "category": "cube",
+      "asset_type": "primitive",
+      "primitive_fallback": "cube",
+      "color": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size_m": 0.3,
+      "position": null,
+      "rotation_z_deg": 0.0,
+      "rigging": false
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "red_ball",
+      "predicate": "left_of",
+      "object": "blue_cube",
+      "distance_m": 0.6
+    }
+  ],
+  "actions": [
+    {
+      "id": "a0",
+      "actor": "red_ball",
+      "type": "roll",
+      "target": "blue_cube",
+      "start_time": 0.0,
+      "end_time": 2.0,
+      "direction": null,
+      "distance_m": null,
+      "angle_deg": null,
+      "height_m": null,
+      "count": null
+    }
+  ],
+  "audio_events": [
+    {
+      "id": "s0_roll",
+      "type": "roll",
+      "time": 0.0,
+      "source": "red_ball",
+      "linked_action": "a0",
+      "volume": 0.8
+    },
+    {
+      "id": "s1_impact",
+      "type": "impact",
+      "time": 1.0,
+      "source": "blue_cube",
+      "linked_action": "a0",
+      "volume": 0.8
+    }
+  ],
+  "dialogue": [],
+  "camera": {
+    "preset": "front",
+    "look_at": null,
+    "distance_m": null,
+    "follow": false
+  },
+  "environment": {
+    "lighting": "day",
+    "ground_color": [
+      0.55,
+      0.6,
+      0.55
+    ],
+    "background_color": [
+      0.7,
+      0.8,
+      0.95
+    ]
+  },
+  "acceptance_criteria": [
+    "The red ball rolls from its starting position and reaches the blue cube before 3s.",
+    "A rolling sound plays while the ball moves.",
+    "An impact sound is heard at the moment the ball contacts the cube (around 1s).",
+    "The blue cube is struck but remains visually in place (no separate action)."
+  ]
+}

@@ -1,0 +1,81 @@
+[orchestrator] spec_loaded {"msg": "outputs/m2_planner/test1_spec.json"}
+[asset_generation] start {"msg": "Generate isolated 2D reference images for objects that need 3D reconstruction"}
+[asset_generation] cache_hit {"msg": "red_ball -> /Users/kaungmyatkyaw/ISNA/assets/images/red_ball_4e7623801d916bcd/raw.png"}
+[asset_generation] end {"status": "success"}
+[reconstruction] start {"msg": "Turn generated object images into 3D meshes with TripoSR on Kaggle GPUs"}
+[reconstruction] cache_hit {"msg": "red_ball <- job 20261111-112042-91bdbf"}
+[reconstruction] end {"status": "success"}
+[scene_builder] start {"msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender"}
+[scene_builder] tool_call {"tool": "measure_mesh"}
+[scene_builder] end {"status": "success"}
+[animation] start {"msg": "Convert supported actions into keyframe timelines and timed interaction events"}
+[animation] end {"status": "success"}
+[audio] start {"msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio"}
+[audio] tool_call {"tool": "synth_sfx"}
+[audio] tool_call {"tool": "synth_sfx"}
+[audio] tool_call {"tool": "write_wav"}
+[audio] end {"status": "success"}
+[scene_builder_render] start {"msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender"}
+[scene_builder_render] tool_call {"tool": "run_blender"}
+[scene_builder_render] end {"status": "success"}
+[audio] tool_call {"tool": "ffmpeg_mux"}
+[verification] start {"msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification"}
+[verification] tool_call {"tool": "ffprobe"}
+[verification] tool_call {"tool": "decode_audio"}
+[verification] tool_call {"tool": "vlm_judge"}
+[verification] end {"status": "success"}
+{
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114520_t1_ball_cube_final",
+  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114520_t1_ball_cube_final/final.mp4",
+  "verification": {
+    "pipeline": {
+      "passed": 6,
+      "total": 6,
+      "status": "pass"
+    },
+    "spec": {
+      "passed": 1,
+      "total": 1,
+      "status": "pass"
+    },
+    "assets": {
+      "passed": 3,
+      "total": 3,
+      "status": "pass"
+    },
+    "scene": {
+      "passed": 8,
+      "total": 8,
+      "status": "pass"
+    },
+    "spatial": {
+      "passed": 1,
+      "total": 1,
+      "status": "pass"
+    },
+    "temporal": {
+      "passed": 4,
+      "total": 4,
+      "status": "pass"
+    },
+    "audio_sync": {
+      "passed": 1,
+      "total": 1,
+      "status": "pass"
+    },
+    "video": {
+      "passed": 7,
+      "total": 7,
+      "status": "pass"
+    },
+    "semantic": {
+      "passed": 2,
+      "total": 3,
+      "status": "fail"
+    }
+  },
+  "fallbacks": [
+    "red_ball: L2_cached_reconstruction"
+  ],
+  "aborted": null
+}

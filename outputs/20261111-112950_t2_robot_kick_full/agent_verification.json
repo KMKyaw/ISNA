@@ -1,0 +1,312 @@
+{
+  "agent": "verification",
+  "status": "success",
+  "output": {
+    "summary": {
+      "pipeline": {
+        "passed": 7,
+        "total": 7,
+        "status": "pass"
+      },
+      "spec": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "assets": {
+        "passed": 3,
+        "total": 3,
+        "status": "pass"
+      },
+      "scene": {
+        "passed": 8,
+        "total": 8,
+        "status": "pass"
+      },
+      "spatial": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "temporal": {
+        "passed": 6,
+        "total": 6,
+        "status": "pass"
+      },
+      "audio_sync": {
+        "passed": 0,
+        "total": 1,
+        "status": "fail"
+      },
+      "video": {
+        "passed": 7,
+        "total": 7,
+        "status": "pass"
+      },
+      "semantic": {
+        "passed": 2,
+        "total": 5,
+        "status": "fail"
+      }
+    },
+    "groups": {
+      "pipeline": [
+        {
+          "check": "agent:scene_planner",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:asset_generation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:reconstruction",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:animation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:audio",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder_render",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        }
+      ],
+      "spec": [
+        {
+          "check": "schema_valid",
+          "passed": true,
+          "detail": "2 objects, 3 actions, 1 relations"
+        }
+      ],
+      "assets": [
+        {
+          "check": "robot:image",
+          "passed": true,
+          "detail": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/raw.png"
+        },
+        {
+          "check": "robot:mesh",
+          "passed": true,
+          "detail": "triposr_kaggle: /Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+          "provenance": "triposr_kaggle",
+          "level": "L1_full_pipeline"
+        },
+        {
+          "check": "ball:primitive",
+          "passed": true,
+          "detail": "planner requested procedural primitive",
+          "provenance": "procedural_primitive"
+        }
+      ],
+      "scene": [
+        {
+          "check": "robot:imported",
+          "passed": true,
+          "detail": "source=mesh, faces=12000, vcol=Col"
+        },
+        {
+          "check": "robot:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 61"
+        },
+        {
+          "check": "robot:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "robot:above_ground",
+          "passed": true,
+          "detail": "min z -0.010 m"
+        },
+        {
+          "check": "ball:imported",
+          "passed": true,
+          "detail": "source=primitive, faces=None, vcol=None"
+        },
+        {
+          "check": "ball:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 61"
+        },
+        {
+          "check": "ball:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "ball:above_ground",
+          "passed": true,
+          "detail": "min z 0.000 m"
+        }
+      ],
+      "spatial": [
+        {
+          "check": "robot left_of ball",
+          "passed": true,
+          "detail": "subj max-x -2.31 <= obj min-x -0.11 (frame 1)"
+        }
+      ],
+      "temporal": [
+        {
+          "check": "robot:keyframes",
+          "passed": true,
+          "detail": "1032 keyframes"
+        },
+        {
+          "check": "ball:keyframes",
+          "passed": true,
+          "detail": "1008 keyframes"
+        },
+        {
+          "check": "a0:approach_reaches_target",
+          "passed": true,
+          "detail": "moved 2.17 m; end gap 0.05 m (start centre distance 2.62 m)"
+        },
+        {
+          "check": "a1:kick_animated",
+          "passed": true,
+          "detail": "kick keyframed frames 54-63; skeletal deformation 0.518 m"
+        },
+        {
+          "check": "a2:roll_displacement",
+          "passed": true,
+          "detail": "moved 3.00 m between frames 59-121"
+        },
+        {
+          "check": "ball:moves_only_after_contact",
+          "passed": true,
+          "detail": "motion before contact 0.000 m, after 3.00 m (contact frame 61)"
+        }
+      ],
+      "audio_sync": [
+        {
+          "check": "s0_impact:onset_vs_event",
+          "passed": false,
+          "detail": "expected 2.500s (anim event a1_contact frame 61), measured onset 2.402s, error 98.0 ms (tol 52 ms)",
+          "anchored": true,
+          "planner_offset_s": 0.1
+        },
+        {
+          "check": "detected_onsets",
+          "passed": null,
+          "detail": "[2.402]"
+        }
+      ],
+      "video": [
+        {
+          "check": "video_stream",
+          "passed": true,
+          "detail": "h264 640x480"
+        },
+        {
+          "check": "frame_count",
+          "passed": true,
+          "detail": "144 frames (expected 144)"
+        },
+        {
+          "check": "resolution",
+          "passed": true,
+          "detail": "640x480"
+        },
+        {
+          "check": "frame_rate",
+          "passed": true,
+          "detail": "24/1"
+        },
+        {
+          "check": "audio_stream",
+          "passed": true,
+          "detail": "aac"
+        },
+        {
+          "check": "av_duration_match",
+          "passed": true,
+          "detail": "video 6.000s audio 6.000s expected 6.000s"
+        },
+        {
+          "check": "frames_not_blank",
+          "passed": true,
+          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 16.57, \"mean\": 171.65}, {\"t\": 3.0, \"ok\": true, \"std\": 16.58, \"mean\": 171.59}, {\"t\": 5.9, \"ok\": true, \"std\": 16.58, \"mean\": 171.59}]"
+        }
+      ],
+      "semantic": [
+        {
+          "check": "llm_judge:Robot moves from its starting position and approaches until ",
+          "passed": true,
+          "detail": "Robot clearly moves from the left toward the ball over the frames and reaches the ball area by the 2.4s frame.",
+          "judged_by": "gpt-5-mini"
+        },
+        {
+          "check": "llm_judge:Robot performs a kick action that contacts the ball at time ",
+          "passed": false,
+          "detail": "No visible kicking pose or clear contact at the 2.4s frame; ball appears stationary at 2.4s and displacement is visible only in later frames.",
+          "judged_by": "gpt-5-mini"
+        },
+        {
+          "check": "llm_judge:An impact sound is played at 2.4s linked to the kick action.",
+          "passed": false,
+          "detail": "not visually verifiable",
+          "judged_by": "gpt-5-mini"
+        },
+        {
+          "check": "llm_judge:After contact (>=2.4s) the ball rolls away for ~3 meters and",
+          "passed": false,
+          "detail": "The ball moves rightward after contact but not clearly ~3 meters in the frames; rolling sound is not visually verifiable.",
+          "judged_by": "gpt-5-mini"
+        },
+        {
+          "check": "llm_judge:Final positions: the ball ends up to the right_of the robot ",
+          "passed": true,
+          "detail": "In the final frames the ball is visibly to the right of the robot.",
+          "judged_by": "gpt-5-mini"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 14.755,
+  "tool_calls": [
+    {
+      "tool": "ffprobe",
+      "ok": true,
+      "duration_s": 0.496
+    },
+    {
+      "tool": "decode_audio",
+      "ok": true,
+      "duration_s": 0.306
+    },
+    {
+      "tool": "vlm_judge",
+      "ok": true,
+      "duration_s": 12.463
+    }
+  ],
+  "metrics": {}
+}

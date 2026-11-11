@@ -1,0 +1,128 @@
+{
+  "agent": "scene_builder",
+  "status": "success",
+  "output": {
+    "dims": {
+      "robot": [
+        0.6258448596837742,
+        0.5855195288441297,
+        1.2
+      ],
+      "ball": [
+        0.22,
+        0.22,
+        0.22
+      ]
+    },
+    "placements": {
+      "robot": {
+        "id": "robot",
+        "dims": [
+          0.6258448596837742,
+          0.5855195288441297,
+          1.2
+        ],
+        "position": [
+          -2.6229224298418874,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "left_of ball (gap 0.80)",
+          "moved to 2.62 m from ball so 'approach' is visible"
+        ]
+      },
+      "ball": {
+        "id": "ball",
+        "dims": [
+          0.22,
+          0.22,
+          0.22
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "layout root"
+        ]
+      }
+    },
+    "objects": [
+      {
+        "id": "robot",
+        "size_m": 1.2,
+        "color": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "provenance": "triposr_kaggle_cached",
+        "rig": true,
+        "source": "mesh",
+        "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+        "axis_fix_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ],
+        "orient_matrix": [
+          [
+            0.00047,
+            0.999964,
+            0.008458
+          ],
+          [
+            -0.993833,
+            -0.00047,
+            0.11089
+          ],
+          [
+            0.11089,
+            -0.008458,
+            0.993797
+          ]
+        ],
+        "tilt_corrected_deg": 6.39,
+        "dims_target": [
+          0.6258,
+          0.5855,
+          1.2
+        ]
+      },
+      {
+        "id": "ball",
+        "size_m": 0.22,
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "provenance": "procedural_primitive",
+        "rig": false,
+        "source": "primitive",
+        "shape": "sphere",
+        "dims_target": [
+          0.22,
+          0.22,
+          0.22
+        ]
+      }
+    ]
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.097,
+  "tool_calls": [
+    {
+      "tool": "measure_mesh",
+      "ok": true,
+      "duration_s": 0.097
+    }
+  ],
+  "metrics": {}
+}

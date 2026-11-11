@@ -140,3 +140,14 @@ def test_tool_permissions_enforced(tmp_path):
             return self.tool("forbidden")
     r = A(RunLogger(tmp_path / "l.jsonl"), {"ok": lambda: 1, "forbidden": lambda: 2}).execute({})
     assert r.status == "failed" and any("permission" in e for e in r.errors) and r.attempts == 1
+
+
+def test_onset_not_masked_by_continuous_sound():
+    n = int(4 * SR)
+    x = np.zeros(n, np.float32)
+    rng = np.random.default_rng(1)
+    r = synth("roll", rng) * 0.8
+    i0 = int(1.9 * SR); x[i0:i0 + len(r)] += r          # rumble starts slightly before impact
+    s = synth("impact", rng); i1 = int(2.0 * SR); x[i1:i1 + len(s)] += s
+    on = detect_onsets(x)
+    assert any(abs(t - 2.0) < 0.01 for t in on), on

@@ -1,0 +1,26 @@
+{
+  "agent": "audio",
+  "status": "success",
+  "output": {
+    "wav": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-112431_t3_chair_table/audio.wav",
+    "sample_rate": 48000,
+    "duration_s": 6.0,
+    "events": [],
+    "dialogue": [],
+    "license": "procedurally synthesized in this project (numpy); no third-party samples"
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.002,
+  "tool_calls": [
+    {
+      "tool": "write_wav",
+      "ok": true,
+      "duration_s": 0.001
+    }
+  ],
+  "metrics": {
+    "n_sound_events": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "agent": "reconstruction",
+  "status": "success",
+  "output": {
+    "red_ball": {
+      "asset_id": "red_ball_4e7623801d916bcd",
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/red_ball_4e7623801d916bcd/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/red_ball_4e7623801d916bcd/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/red_ball_4e7623801d916bcd/mesh.glb",
+      "faces": 116872,
+      "extents": [
+        0.5976,
+        0.786,
+        0.7947
+      ],
+      "job_id": "20261111-112042-91bdbf",
+      "kaggle_item": {
+        "asset_id": "red_ball_4e7623801d916bcd",
+        "ok": true,
+        "input_sha256": "fc946eb6ae709f323a413ae2847cdb1d1512b7c5498a05303eec65703f353958",
+        "input_sha256_match": true,
+        "inference_s": 5.633,
+        "extract_s": 2.45,
+        "raw_faces": 118388,
+        "components_total": 13,
+        "components_kept": 1,
+        "faces_inverted": true,
+        "volume": 0.1377449752738339,
+        "faces": 116872,
+        "vertices": 58420,
+        "watertight": true,
+        "extents": [
+          0.5976430177688599,
+          0.7860123813152313,
+          0.7946563959121704
+        ],
+        "bounds": [
+          [
+            -0.2516787052154541,
+            -0.38632938265800476,
+            -0.30737829208374023
+          ],
+          [
+            0.34596431255340576,
+            0.39968299865722656,
+            0.4872781038284302
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      },
+      "source_image": "/Users/kaungmyatkyaw/ISNA/assets/images/red_ball_4e7623801d916bcd/raw.png",
+      "model": "TripoSR (stabilityai/TripoSR)",
+      "backend": "Kaggle Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+      "registered": "2026-11-11 11:24:08",
+      "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/red_ball_4e7623801d916bcd/mesh.ply",
+      "axis_fix_deg": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "provenance": "triposr_kaggle_cached",
+      "level": "L2_cached_reconstruction"
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.001,
+  "tool_calls": [],
+  "metrics": {}
+}

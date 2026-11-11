@@ -40,18 +40,51 @@ CAMERA_DIRS = {
 }
 
 
-def mesh_dims(path: str, axis_fix_deg, size_m: float) -> tuple[float, float, float]:
+def _euler_xyz_matrix(deg):
+    import numpy as np
+    rx, ry, rz = [math.radians(a) for a in deg]
+    cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Rz @ Ry @ Rx
+
+
+def ground_align(V, max_tilt_deg: float = 15.0):
+    """Rotation that makes the support plane (lowest 4 % of vertices) horizontal.
+
+    Single-image reconstructions inherit a small tilt from the input view
+    elevation; objects that rest on the ground should stand level.
+    """
+    import numpy as np
+    z = V[:, 2]
+    lo = V[z < z.min() + 0.04 * (z.max() - z.min())]
+    if len(lo) < 20:
+        return np.eye(3), 0.0
+    _, _, vt = np.linalg.svd(lo - lo.mean(0), full_matrices=False)
+    n = vt[2] if vt[2][2] > 0 else -vt[2]
+    tilt = math.degrees(math.acos(min(1.0, abs(float(n[2])))))
+    if tilt < 0.5 or tilt > max_tilt_deg:
+        return np.eye(3), tilt if tilt <= max_tilt_deg else 0.0
+    axis = np.cross(n, [0, 0, 1.0]); axis /= np.linalg.norm(axis)
+    a = math.radians(tilt)
+    K = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+    return np.eye(3) + math.sin(a) * K + (1 - math.cos(a)) * K @ K, tilt
+
+
+def mesh_dims(path: str, axis_fix_deg, size_m: float) -> dict:
+    """Measure a mesh after axis fix + ground alignment; returns dims and the matrix."""
     import numpy as np
     import trimesh
     m = trimesh.load(path, force="mesh", process=False)
-    rx, ry, rz = [math.radians(a) for a in axis_fix_deg]
-    R = (trimesh.transformations.rotation_matrix(rz, [0, 0, 1])
-         @ trimesh.transformations.rotation_matrix(ry, [0, 1, 0])
-         @ trimesh.transformations.rotation_matrix(rx, [1, 0, 0]))
-    v = trimesh.transform_points(np.asarray(m.vertices), R)
-    ext = v.max(0) - v.min(0)
+    R0 = _euler_xyz_matrix(axis_fix_deg)
+    V = np.asarray(m.vertices) @ R0.T
+    Ra, tilt = ground_align(V)
+    V = V @ Ra.T
+    ext = V.max(0) - V.min(0)
     s = size_m / float(max(ext.max(), 1e-9))
-    return tuple(float(x) for x in ext * s)
+    return {"dims": tuple(float(x) for x in ext * s), "matrix": (Ra @ R0).round(6).tolist(),
+            "tilt_corrected_deg": round(tilt, 2)}
 
 
 class SceneBuilderAgent(Agent):
@@ -73,9 +106,10 @@ class SceneBuilderAgent(Agent):
             if a.get("mesh_path"):
                 axis_fix = a.get("axis_fix_deg", [0, 0, 0])
                 try:
-                    d = self.tool("measure_mesh", a["mesh_path"], axis_fix, o.size_m)
-                    entry.update(source="mesh", mesh_path=a["mesh_path"], axis_fix_deg=axis_fix)
-                    dims[o.id] = d
+                    mm = self.tool("measure_mesh", a["mesh_path"], axis_fix, o.size_m)
+                    entry.update(source="mesh", mesh_path=a["mesh_path"], axis_fix_deg=axis_fix,
+                                 orient_matrix=mm["matrix"], tilt_corrected_deg=mm["tilt_corrected_deg"])
+                    dims[o.id] = mm["dims"]
                 except Exception as e:  # noqa: BLE001
                     self.fallback(f"{o.id}: mesh unreadable ({e}); procedural primitive used")
                     entry["provenance"] = "procedural_primitive"
@@ -107,16 +141,72 @@ class SceneBuilderAgent(Agent):
         w, h = spec.resolution
         hfov = 2 * math.atan(18.0 / lens)
         vfov = 2 * math.atan(math.tan(hfov / 2) * h / w) if w >= h else hfov
-        dist = spec.camera.distance_m or (R / math.sin(vfov / 2)) * 0.82
         d = CAMERA_DIRS[spec.camera.preset]
         n = math.sqrt(sum(x * x for x in d))
+        # fit the motion envelope's projected width/height separately (tighter than a sphere)
+        fwd = [-d[i] / n for i in range(3)]
+        right = [fwd[1], -fwd[0], 0.0]
+        rn = math.hypot(right[0], right[1]) or 1.0
+        right = [right[0] / rn, right[1] / rn, 0.0]
+        up = [right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2],
+              right[0] * fwd[1] - right[1] * fwd[0]]
+        corners = [(x, y, z) for x in (min(xs), max(xs)) for y in (min(ys), max(ys)) for z in (min(zs), max(zs))]
+        half_w = max(abs(sum((c_[i] - c[i]) * right[i] for i in range(3))) for c_ in corners)
+        half_h = max(abs(sum((c_[i] - c[i]) * up[i] for i in range(3))) for c_ in corners)
+        depth = max(abs(sum((c_[i] - c[i]) * fwd[i] for i in range(3))) for c_ in corners)
+        def fit_for(cs):
+            hw = max(abs(sum((q[i] - cs_c[i]) * right[i] for i in range(3))) for q in cs)
+            hh = max(abs(sum((q[i] - cs_c[i]) * up[i] for i in range(3))) for q in cs)
+            dp = max(abs(sum((q[i] - cs_c[i]) * fwd[i] for i in range(3))) for q in cs)
+            return max(hw / math.tan(hfov / 2), hh / math.tan(vfov / 2), 1.2) * 1.12 + dp
+
+        cs_c = c
+        fit = fit_for(corners)
+        # tracking camera: per-frame object envelope, smoothed centroid path
+        ids = list(tl.frames)
+        per = []
+        for k in range(tl.n_frames):
+            px, py, pz = [], [], []
+            for oid in ids:
+                x, y, z = tl.frames[oid][k]["location"]
+                dx, dy, dz = dims[oid]
+                r = max(dx, dy) / 2
+                px += [x - r, x + r]; py += [y - r, y + r]; pz += [z, z + dz]
+            per.append((px, py, pz))
+        track_fit, cents = 0.0, []
+        for px, py, pz in per:
+            cs_c = [(min(px) + max(px)) / 2, (min(py) + max(py)) / 2, (min(pz) + max(pz)) / 2]
+            cc = [(x, y, z) for x in (min(px), max(px)) for y in (min(py), max(py)) for z in (min(pz), max(pz))]
+            track_fit = max(track_fit, fit_for(cc))
+            cents.append(cs_c)
+        mode = "static"
+        if not spec.camera.distance_m and track_fit * 1.25 < fit:
+            mode = "tracking"
+            win = max(1, spec.fps // 2)
+            sm = []
+            for k in range(len(cents)):
+                lo, hi = max(0, k - win), min(len(cents), k + win + 1)
+                sm.append([sum(cents[j][i] for j in range(lo, hi)) / (hi - lo) for i in range(3)])
+            cents = sm
+            fit = track_fit * 1.08
+        dist = spec.camera.distance_m or fit
         target = [c[0], c[1], c[2] * 0.8]
         if spec.camera.look_at:
             first = tl.frames[spec.camera.look_at][0]["location"]
             target = [first[0], first[1], first[2] + dims[spec.camera.look_at][2] / 2]
         loc = [target[i] + d[i] / n * dist for i in range(3)]
         cam = {"location": [round(v, 4) for v in loc], "target": [round(v, 4) for v in target],
-               "lens": lens, "fit_radius": round(R, 3), "preset": spec.camera.preset.value}
+               "lens": lens, "fit_radius": round(R, 3), "preset": spec.camera.preset.value,
+               "mode": mode, "distance": round(dist, 3)}
+        if mode == "tracking":
+            step = max(1, spec.fps // 6)
+            keys = []
+            for k in list(range(0, tl.n_frames, step)) + [tl.n_frames - 1]:
+                t_ = [cents[k][0], cents[k][1], cents[k][2] * 0.8]
+                keys.append({"frame": k + 1, "target": [round(v, 4) for v in t_],
+                             "location": [round(t_[i] + d[i] / n * dist, 4) for i in range(3)]})
+            cam["track_keys"] = keys
+            cam["location"], cam["target"] = keys[0]["location"], keys[0]["target"]
         if spec.camera.follow and spec.camera.look_at:
             oid = spec.camera.look_at
             keys = []

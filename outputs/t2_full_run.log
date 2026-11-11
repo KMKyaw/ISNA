@@ -1,0 +1,97 @@
+[scene_planner] start {"msg": "Parse the prompt into a validated scene graph / scene specification"}
+[scene_planner] tool_call {"tool": "billing_charge"}
+[scene_planner] tool_call {"tool": "openai_structured"}
+[scene_planner] llm_output {}
+[scene_planner] end {"status": "success"}
+[asset_generation] start {"msg": "Generate isolated 2D reference images for objects that need 3D reconstruction"}
+[asset_generation] tool_call {"tool": "billing_charge"}
+[asset_generation] tool_call {"tool": "openai_image"}
+[asset_generation] end {"status": "success"}
+[reconstruction] start {"msg": "Turn generated object images into 3D meshes with TripoSR on Kaggle GPUs"}
+[reconstruction] tool_call {"tool": "kaggle_check"}
+[reconstruction] kaggle {"msg": "staged job 20261111-113029-9a1d18 with 1 images"}
+[reconstruction] kaggle {"msg": "dataset version: kaungmyatkyaw/agentic3d-recon-inputs"}
+[reconstruction] kaggle {"msg": "dataset ready"}
+[reconstruction] kaggle {"msg": "kernel pushed (submission 1): Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/kaungmyatkyaw/agentic3d-triposr-recon"}
+[reconstruction] kaggle {"msg": "status=running elapsed=4s"}
+[reconstruction] kaggle {"msg": "status=running elapsed=37s"}
+[reconstruction] kaggle {"msg": "status=running elapsed=68s"}
+[reconstruction] kaggle {"msg": "status=complete elapsed=101s"}
+[reconstruction] tool_call {"tool": "kaggle_run_job"}
+[reconstruction] end {"status": "success"}
+[scene_builder] start {"msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender"}
+[scene_builder] tool_call {"tool": "measure_mesh"}
+[scene_builder] end {"status": "success"}
+[animation] start {"msg": "Convert supported actions into keyframe timelines and timed interaction events"}
+[animation] adjustment {"msg": "a1: kick lengthened 0.40s -> 0.60s (min readable kick duration)"}
+[animation] adjustment {"msg": "a2: start re-anchored from 2.40s to kick contact 2.50s"}
+[animation] end {"status": "success"}
+[audio] start {"msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio"}
+[audio] tool_call {"tool": "synth_sfx"}
+[audio] tool_call {"tool": "synth_sfx"}
+[audio] tool_call {"tool": "write_wav"}
+[audio] end {"status": "success"}
+[scene_builder_render] start {"msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender"}
+[scene_builder_render] tool_call {"tool": "run_blender"}
+[scene_builder_render] end {"status": "success"}
+[audio] tool_call {"tool": "ffmpeg_mux"}
+[verification] start {"msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification"}
+[verification] tool_call {"tool": "ffprobe"}
+[verification] tool_call {"tool": "decode_audio"}
+[verification] tool_call {"tool": "vlm_judge"}
+[verification] end {"status": "success"}
+{
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-112950_t2_robot_kick_full",
+  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-112950_t2_robot_kick_full/final.mp4",
+  "verification": {
+    "pipeline": {
+      "passed": 7,
+      "total": 7,
+      "status": "pass"
+    },
+    "spec": {
+      "passed": 1,
+      "total": 1,
+      "status": "pass"
+    },
+    "assets": {
+      "passed": 3,
+      "total": 3,
+      "status": "pass"
+    },
+    "scene": {
+      "passed": 8,
+      "total": 8,
+      "status": "pass"
+    },
+    "spatial": {
+      "passed": 1,
+      "total": 1,
+      "status": "pass"
+    },
+    "temporal": {
+      "passed": 6,
+      "total": 6,
+      "status": "pass"
+    },
+    "audio_sync": {
+      "passed": 0,
+      "total": 1,
+      "status": "fail"
+    },
+    "video": {
+      "passed": 7,
+      "total": 7,
+      "status": "pass"
+    },
+    "semantic": {
+      "passed": 2,
+      "total": 5,
+      "status": "fail"
+    }
+  },
+  "fallbacks": [
+    "robot: L1_full_pipeline"
+  ],
+  "aborted": null
+}

@@ -154,7 +154,7 @@ class Orchestrator:
 
         # 8. verification ------------------------------------------------------
         va = VerificationAgent(lg, {"ffprobe": ffprobe, "decode_audio": decode_audio,
-                                    "vlm_judge": lambda s, m: vlm_judge(s, m, self.gate)})
+                                    "vlm_judge": lambda s, m, ev=None: vlm_judge(s, m, self.gate, ev)})
         res = va.execute({"spec": spec, "blender_report": breport, "plan": plan,
                           "timeline": json.loads(json.dumps(plan["timeline"])),
                           "audio": audio, "assets": assets, "mp4": str(mp4) if mp4 else None,
