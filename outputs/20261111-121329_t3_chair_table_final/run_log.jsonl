@@ -1,0 +1,27 @@
+{"ts": 1794374009.262, "agent": "orchestrator", "event": "spec_loaded", "msg": "outputs/m2_planner/test3_spec.json"}
+{"ts": 1794374009.264, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1794374009.265, "agent": "asset_generation", "event": "cache_hit", "msg": "wooden_chair -> /Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/raw.png"}
+{"ts": 1794374009.265, "agent": "asset_generation", "event": "cache_hit", "msg": "round_table -> /Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/raw.png"}
+{"ts": 1794374009.265, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 0.001, "fallbacks": [], "errors": []}
+{"ts": 1794374009.265, "agent": "reconstruction", "event": "start", "msg": "Turn generated object images into 3D meshes with TripoSR on Kaggle GPUs", "uses_llm": false, "allowed_tools": ["kaggle_check", "kaggle_run_job"]}
+{"ts": 1794374009.266, "agent": "reconstruction", "event": "cache_hit", "msg": "wooden_chair <- job 20261111-112042-91bdbf"}
+{"ts": 1794374009.267, "agent": "reconstruction", "event": "cache_hit", "msg": "round_table <- job 20261111-112042-91bdbf"}
+{"ts": 1794374009.267, "agent": "reconstruction", "event": "end", "status": "success", "duration_s": 0.001, "fallbacks": [], "errors": []}
+{"ts": 1794374009.268, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794374010.505, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 1.237}
+{"ts": 1794374011.0, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 0.495}
+{"ts": 1794374011.0, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 1.732, "fallbacks": [], "errors": []}
+{"ts": 1794374011.001, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1794374011.005, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.003, "fallbacks": [], "errors": []}
+{"ts": 1794374011.008, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1794374011.01, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.002}
+{"ts": 1794374011.011, "agent": "audio", "event": "end", "status": "success", "duration_s": 0.003, "fallbacks": [], "errors": []}
+{"ts": 1794374011.017, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794374266.155, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 255.138}
+{"ts": 1794374266.163, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 255.145, "fallbacks": [], "errors": []}
+{"ts": 1794374267.381, "agent": "audio", "event": "tool_call", "tool": "ffmpeg_mux", "ok": true, "duration_s": 1.215}
+{"ts": 1794374267.385, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1794374267.598, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.205}
+{"ts": 1794374268.585, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.225}
+{"ts": 1794374277.234, "agent": "verification", "event": "tool_call", "tool": "vlm_judge", "ok": true, "duration_s": 8.548}
+{"ts": 1794374277.235, "agent": "verification", "event": "end", "status": "success", "duration_s": 9.849, "fallbacks": [], "errors": []}

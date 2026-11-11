@@ -132,6 +132,10 @@ def solve_layout(spec: SceneSpec, dims: dict[str, tuple[float, float, float]]) -
     P[root].position = [0.0, 0.0, 0.0]
     P[root].notes.append("layout root")
     placed.add(root)
+    # directional constraints first; side-agnostic ones (beside/near) only place
+    # objects that no directional relation has positioned
+    side_agnostic = (RelationType.beside, RelationType.near)
+    rels.sort(key=lambda r: r.predicate in side_agnostic)
 
     progress = True
     while progress:

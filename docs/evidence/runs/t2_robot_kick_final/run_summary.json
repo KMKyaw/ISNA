@@ -1,9 +1,9 @@
 {
   "prompt": "A robot approaches a ball and kicks it.",
-  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114635_t2_robot_kick_final",
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-120923_t2_robot_kick_final",
   "aborted": null,
   "scene_id": "robot_kicks_ball",
-  "total_seconds": 81.3,
+  "total_seconds": 244.8,
   "agents": {
     "scene_planner": {
       "status": "skipped",
@@ -18,7 +18,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.0,
+      "duration_s": 0.001,
       "uses_llm": false,
       "metrics": {
         "new_images": 0
@@ -28,7 +28,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.001,
+      "duration_s": 0.002,
       "uses_llm": false,
       "metrics": {}
     },
@@ -36,7 +36,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.097,
+      "duration_s": 1.433,
       "uses_llm": false,
       "metrics": {}
     },
@@ -44,7 +44,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.003,
+      "duration_s": 0.004,
       "uses_llm": false,
       "metrics": {
         "n_frames": 144,
@@ -66,7 +66,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.005,
+      "duration_s": 0.006,
       "uses_llm": false,
       "metrics": {
         "n_sound_events": 2
@@ -76,7 +76,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 61.983,
+      "duration_s": 227.264,
       "uses_llm": false,
       "metrics": {}
     },
@@ -84,19 +84,19 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 18.435,
+      "duration_s": 14.752,
       "uses_llm": true,
       "metrics": {}
     }
   },
   "timings_s": {
-    "asset_generation": 0.0,
-    "reconstruction": 0.001,
-    "scene_builder": 0.097,
-    "animation": 0.003,
-    "audio": 0.005,
-    "scene_builder_render": 61.983,
-    "verification": 18.435
+    "asset_generation": 0.001,
+    "reconstruction": 0.002,
+    "scene_builder": 1.433,
+    "animation": 0.004,
+    "audio": 0.006,
+    "scene_builder_render": 227.264,
+    "verification": 14.752
   },
   "fallback_levels": [
     "robot: L2_cached_reconstruction"
@@ -169,8 +169,8 @@
       "level": "planner_requested_primitive"
     }
   },
-  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114635_t2_robot_kick_final/final.mp4",
-  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114635_t2_robot_kick_final/robot_kicks_ball.blend",
+  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-120923_t2_robot_kick_final/final.mp4",
+  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-120923_t2_robot_kick_final/robot_kicks_ball.blend",
   "verification": {
     "summary": {
       "pipeline": {
@@ -214,9 +214,9 @@
         "status": "pass"
       },
       "semantic": {
-        "passed": 4,
-        "total": 4,
-        "status": "pass"
+        "passed": 3,
+        "total": 5,
+        "status": "fail"
       }
     },
     "groups": {
@@ -312,7 +312,7 @@
         {
           "check": "robot:above_ground",
           "passed": true,
-          "detail": "min z -0.029 m"
+          "detail": "min z -0.019 m"
         },
         {
           "check": "ball:imported",
@@ -356,12 +356,12 @@
         {
           "check": "a0:approach_reaches_target",
           "passed": true,
-          "detail": "moved 2.17 m; end gap 0.05 m (start centre distance 2.62 m)"
+          "detail": "moved 2.17 m; end gap 0.10 m (start centre distance 2.62 m)"
         },
         {
           "check": "a1:kick_animated",
           "passed": true,
-          "detail": "kick keyframed frames 54-63; skeletal deformation 0.518 m"
+          "detail": "kick keyframed frames 54-63; skeletal deformation 0.5194 m"
         },
         {
           "check": "a2:roll_displacement",
@@ -422,43 +422,43 @@
         {
           "check": "frames_not_blank",
           "passed": true,
-          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 16.53, \"mean\": 170.87}, {\"t\": 3.0, \"ok\": true, \"std\": 16.77, \"mean\": 171.37}, {\"t\": 5.9, \"ok\": true, \"std\": 16.37, \"mean\": 171.31}]"
+          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 16.57, \"mean\": 170.84}, {\"t\": 3.0, \"ok\": true, \"std\": 16.75, \"mean\": 171.38}, {\"t\": 5.9, \"ok\": true, \"std\": 16.34, \"mean\": 171.34}]"
         }
       ],
       "semantic": [
         {
           "check": "llm_judge:Robot moves from its starting position and approaches until ",
           "passed": true,
-          "detail": "[V.satisfied] Frames show the robot at its initial position (t=0.0), then closer to the ball (t=1.5), and in contact with the ball by t=2.5, indicating a completed approach.",
+          "detail": "[satisfied] Frames show the robot moving from its initial pose (t=0.0) toward the ball and contacting it by the frame at t=2.5 s (third frame).",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:Robot performs a kick action that contacts the ball at time ",
           "passed": true,
-          "detail": "[V.satisfied] The provided interaction timestamps indicate the actual contact occurs at t=2.5s and the frame at t=2.5 clearly shows contact \u2014 within the allowed engine shift, this satisfies the contact timing.",
+          "detail": "[satisfied] The contact event is visible at the frame corresponding to t=2.5 s. The animation engine may shift times by \u00b10.3 s, so a 2.5 s contact is consistent with a 2.4 s midpoint.",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:An impact sound is played at 2.4s linked to the kick action.",
           "passed": null,
-          "detail": "[V.not_visually_verifiable] Sound cannot be determined from image frames.",
+          "detail": "[not_visually_verifiable] Presence or timing of sound cannot be determined from image frames alone.",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:After contact (>=2.4s) the ball rolls away for ~3 meters and",
-          "passed": null,
-          "detail": "[V.not_visually_verifiable] Frames show the ball moving away after contact, but exact distance in meters and any rolling sound cannot be determined from the images.",
+          "passed": false,
+          "detail": "[not_satisfied] The ball is seen moving away after contact, but the displacement visible across frames is modest and does not appear to be ~3 meters. Additionally, rolling sound cannot be verified from images.",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:Final positions: the ball ends up to the right_of the robot ",
           "passed": true,
-          "detail": "[V.satisfied] The final frame (t=5.95s) shows the robot on the left and the ball on the right, so the ball is to the right of the robot in view.",
+          "detail": "[satisfied] In the final frames the ball is positioned to the right of the robot from the camera viewpoint.",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:overall_matches_prompt",
-          "passed": true,
+          "passed": false,
           "detail": "frames at [0.0, 1.5, 2.5, 3.0, 4.5, 5.95]",
           "judged_by": "gpt-5-mini"
         }
@@ -469,6 +469,6 @@
     "a1: kick lengthened 0.40s -> 0.60s (min readable kick duration)",
     "a2: start re-anchored from 2.40s to kick contact 2.50s"
   ],
-  "billing_ledger_est_total_usd": 0.235,
-  "blender_render_seconds": 58.58
+  "billing_ledger_est_total_usd": 0.37,
+  "blender_render_seconds": 219.78
 }

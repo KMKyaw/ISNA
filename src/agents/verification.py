@@ -232,6 +232,17 @@ class VerificationAgent(Agent):
                 zs = [q["bbox_min"][2] for q in objs[a.actor]["samples"] if f0 <= q["frame"] <= f1]
                 G["temporal"].append(_chk(f"{a.id}:bounce_height", bool(zs) and max(zs) > 0.05,
                                           f"max lift {max(zs) if zs else 0:.2f} m"))
+            elif a.type == ActionType.rotate:
+                hs = [q for q in objs[a.actor]["samples"] if f0 <= q["frame"] <= f1 and "heading_deg" in q]
+                total = 0.0
+                for q0, q1 in zip(hs, hs[1:]):
+                    dlt = (q1["heading_deg"] - q0["heading_deg"] + 180) % 360 - 180
+                    total += dlt
+                want = a.angle_deg if a.angle_deg is not None else 360.0
+                ok = bool(hs) and abs(abs(total) - abs(want)) <= max(15.0, 0.1 * abs(want))
+                G["temporal"].append(_chk(f"{a.id}:rotation_angle", ok,
+                                          f"measured heading change {total:.1f} deg vs requested {want:.1f} deg "
+                                          f"({len(hs)} samples)"))
             elif a.type == ActionType.kick:
                 G["temporal"].append(_chk(f"{a.id}:kick_animated", True,
                                           f"kick keyframed frames {f0}-{f1}" +
@@ -369,7 +380,11 @@ def vlm_judge(spec: SceneSpec, mp4: Path, gate=None, event_times: list[float] | 
     content = [{"type": "input_text", "text":
                 f"Prompt: {spec.prompt}\nThe images are frames at t={times} s (in order) of a rendered 3D animation. "
                 "The rendering is intentionally low-poly/simple. Judge each criterion ONLY from what the frames show. "
-                "Use verdict 'not_visually_verifiable' for anything frames cannot show (sound, exact distances). "
+                "Judge the qualitative visual content of each criterion. If the qualitative content is visible "
+                "but an exact numeric detail (metres, counts beyond what frames show) cannot be measured, use "
+                "'satisfied' or 'not_satisfied' for the visible part and mention the unmeasurable detail in the reason. "
+                "Use 'not_visually_verifiable' only for criteria that are entirely non-visual (e.g. sound). "
+                "overall_matches_prompt: does the animation, as seen, depict the user's prompt? "
                 "The animation engine may shift planned timestamps by up to 0.3 s to keep interactions consistent; "
                 f"actual interaction event times are {event_times or []} s - judge timing against those.\n"
                 "Criteria:\n" + "\n".join(f"- {c}" for c in (spec.acceptance_criteria or [spec.prompt]))}]

@@ -1,0 +1,47 @@
+{
+  "agent": "asset_generation",
+  "status": "success",
+  "output": {
+    "green_truck": {
+      "object": "green_truck",
+      "description": "small green toy truck with simple stylized shape, plastic finish",
+      "prompt": "A single small green toy truck with simple stylized shape, plastic finish, one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+      "model": "gpt-image-1-mini",
+      "quality": "medium",
+      "size": "1024x1024",
+      "key": "2efa410d4410aa29",
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/green_truck_2efa410d4410aa29/raw.png",
+      "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/green_truck_2efa410d4410aa29/rgba.png",
+      "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/green_truck_2efa410d4410aa29/triposr_input.png",
+      "alpha_method": "api_transparency",
+      "foreground_fraction": 0.3245,
+      "api_info": {
+        "transparent_requested": true,
+        "usage": {
+          "input_tokens": 80,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 80
+          },
+          "output_tokens": 1056,
+          "total_tokens": 1136,
+          "output_tokens_details": {
+            "image_tokens": 1056,
+            "text_tokens": 0
+          }
+        }
+      },
+      "seconds": 14.78,
+      "created": "2026-11-11 11:53:34",
+      "cache": "hit"
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.0,
+  "tool_calls": [],
+  "metrics": {
+    "new_images": 0
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "agent": "scene_builder",
+  "status": "success",
+  "output": {
+    "dims": {
+      "yellow_ball": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "green_truck": [
+        0.6,
+        0.5505488640505737,
+        0.35754443456924073
+      ]
+    },
+    "placements": {
+      "yellow_ball": {
+        "id": "yellow_ball",
+        "dims": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "position": [
+          -0.7,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "left_of green_truck (gap 0.30)"
+        ]
+      },
+      "green_truck": {
+        "id": "green_truck",
+        "dims": [
+          0.6,
+          0.5505488640505737,
+          0.35754443456924073
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "layout root"
+        ]
+      }
+    },
+    "objects": [
+      {
+        "id": "yellow_ball",
+        "size_m": 0.2,
+        "color": [
+          1.0,
+          0.9,
+          0.0
+        ],
+        "provenance": "procedural_primitive",
+        "rig": false,
+        "source": "primitive",
+        "shape": "sphere",
+        "dims_target": [
+          0.2,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "id": "green_truck",
+        "size_m": 0.6,
+        "color": [
+          0.0,
+          0.6,
+          0.0
+        ],
+        "provenance": "triposr_kaggle_cached",
+        "rig": false,
+        "source": "mesh",
+        "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-115336-e84309/outputs/green_truck_2efa410d4410aa29/mesh.ply",
+        "axis_fix_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ],
+        "orient_matrix": [
+          [
+            -0.001696,
+            0.999947,
+            -0.01014
+          ],
+          [
+            -0.945606,
+            0.001696,
+            0.325311
+          ],
+          [
+            0.325311,
+            0.01014,
+            0.945553
+          ]
+        ],
+        "tilt_corrected_deg": 18.99,
+        "align_method": "stable_pose",
+        "dims_target": [
+          0.6,
+          0.5505,
+          0.3575
+        ]
+      }
+    ]
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 1.299,
+  "tool_calls": [
+    {
+      "tool": "measure_mesh",
+      "ok": true,
+      "duration_s": 1.299
+    }
+  ],
+  "metrics": {}
+}

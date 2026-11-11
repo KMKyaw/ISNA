@@ -97,8 +97,148 @@
       "est_usd": 0.02,
       "model": "gpt-5-mini",
       "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794372783.735243,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "attempt": 1
+    },
+    {
+      "ts": 1794372800.1166022,
+      "kind": "image:gpt-image-1-mini:medium",
+      "est_usd": 0.015,
+      "object": "green_truck",
+      "prompt_hash": "2efa410d4410aa29"
+    },
+    {
+      "ts": 1794373097.947669,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794373394.687883,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794373750.548592,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794373994.3971682,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374268.695796,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374429.878258,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374481.621654,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374491.198855,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374499.025655,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374507.8323982,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374517.7866828,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374528.311939,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374538.96319,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374545.312942,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374550.818184,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374555.758325,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374567.1839519,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794374578.488384,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
     }
   ],
-  "est_total_usd": 0.255,
-  "images": 5
+  "est_total_usd": 0.65,
+  "images": 6
 }

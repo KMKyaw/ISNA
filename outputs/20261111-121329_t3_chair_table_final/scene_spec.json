@@ -1,0 +1,80 @@
+{
+  "scene_id": "chair_beside_table",
+  "description": "A simple static composition: a wooden chair standing beside a round table, viewed from the front.",
+  "prompt": "A wooden chair stands beside a round table.",
+  "duration_seconds": 6.0,
+  "fps": 24,
+  "resolution": [
+    640,
+    480
+  ],
+  "objects": [
+    {
+      "id": "wooden_chair",
+      "description": "A classic wooden dining chair with a slatted back, warm medium-brown varnished wood, slightly worn edges.",
+      "category": "chair",
+      "asset_type": "generated_3d",
+      "primitive_fallback": "cube",
+      "color": [
+        0.47,
+        0.3,
+        0.18
+      ],
+      "size_m": 1.0,
+      "position": null,
+      "rotation_z_deg": 0.0,
+      "rigging": false
+    },
+    {
+      "id": "round_table",
+      "description": "A small round wooden table with a smooth top and a single central pedestal base, matching warm brown wood tones.",
+      "category": "table",
+      "asset_type": "generated_3d",
+      "primitive_fallback": "cylinder",
+      "color": [
+        0.45,
+        0.28,
+        0.16
+      ],
+      "size_m": 1.0,
+      "position": null,
+      "rotation_z_deg": 0.0,
+      "rigging": false
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "wooden_chair",
+      "predicate": "beside",
+      "object": "round_table",
+      "distance_m": 0.2
+    }
+  ],
+  "actions": [],
+  "audio_events": [],
+  "dialogue": [],
+  "camera": {
+    "preset": "front",
+    "look_at": null,
+    "distance_m": null,
+    "follow": false
+  },
+  "environment": {
+    "lighting": "studio",
+    "ground_color": [
+      0.55,
+      0.6,
+      0.55
+    ],
+    "background_color": [
+      0.7,
+      0.8,
+      0.95
+    ]
+  },
+  "acceptance_criteria": [
+    "Both the wooden_chair and round_table are visible in the frame from the front camera.",
+    "The wooden_chair is positioned beside the round_table with approximately 0.2 m gap.",
+    "Both objects use warm medium-brown wood appearance as described."
+  ]
+}

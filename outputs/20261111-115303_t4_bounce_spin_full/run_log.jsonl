@@ -1,0 +1,41 @@
+{"ts": 1794372783.734, "agent": "scene_planner", "event": "start", "msg": "Parse the prompt into a validated scene graph / scene specification", "uses_llm": true, "allowed_tools": ["billing_charge", "openai_structured"]}
+{"ts": 1794372783.735, "agent": "scene_planner", "event": "tool_call", "tool": "billing_charge", "ok": true, "duration_s": 0.0}
+{"ts": 1794372800.109, "agent": "scene_planner", "event": "tool_call", "tool": "openai_structured", "ok": true, "duration_s": 16.374}
+{"ts": 1794372800.11, "agent": "scene_planner", "event": "llm_output", "attempt": 1, "raw": {"scene_id": "yellow_ball_bouncing_next_to_spinning_truck", "description": "A small yellow ball bounces three times beside a green toy truck that continuously spins in place.", "duration_seconds": 6.0, "objects": [{"id": "yellow_ball", "description": "small bright yellow rubber ball, slightly shiny surface", "category": "ball", "asset_type": "primitive", "primitive_fallback": "sphere", "color_rgb": [1.0, 0.9, 0.0], "size_m": 0.2, "rigging": false}, {"id": "green_truck", "description": "small green toy truck with simple stylized shape, plastic finish", "category": "vehicle", "asset_type": "generated_3d", "primitive_fallback": "cube", "color_rgb": [0.0, 0.6, 0.0], "size_m": 0.6, "rigging": false}], "relationships": [{"subject": "yellow_ball", "predicate": "beside", "object": "green_truck", "distance_m": 0.15}, {"subject": "yellow_ball", "predicate": "left_of", "object": "green_truck", "distance_m": 0.3}], "actions": [{"id": "a0", "actor": "yellow_ball", "type": "bounce", "target": null, "start_time": 0.5, "end_time": 2.5, "distance_m": null, "angle_deg": null, "height_m": 0.25, "count": 3}, {"id": "a1", "actor": "green_truck", "type": "rotate", "target": null, "start_time": 0.0, "end_time": 6.0, "distance_m": null, "angle_deg": 720.0, "height_m": null, "count": null}], "audio_events": [{"type": "bounce", "time": 0.75, "source": "yellow_ball", "linked_action": "a0"}, {"type": "bounce", "time": 1.4, "source": "yellow_ball", "linked_action": "a0"}, {"type": "bounce", "time": 2.05, "source": "yellow_ball", "linked_action": "a0"}], "dialogue": [], "camera_preset": "front", "lighting": "studio", "acceptance_criteria": ["The yellow ball performs three distinct vertical bounces between 0.5s and 2.5s with bounce height ~0.25m.", "The yellow ball is positioned beside (and slightly left of) the green toy truck at ~0.15m gap.", "The green toy truck spins in place continuously from 0s to 6s (about two full rotations).", "Each bounce contact produces a corresponding bounce sound event linked to the ball's bounce action."]}}
+{"ts": 1794372800.111, "agent": "scene_planner", "event": "end", "status": "success", "duration_s": 16.376, "fallbacks": [], "errors": []}
+{"ts": 1794372800.115, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1794372800.117, "agent": "asset_generation", "event": "tool_call", "tool": "billing_charge", "ok": true, "duration_s": 0.001}
+{"ts": 1794372814.546, "agent": "asset_generation", "event": "tool_call", "tool": "openai_image", "ok": true, "duration_s": 14.429}
+{"ts": 1794372814.899, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 14.783, "fallbacks": [], "errors": []}
+{"ts": 1794372814.899, "agent": "reconstruction", "event": "start", "msg": "Turn generated object images into 3D meshes with TripoSR on Kaggle GPUs", "uses_llm": false, "allowed_tools": ["kaggle_check", "kaggle_run_job"]}
+{"ts": 1794372816.825, "agent": "reconstruction", "event": "tool_call", "tool": "kaggle_check", "ok": true, "duration_s": 1.925}
+{"ts": 1794372816.835, "agent": "reconstruction", "event": "kaggle", "msg": "staged job 20261111-115336-e84309 with 1 images"}
+{"ts": 1794372823.67, "agent": "reconstruction", "event": "kaggle", "msg": "dataset version: kaungmyatkyaw/agentic3d-recon-inputs"}
+{"ts": 1794372824.48, "agent": "reconstruction", "event": "kaggle", "msg": "dataset ready"}
+{"ts": 1794372827.357, "agent": "reconstruction", "event": "kaggle", "msg": "kernel pushed (submission 1): Kernel version 5 successfully pushed.  Please check progress at https://www.kaggle.com/code/kaungmyatkyaw/agentic3d-triposr-recon"}
+{"ts": 1794372844.722, "agent": "reconstruction", "event": "kaggle", "msg": "status=running elapsed=2s"}
+{"ts": 1794372876.414, "agent": "reconstruction", "event": "kaggle", "msg": "status=running elapsed=34s"}
+{"ts": 1794372907.223, "agent": "reconstruction", "event": "kaggle", "msg": "status=running elapsed=65s"}
+{"ts": 1794372938.879, "agent": "reconstruction", "event": "kaggle", "msg": "status=complete elapsed=97s"}
+{"ts": 1794372951.334, "agent": "reconstruction", "event": "tool_call", "tool": "kaggle_run_job", "ok": true, "duration_s": 134.507}
+{"ts": 1794372951.337, "agent": "reconstruction", "event": "end", "status": "success", "duration_s": 136.438, "fallbacks": [], "errors": []}
+{"ts": 1794372951.338, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794372951.416, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 0.077}
+{"ts": 1794372951.416, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 0.078, "fallbacks": [], "errors": []}
+{"ts": 1794372951.417, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1794372951.421, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.005, "fallbacks": [], "errors": []}
+{"ts": 1794372951.424, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1794372951.426, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1794372951.427, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1794372951.428, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1794372951.429, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.001}
+{"ts": 1794372951.43, "agent": "audio", "event": "end", "status": "success", "duration_s": 0.006, "fallbacks": [], "errors": []}
+{"ts": 1794372951.437, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794373095.803, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 144.366}
+{"ts": 1794373095.813, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 144.376, "fallbacks": [], "errors": []}
+{"ts": 1794373097.179, "agent": "audio", "event": "tool_call", "tool": "ffmpeg_mux", "ok": true, "duration_s": 1.362}
+{"ts": 1794373097.184, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1794373097.403, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.211}
+{"ts": 1794373097.873, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.09}
+{"ts": 1794373113.606, "agent": "verification", "event": "tool_call", "tool": "vlm_judge", "ok": true, "duration_s": 15.667}
+{"ts": 1794373113.607, "agent": "verification", "event": "end", "status": "success", "duration_s": 16.423, "fallbacks": [], "errors": []}

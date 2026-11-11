@@ -1,0 +1,80 @@
+{
+  "agent": "asset_generation",
+  "status": "success",
+  "output": {
+    "wooden_chair": {
+      "object": "wooden_chair",
+      "description": "A classic wooden dining chair with a slatted back, warm medium-brown varnished wood, slightly worn edges.",
+      "prompt": "A single A classic wooden dining chair with a slatted back, warm medium-brown varnished wood, slightly worn edges., one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+      "model": "gpt-image-1-mini",
+      "quality": "medium",
+      "size": "1024x1024",
+      "key": "006914230d6c3f2a",
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/raw.png",
+      "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/rgba.png",
+      "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/triposr_input.png",
+      "alpha_method": "api_transparency",
+      "foreground_fraction": 0.2604,
+      "api_info": {
+        "transparent_requested": true,
+        "usage": {
+          "input_tokens": 90,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 90
+          },
+          "output_tokens": 1056,
+          "total_tokens": 1146,
+          "output_tokens_details": {
+            "image_tokens": 1056,
+            "text_tokens": 0
+          }
+        }
+      },
+      "seconds": 14.37,
+      "created": "2026-11-11 11:10:19",
+      "cache": "hit"
+    },
+    "round_table": {
+      "object": "round_table",
+      "description": "A small round wooden table with a smooth top and a single central pedestal base, matching warm brown wood tones.",
+      "prompt": "A single A small round wooden table with a smooth top and a single central pedestal base, matching warm brown wood tones., one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+      "model": "gpt-image-1-mini",
+      "quality": "medium",
+      "size": "1024x1024",
+      "key": "a8389ec386ca5cb8",
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/raw.png",
+      "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/rgba.png",
+      "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/triposr_input.png",
+      "alpha_method": "api_transparency",
+      "foreground_fraction": 0.3039,
+      "api_info": {
+        "transparent_requested": true,
+        "usage": {
+          "input_tokens": 89,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 89
+          },
+          "output_tokens": 1056,
+          "total_tokens": 1145,
+          "output_tokens_details": {
+            "image_tokens": 1056,
+            "text_tokens": 0
+          }
+        }
+      },
+      "seconds": 12.21,
+      "created": "2026-11-11 11:10:31",
+      "cache": "hit"
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.001,
+  "tool_calls": [],
+  "metrics": {
+    "new_images": 0
+  }
+}

@@ -27,8 +27,8 @@
 [verification] tool_call {"tool": "vlm_judge"}
 [verification] end {"status": "success"}
 {
-  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114635_t2_robot_kick_final",
-  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114635_t2_robot_kick_final/final.mp4",
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-120923_t2_robot_kick_final",
+  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-120923_t2_robot_kick_final/final.mp4",
   "verification": {
     "pipeline": {
       "passed": 6,
@@ -71,9 +71,9 @@
       "status": "pass"
     },
     "semantic": {
-      "passed": 4,
-      "total": 4,
-      "status": "pass"
+      "passed": 3,
+      "total": 5,
+      "status": "fail"
     }
   },
   "fallbacks": [

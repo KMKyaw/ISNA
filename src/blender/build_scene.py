@@ -491,7 +491,9 @@ def main(plan_path):
         depsgraph = bpy.context.evaluated_depsgraph_get()
         for oid, (obj, root) in anim_roots.items():
             mn, mx, pts = world_bbox(obj, depsgraph)
-            per_frame[oid].append({"frame": f, "bbox_min": [round(x, 4) for x in mn],
+            fwd = root.matrix_world.to_3x3() @ Vector((0.0, -1.0, 0.0))   # local front in world
+            per_frame[oid].append({"frame": f, "heading_deg": round(math.degrees(math.atan2(fwd.x, -fwd.y)), 2),
+                                   "bbox_min": [round(x, 4) for x in mn],
                                    "bbox_max": [round(x, 4) for x in mx],
                                    "visible_fraction": round(visible_fraction(scn, cam, pts), 3)})
     for oid, (obj, root) in anim_roots.items():

@@ -1,92 +1,130 @@
 # Evaluation (measured on 2026-11-11)
 
 All numbers come from saved artifacts: `outputs/*/run_summary.json`, `evaluation_report.md`,
-`assets/meshes/kaggle_jobs/*_result.json` and `outputs/billing_ledger.json`. Copies of
-the key files are in `docs/evidence/runs/`. Nothing below is estimated, except the
-OpenAI cost, which is the budget gate's own conservative per-call estimate (marked *est.*).
+`blender_report.json`, `assets/meshes/kaggle_jobs/*_result.json`,
+`outputs/billing_ledger.json` and `docs/evidence/judge_repeat.json`. Copies of the key files
+are in `docs/evidence/runs/`. OpenAI cost is the budget gate's conservative per-call estimate
+(marked *est.*), not an invoice.
 
-## 1. Runs
+## 1. Runs used
 
-| Run | What it demonstrates | Fallback level |
+| Run | Purpose | Fallback level |
 |---|---|---|
-| `20261111-112950_t2_robot_kick_full` | **Complete Level 1 pipeline from the prompt**: new plan → new image → new Kaggle TripoSR job → Blender → audio → MP4 → verification | L1 (robot) |
-| `20261111-114635_t2_robot_kick_final` | Same scene spec re-rendered after the defect fixes (§4) | L2 cached reconstruction |
-| `20261111-114520_t1_ball_cube_final` | Test 1 from its planner spec (planned in the M2 run, image in M3, mesh from Kaggle job `…91bdbf`) | L2 cached reconstruction |
-| `20261111-114756_t3_chair_table_final` | Test 3 from its planner spec, two reconstructed meshes | L2 cached reconstruction |
+| `20261111-112950_t2_robot_kick_full` | **Complete Level 1 pipeline from the prompt** (Test 2): new plan → new image → new Kaggle TripoSR job → Blender → audio → MP4 → verification | L1 (robot) |
+| `20261111-115303_t4_bounce_spin_full` | **Second Level 1 run**, with a prompt not used during development (generality check) | L1 (truck) |
+| `20261111-120516_t1_ball_cube_final` | Test 1 final, from its planner spec | L2 cached reconstruction |
+| `20261111-120923_t2_robot_kick_final` | Test 2 final (same spec as the L1 run, after the defect fixes) | L2 |
+| `20261111-121329_t3_chair_table_final` | Test 3 final | L2 (two meshes) |
+| `20261111-121758_t4_bounce_spin_final` | Test 4 final (after the layout and alignment fixes) | L2 |
 | `…_baseline` (M1) | Primitive-only renderer baseline | L4 by design |
 
 "L2 cached" means the mesh is a real TripoSR reconstruction made earlier today for the
 identical input image (SHA-256 match). It was not re-run on Kaggle, to save GPU quota.
+Each final run re-executes layout, animation, audio, Blender render, mux and verification
+with the latest code.
 
 ## 2. Per-test results
 
-| Metric | Test 1: red ball → blue cube | Test 2: robot approaches & kicks ball | Test 3: chair beside table |
+| Metric | T1 red ball → blue cube | T2 robot approaches & kicks ball | T3 chair beside table | T4 ball bounces ×3 next to spinning truck |
+|---|---|---|---|---|
+| Planning (gpt-5-mini) | ✔ 1 attempt, 16.4 s | ✔ 1 attempt, 17.0 s (L1 run) | ✔ 1 attempt, 7.8 s | ✔ 1 attempt, 16.4 s (L1 run) |
+| Asset types chosen | ball = generated, cube = primitive | robot = generated + rig, ball = primitive | chair, table = generated | truck = generated, ball = primitive |
+| Image generation | ✔ 15.7 s | ✔ 14.6 s | ✔ 14.4 s, 12.2 s | ✔ 14.8 s |
+| TripoSR on Kaggle T4 | ✔ job 91bdbf | ✔ job 9a1d18 | ✔ job 91bdbf | ✔ job e84309 |
+| Faces raw → decimated | 116,872 → 12,000 | 71,368 → 12,000 | 49,332 / 60,436 → 12,000 | 107,884 → 12,000 |
+| Tilt corrected (stable pose) | 12.7° | 11.8° | 12.7° / 10.6° | 19.0° |
+| Mesh import | ✔ | ✔ + procedural rig | ✔ ×2 | ✔ |
+| Spatial (measured bboxes, frame 1) | left_of ✔ | left_of ✔ | beside ✔ | beside ✔, left_of ✔ |
+| Animation checks | roll ✔ | approach end-gap 0.05 m ✔; ball 0.000 m before contact, 3.00 m after ✔; skeletal deformation 0.518 m, foot moves forward | static drift 0.0000 m ✔ | bounce lift 0.23 m ✔; spin 719.9° vs 720° ✔ |
+| Audio sync (onset in MP4 vs animation event) | 2.0 ms (impact re-anchored 1.0 s → 2.0 s) | 0.0 ms | n/a (no sounds planned) | 0.7 / 1.3 / 0.0 ms (3 bounces) |
+| Video | H.264 640×480, 24 fps, 144 frames, A/V 6.000 s | same | same | same |
+| Peak GPU memory | 2,379.5 MB | 2,379.5 MB | 2,379.5 MB | 2,379.5 MB |
+| Errors / fallbacks in final run | none (L2) | none (L2) | none (L2) | none (L2) |
+
+Automatic verification groups in the final runs (passed/total). The semantic group is reported separately in §3.
+
+| Group | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|
+| pipeline | 6/6 | 6/6 | 6/6 | 6/6 |
+| spec | 1/1 | 1/1 | 1/1 | 1/1 |
+| assets | 3/3 | 3/3 | 4/4 | 3/3 |
+| scene (imported, in view, above ground) | 8/8 | 8/8 | 8/8 | 8/8 |
+| spatial | 1/1 | 1/1 | 1/1 | 2/2 |
+| temporal | 4/4 | 6/6 | 4/4 | 4/4 |
+| audio_sync | 1/1 | 1/1 | n/a | 3/3 |
+| video | 7/7 | 7/7 | 7/7 | 7/7 |
+
+## 3. Semantic judgement (vision LLM, frames only)
+
+The judge (`gpt-5-mini`) sees 5–8 frames, including frames at interaction events, plus the
+planner's acceptance criteria. It returns satisfied / not_satisfied / not_visually_verifiable
+per criterion, plus an overall "depicts the prompt?" verdict.
+
+**Two judge-prompt versions were used. The refinement was made after seeing verdicts, so
+the second set is not a blind evaluation.**
+
+| Scene | v1 prompt, single run (in each final run's report) | v2 prompt, overall "matches prompt", 3 repeats | v2 per-criterion stability |
 |---|---|---|---|
-| Planning (gpt-5-mini, Structured Outputs) | success, 1 attempt, 16.4 s | success, 1 attempt, 18.1 s (M2) / 17.0 s (full run) | success, 1 attempt, 7.8 s |
-| Objects / asset types chosen by planner | ball = generated_3d, cube = primitive | robot = generated_3d + `rigging`, ball = primitive | chair, table = generated_3d |
-| Image generation (gpt-image-1-mini, medium, transparent) | success, 15.7 s | success, 13.6 s (M3) / 14.6 s (full run) | success, 14.4 s + 12.2 s |
-| Reconstruction (TripoSR, Kaggle T4) | success (job 91bdbf) | success (job 9a1d18, full run) | success, 2 meshes (job 91bdbf) |
-| Mesh faces raw → decimated | 116,872 → 12,000 | 71,368 → 12,000 | 49,332 / 60,436 → 12,000 each |
-| Mesh import into Blender | pass (vertex colours) | pass (vertex colours, procedural rig) | pass ×2 |
-| Spatial relation (measured, frame 1) | `left_of` pass | `left_of` pass | `beside` pass |
-| Animation checks | roll displacement pass | approach reaches target (end gap 0.05 m) pass; ball static before contact (0.000 m), moves 3.00 m after, pass; skeletal deformation 0.518 m | static objects stay static (drift 0.0000 m) pass |
-| Audio sync (onset measured from MP4 vs animation event) | impact anchored from planner 1.0 s → contact 2.0 s; error **2.0 ms** | impact at kick contact 2.5 s; error **0.0 ms** | n/a (no sound events planned) |
-| Video | H.264 640×480, 24 fps, 144 frames, A/V 6.000 s | same | same |
-| LLM semantic judge (gpt-5-mini, frames only) | 2 satisfied, 2 not verifiable (audio), **overall: does not match** | 4 satisfied, 2 not verifiable, **overall: matches** | 3 satisfied, **overall: matches** |
-| Wall time of final render run | 74.2 s (render 58 s) | 81.3 s (render 59 s); full L1 run 471.9 s | 155.0 s (render 138 s) |
-| Peak GPU memory (TripoSR) | 2,379.5 MB | 2,379.5 MB | 2,379.5 MB |
-| Errors / fallbacks | none in final run; L2 cache | none in final run; L2 cache | none in final run; L2 cache |
+| T1 | overall **false** (also false in the earlier pre-fix run) | 3/3 true | stable |
+| T2 | overall **false**; "ball rolls ~3 m" not satisfied. An earlier v1 run on an identical-looking render said **true**. | 3/3 true | "kick contacts" 2/3 satisfied; "rolls ~3 m" 1/3 satisfied |
+| T3 | true | 3/3 true | stable |
+| T4 | overall false; all criteria "not verifiable" | 3/3 true | "spins continuously" 2/3 satisfied |
 
-Verification groups in the final runs (passed/total):
+v1 → v2 change: judge the qualitative visual content, mention unmeasurable numeric details
+instead of returning "not verifiable", and define overall as "does the animation depict the
+prompt". Conclusion: the LLM judge is **noisy and prompt-sensitive**. Treat it as weak
+evidence that complements the geometric checks, not as ground truth. A human rating study
+is still needed (see the progress report).
 
-| Group | Test 1 | Test 2 | Test 3 |
-|---|---|---|---|
-| pipeline | 6/6 | 6/6 | 6/6 |
-| spec | 1/1 | 1/1 | 1/1 |
-| assets | 3/3 | 3/3 | 4/4 |
-| scene (imported, in view, above ground) | 8/8 | 8/8 | 8/8 |
-| spatial | 1/1 | 1/1 | 1/1 |
-| temporal | 4/4 | 6/6 | 4/4 |
-| audio_sync | 1/1 | 1/1 | n/a |
-| video | 7/7 | 7/7 | 7/7 |
-| semantic (LLM judge) | **2/3 fail** | 4/4 | 4/4 |
+## 4. Full Level 1 runs: stage timings
 
-### Full Level 1 run (Test 2, from the prompt), stage timings
+| Stage | T2 L1 run (s) | T4 L1 run (s) |
+|---|---|---|
+| Scene Planner | 17.0 | 16.4 |
+| Asset Generation (1 new image) | 14.6 | 14.8 |
+| Reconstruction (dataset version, push, queue, run, download, verify) | 157.1 (kernel 77.9) | 136.4 (kernel 89.3) |
+| Layout + animation + audio | 0.09 | 0.09 |
+| Blender build + render (144 frames, EEVEE) | 265.5 | 144.4 |
+| Verification incl. judge | 14.8 | 16.4 |
+| **Total** | **471.9** | **329.9** |
 
-| Stage | Time (s) |
-|---|---|
-| Scene Planner (1,570 in / 1,255 out tokens) | 17.0 |
-| Asset Generation (1 new image) | 14.6 |
-| Reconstruction: dataset version + kernel push + queue + run + download + verify | 157.1 (kernel itself 77.9; model load 30.9; inference 4.1; marching cubes 2.4) |
-| Layout + animation + audio | 0.09 |
-| Blender build + render (144 frames EEVEE; ran concurrently with another render) | 265.5 |
-| Verification (incl. LLM judge) | 14.8 |
-| **Total** | **471.9** |
+Both L1 runs **failed some checks** before fixes:
+- T2: audio sync off by 98 ms, and the kick swung backwards.
+- T4: `left_of` was violated, because `beside` was applied first, and the truck wobbled because of a residual tilt.
 
-This first L1 run **failed two verification groups**: audio sync (98 ms error) and the
-semantic judge. It also showed the kick swinging backwards. These are defects 5, 6 and 8
-in implementation.md §11. The final Test 2 run is the same spec after those fixes.
+All of these were fixed and re-verified in the final runs (implementation.md §11).
 
-## 3. Kaggle reconstruction jobs
+Local render time varied between runs on the same laptop (58–250 s for 144 frames, about 0.4–1.7 s per frame), depending on concurrent load.
 
-| Job | Images | Result | Notes |
-|---|---|---|---|
-| `20261111-111240-15720c` | 4 | **failed** (2 submissions) | transformers 5.20 renamed ViT keys; strict load failed. Diagnosed from the job report. |
-| `20261111-112042-91bdbf` | 4 | success, 195 s total, kernel 108 s | first inference 5.6 s (warm-up), then 0.82–0.84 s per image; 2.38 GB peak |
-| `20261111-113029-9a1d18` | 1 | success, 150 s total, kernel 78 s | inference 4.1 s (single image includes warm-up) |
+## 5. Kaggle jobs
 
-GPU quota used: about 0.1 h in total. Quota before the work: 27.4 h of 30 h remaining.
+| Job | Images | Result | Kernel time | Notes |
+|---|---|---|---|---|
+| `20261111-111240-15720c` | 4 | **failed** (2 submissions) | – | transformers 5.20 ViT key rename; strict load failed |
+| `20261111-112042-91bdbf` | 4 | ✔ | 108 s | 0.82–0.84 s per image after warm-up (5.6 s first) |
+| `20261111-113029-9a1d18` | 1 | ✔ | 78 s | robot (T2 L1) |
+| `20261111-115336-e84309` | 1 | ✔ | 89 s | truck (T4 L1) |
 
-## 4. Resource and cost summary
+GPU quota used today: 0.15 h (2.60 h → 2.75 h of 30 h, per `kaggle quota`).
 
-- **OpenAI** (budget-gate estimate, conservative): $0.255 cumulative for 5 images and 9 text calls (4 planning + 5 semantic-judge). The cap was $2.00.
-- **Kaggle GPU**: T4; 2.38 GB peak memory, about 15 % of the T4's 15 GB.
-- **Local**: Apple-silicon laptop, no CUDA. EEVEE renders 144 frames at 640×480 in 58–138 s (about 0.4–1.0 s per frame).
+## 6. Resources and cost
 
-## 5. Interpretation (what the evidence does and does not show)
+- OpenAI (est.): **$0.65** cumulative for 6 images (gpt-image-1-mini, medium) and 28 text calls (5 planning, 23 judge), against a cap of $2.00.
+- TripoSR: 2.38 GB peak GPU memory on a 15 GB T4; inference under 1 s per image after warm-up. Model load (about 31 s) and Kaggle queueing dominate job time.
+- Local: no CUDA; EEVEE on an Apple-silicon laptop.
 
-- **Shown:** prompt → validated scene graph → real generated images → real TripoSR meshes from Kaggle → automatic layout satisfying the requested relation → animation in the specified order → a sound whose measured onset matches the animation contact frame within 2 ms → valid MP4 and `.blend`.
-- **Semantic correctness** comes from two separate sources: geometric checks (relations, approach contact, causal motion), and a *model* judgement on sampled frames. The judge is a single LLM opinion, not a human study.
-- **Test 1 is a partial failure.** TripoSR's single-view reconstruction of a smooth sphere is lumpy, with a hallucinated back side (mesh proportions 0.99 × 0.74 × 1.0). The planned roll distance was only about 0.6 m, and the judge did not accept the result as a ball rolling. A planner choice of `primitive` for simple geometric shapes, or a sphericity check that falls back to a primitive, would likely fix it. Neither is implemented.
-- **Rigging** is a heuristic 3-bone procedural rig. It produces measurable skeletal deformation in the right direction, but it is not a learned rig and was not evaluated for visual plausibility beyond inspection and the judge.
-- **Evaluation set** is 3 prompts, one run each, so there is no statistical claim.
+## 7. Interpretation
+
+- **Shown with measurements:**
+  - prompt → valid scene graph;
+  - real generated images → real TripoSR meshes from Kaggle;
+  - meshes imported, levelled and placed so the requested relations hold on measured bounding boxes;
+  - actions happen in the specified order (approach contact, causal kick → roll, bounces, 720° spin);
+  - sound onsets measured in the final MP4 lie within 0–2 ms of the animation events;
+  - valid MP4 and `.blend` for every run.
+- **Semantic correctness** is supported by the geometric checks plus a noisy LLM judgement (§3). It has not been established by human evaluation.
+- **Known quality limits:**
+  - single-view reconstructions are lumpy for smooth primitives (the T1 ball);
+  - the procedural rig is a bounding-box heuristic;
+  - the small ball in T2 is hard to see at 640×480;
+  - 4 prompts, 1 pipeline run each, so there is no statistical claim.

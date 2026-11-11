@@ -1,0 +1,271 @@
+{
+  "agent": "scene_planner",
+  "status": "success",
+  "output": {
+    "scene_id": "yellow_ball_bouncing_next_to_spinning_truck",
+    "description": "A small yellow ball bounces three times beside a green toy truck that continuously spins in place.",
+    "prompt": "A yellow ball bounces three times next to a green toy truck that spins around.",
+    "duration_seconds": 6.0,
+    "fps": 24,
+    "resolution": [
+      640,
+      480
+    ],
+    "objects": [
+      {
+        "id": "yellow_ball",
+        "description": "small bright yellow rubber ball, slightly shiny surface",
+        "category": "ball",
+        "asset_type": "primitive",
+        "primitive_fallback": "sphere",
+        "color": [
+          1.0,
+          0.9,
+          0.0
+        ],
+        "size_m": 0.2,
+        "position": null,
+        "rotation_z_deg": 0.0,
+        "rigging": false
+      },
+      {
+        "id": "green_truck",
+        "description": "small green toy truck with simple stylized shape, plastic finish",
+        "category": "vehicle",
+        "asset_type": "generated_3d",
+        "primitive_fallback": "cube",
+        "color": [
+          0.0,
+          0.6,
+          0.0
+        ],
+        "size_m": 0.6,
+        "position": null,
+        "rotation_z_deg": 0.0,
+        "rigging": false
+      }
+    ],
+    "relationships": [
+      {
+        "subject": "yellow_ball",
+        "predicate": "beside",
+        "object": "green_truck",
+        "distance_m": 0.15
+      },
+      {
+        "subject": "yellow_ball",
+        "predicate": "left_of",
+        "object": "green_truck",
+        "distance_m": 0.3
+      }
+    ],
+    "actions": [
+      {
+        "id": "a0",
+        "actor": "yellow_ball",
+        "type": "bounce",
+        "target": null,
+        "start_time": 0.5,
+        "end_time": 2.5,
+        "direction": null,
+        "distance_m": null,
+        "angle_deg": null,
+        "height_m": 0.25,
+        "count": 3
+      },
+      {
+        "id": "a1",
+        "actor": "green_truck",
+        "type": "rotate",
+        "target": null,
+        "start_time": 0.0,
+        "end_time": 6.0,
+        "direction": null,
+        "distance_m": null,
+        "angle_deg": 720.0,
+        "height_m": null,
+        "count": null
+      }
+    ],
+    "audio_events": [
+      {
+        "id": "s0_bounce",
+        "type": "bounce",
+        "time": 0.75,
+        "source": "yellow_ball",
+        "linked_action": "a0",
+        "volume": 0.8
+      },
+      {
+        "id": "s1_bounce",
+        "type": "bounce",
+        "time": 1.4,
+        "source": "yellow_ball",
+        "linked_action": "a0",
+        "volume": 0.8
+      },
+      {
+        "id": "s2_bounce",
+        "type": "bounce",
+        "time": 2.05,
+        "source": "yellow_ball",
+        "linked_action": "a0",
+        "volume": 0.8
+      }
+    ],
+    "dialogue": [],
+    "camera": {
+      "preset": "front",
+      "look_at": null,
+      "distance_m": null,
+      "follow": false
+    },
+    "environment": {
+      "lighting": "studio",
+      "ground_color": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "background_color": [
+        0.7,
+        0.8,
+        0.95
+      ]
+    },
+    "acceptance_criteria": [
+      "The yellow ball performs three distinct vertical bounces between 0.5s and 2.5s with bounce height ~0.25m.",
+      "The yellow ball is positioned beside (and slightly left of) the green toy truck at ~0.15m gap.",
+      "The green toy truck spins in place continuously from 0s to 6s (about two full rotations).",
+      "Each bounce contact produces a corresponding bounce sound event linked to the ball's bounce action."
+    ]
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 16.376,
+  "tool_calls": [
+    {
+      "tool": "billing_charge",
+      "ok": true,
+      "duration_s": 0.0
+    },
+    {
+      "tool": "openai_structured",
+      "ok": true,
+      "duration_s": 16.374
+    }
+  ],
+  "metrics": {
+    "model": "gpt-5-mini",
+    "attempts": 1,
+    "usage": {
+      "input_tokens": 1578,
+      "output_tokens": 1366
+    },
+    "raw_llm_output": {
+      "scene_id": "yellow_ball_bouncing_next_to_spinning_truck",
+      "description": "A small yellow ball bounces three times beside a green toy truck that continuously spins in place.",
+      "duration_seconds": 6.0,
+      "objects": [
+        {
+          "id": "yellow_ball",
+          "description": "small bright yellow rubber ball, slightly shiny surface",
+          "category": "ball",
+          "asset_type": "primitive",
+          "primitive_fallback": "sphere",
+          "color_rgb": [
+            1.0,
+            0.9,
+            0.0
+          ],
+          "size_m": 0.2,
+          "rigging": false
+        },
+        {
+          "id": "green_truck",
+          "description": "small green toy truck with simple stylized shape, plastic finish",
+          "category": "vehicle",
+          "asset_type": "generated_3d",
+          "primitive_fallback": "cube",
+          "color_rgb": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "size_m": 0.6,
+          "rigging": false
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "yellow_ball",
+          "predicate": "beside",
+          "object": "green_truck",
+          "distance_m": 0.15
+        },
+        {
+          "subject": "yellow_ball",
+          "predicate": "left_of",
+          "object": "green_truck",
+          "distance_m": 0.3
+        }
+      ],
+      "actions": [
+        {
+          "id": "a0",
+          "actor": "yellow_ball",
+          "type": "bounce",
+          "target": null,
+          "start_time": 0.5,
+          "end_time": 2.5,
+          "distance_m": null,
+          "angle_deg": null,
+          "height_m": 0.25,
+          "count": 3
+        },
+        {
+          "id": "a1",
+          "actor": "green_truck",
+          "type": "rotate",
+          "target": null,
+          "start_time": 0.0,
+          "end_time": 6.0,
+          "distance_m": null,
+          "angle_deg": 720.0,
+          "height_m": null,
+          "count": null
+        }
+      ],
+      "audio_events": [
+        {
+          "type": "bounce",
+          "time": 0.75,
+          "source": "yellow_ball",
+          "linked_action": "a0"
+        },
+        {
+          "type": "bounce",
+          "time": 1.4,
+          "source": "yellow_ball",
+          "linked_action": "a0"
+        },
+        {
+          "type": "bounce",
+          "time": 2.05,
+          "source": "yellow_ball",
+          "linked_action": "a0"
+        }
+      ],
+      "dialogue": [],
+      "camera_preset": "front",
+      "lighting": "studio",
+      "acceptance_criteria": [
+        "The yellow ball performs three distinct vertical bounces between 0.5s and 2.5s with bounce height ~0.25m.",
+        "The yellow ball is positioned beside (and slightly left of) the green toy truck at ~0.15m gap.",
+        "The green toy truck spins in place continuously from 0s to 6s (about two full rotations).",
+        "Each bounce contact produces a corresponding bounce sound event linked to the ball's bounce action."
+      ]
+    }
+  }
+}

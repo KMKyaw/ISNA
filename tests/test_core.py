@@ -151,3 +151,13 @@ def test_onset_not_masked_by_continuous_sound():
     s = synth("impact", rng); i1 = int(2.0 * SR); x[i1:i1 + len(s)] += s
     on = detect_onsets(x)
     assert any(abs(t - 2.0) < 0.01 for t in on), on
+
+
+def test_directional_relation_wins_over_beside():
+    spec = SceneSpec.model_validate(base(relationships=[
+        {"subject": "ball", "predicate": "beside", "object": "robot"},
+        {"subject": "ball", "predicate": "left_of", "object": "robot"}]))
+    P = solve_layout(spec, {"robot": (0.6, 0.5, 1.2), "ball": (0.3, 0.3, 0.3)})
+    for r in spec.relationships:
+        ok, det = check_relation(P["ball"], r.predicate, P["robot"])
+        assert ok, (r.predicate, det)

@@ -1,0 +1,34 @@
+{
+  "yellow_ball": {
+    "position": [
+      0.5499999999999999,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "notes": [
+      "beside green_truck (gap 0.15)"
+    ],
+    "support": null
+  },
+  "green_truck": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      0.6,
+      0.5380332272634365,
+      0.44766431740999535
+    ],
+    "notes": [
+      "layout root"
+    ],
+    "support": null
+  }
+}

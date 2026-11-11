@@ -1,24 +1,24 @@
 # Evaluation report — `red_ball_toward_blue_cube`
 
 - **Prompt:** A red ball rolls toward a blue cube.
-- **Output dir:** `/Users/kaungmyatkyaw/ISNA/outputs/20261111-114520_t1_ball_cube_final`
-- **Total wall time:** 74.2 s
-- **Final MP4:** `/Users/kaungmyatkyaw/ISNA/outputs/20261111-114520_t1_ball_cube_final/final.mp4`
-- **Blender project:** `/Users/kaungmyatkyaw/ISNA/outputs/20261111-114520_t1_ball_cube_final/red_ball_toward_blue_cube.blend`
-- **Estimated OpenAI spend (cumulative ledger):** $0.215
+- **Output dir:** `/Users/kaungmyatkyaw/ISNA/outputs/20261111-120516_t1_ball_cube_final`
+- **Total wall time:** 245.9 s
+- **Final MP4:** `/Users/kaungmyatkyaw/ISNA/outputs/20261111-120516_t1_ball_cube_final/final.mp4`
+- **Blender project:** `/Users/kaungmyatkyaw/ISNA/outputs/20261111-120516_t1_ball_cube_final/red_ball_toward_blue_cube.blend`
+- **Estimated OpenAI spend (cumulative ledger):** $0.35
 
 ## Agents
 
 | Agent | LLM? | Status | Time (s) | Fallbacks / errors |
 |---|---|---|---|---|
 | scene_planner | True | skipped | 0 | spec loaded from outputs/m2_planner/test1_spec.json |
-| asset_generation | False | success | 0.0 |  |
+| asset_generation | False | success | 0.001 |  |
 | reconstruction | False | success | 0.001 |  |
-| scene_builder | False | success | 0.137 |  |
-| animation | False | success | 0.004 |  |
-| audio | False | success | 0.007 |  |
-| scene_builder_render | False | success | 62.967 |  |
-| verification | True | success | 10.385 |  |
+| scene_builder | False | success | 2.228 |  |
+| animation | False | success | 0.006 |  |
+| audio | False | success | 0.011 |  |
+| scene_builder_render | False | success | 228.054 |  |
+| verification | True | success | 13.448 |  |
 
 ## Asset provenance
 
@@ -66,7 +66,7 @@
 - **PASS** `red_ball:imported` — source=mesh, faces=12000, vcol=Col
 - **PASS** `red_ball:in_camera_view` — 100% of sampled vertices inside the frame at preview frame 49
 - **PASS** `red_ball:visible_all_frames` — min visible fraction over sampled frames 100%
-- **PASS** `red_ball:above_ground` — min z -0.001 m
+- **PASS** `red_ball:above_ground` — min z -0.000 m
 - **PASS** `blue_cube:imported` — source=primitive, faces=None, vcol=None
 - **PASS** `blue_cube:in_camera_view` — 100% of sampled vertices inside the frame at preview frame 49
 - **PASS** `blue_cube:visible_all_frames` — min visible fraction over sampled frames 100%
@@ -96,12 +96,12 @@
 - **PASS** `frame_rate` — 24/1
 - **PASS** `audio_stream` — aac
 - **PASS** `av_duration_match` — video 6.000s audio 6.000s expected 6.000s
-- **PASS** `frames_not_blank` — [{"t": 0.0, "ok": true, "std": 25.34, "mean": 166.88}, {"t": 3.0, "ok": true, "std": 25.61, "mean": 167.02}, {"t": 5.9, "ok": true, "std": 25.6, "mean": 167.01}]
+- **PASS** `frames_not_blank` — [{"t": 0.0, "ok": true, "std": 25.37, "mean": 166.89}, {"t": 3.0, "ok": true, "std": 25.62, "mean": 167.03}, {"t": 5.9, "ok": true, "std": 25.62, "mean": 167.02}]
 
 ### semantic
 
-- **PASS** `llm_judge:The red ball rolls from its starting position and reaches th` — [V.satisfied] Frames show the ball moving from left at t=0.0 to contact the cube by t=2.0, which is before 3s.
-- **INFO** `llm_judge:A rolling sound plays while the ball moves.` — [V.not_visually_verifiable] Sound cannot be determined from image frames.
-- **INFO** `llm_judge:An impact sound is heard at the moment the ball contacts the` — [V.not_visually_verifiable] Sound and its timing cannot be determined from images; visual contact occurs at t=2.0, not 1s.
-- **PASS** `llm_judge:The blue cube is struck but remains visually in place (no se` — [V.satisfied] Frames show the ball contacting the cube and the cube remaining stationary with no visible separate action.
+- **PASS** `llm_judge:The red ball rolls from its starting position and reaches th` — [satisfied] Frames show the red ball at left at t=0, moving right and contacting the blue cube by the frame at t=2.0 s, which is before 3 s.
+- **INFO** `llm_judge:A rolling sound plays while the ball moves.` — [not_visually_verifiable] Whether a rolling sound is played cannot be determined from image frames alone.
+- **INFO** `llm_judge:An impact sound is heard at the moment the ball contacts the` — [not_visually_verifiable] Audio cannot be judged from frames. (The visual contact occurs at t=2.0 s per the provided interaction timing.)
+- **PASS** `llm_judge:The blue cube is struck but remains visually in place (no se` — [satisfied] Frames showing the scene after contact (t=2.0 and later) indicate the cube is contacted by the ball but remains stationary with no separate motion or action.
 - **FAIL** `llm_judge:overall_matches_prompt` — frames at [0.0, 1.5, 2.0, 3.0, 4.5, 5.95]

@@ -13,13 +13,13 @@
 
 | Proposal item | Status | Evidence |
 |---|---|---|
-| Scope (a) Extract objects, actions, scene info and timing from the prompt; objective (a) | **Done**: LLM Scene Planner with Structured Outputs; closed-vocabulary schema incl. relations, sounds, dialogue, camera, acceptance criteria; schema-repair loop | `src/agents/scene_planner.py`; 4 prompts planned, all valid on the first attempt |
-| Scope (b) 2D image generation per object | **Done**: OpenAI `gpt-image-1-mini`, transparent background, cached | 5 images, `docs/evidence/m3_triposr_inputs.png` |
-| Scope (c) Image → 3D with an existing model | **Done**: TripoSR on Kaggle T4 through the Kaggle CLI (private dataset + private kernel), with compatibility shims for the current Kaggle image | 2 successful jobs, 5 meshes; `docs/evidence/m4_triposr_nerf_views.png` |
+| Scope (a) Extract objects, actions, scene info and timing from the prompt; objective (a) | **Done**: LLM Scene Planner with Structured Outputs; closed-vocabulary schema incl. relations, sounds, dialogue, camera, acceptance criteria; schema-repair loop | `src/agents/scene_planner.py`; 5 planning calls over 4 distinct prompts, all valid on the first attempt |
+| Scope (b) 2D image generation per object | **Done**: OpenAI `gpt-image-1-mini`, transparent background, cached | 6 images, `docs/evidence/m3_triposr_inputs.png` |
+| Scope (c) Image → 3D with an existing model | **Done**: TripoSR on Kaggle T4 through the Kaggle CLI (private dataset + private kernel), with compatibility shims for the current Kaggle image | 3 successful jobs (1 failed and was diagnosed), 6 meshes; `docs/evidence/m4_triposr_nerf_views.png` |
 | Scope (d) Convert assets into movable or rigged objects *using an existing model* | **Partial**: all assets are animatable as objects; an *experimental procedural* 3-bone rig deforms reconstructed meshes (measured 0.52 m deformation). No existing rigging model (UniRig / Puppeteer) integrated yet. | `build_scene.py: add_procedural_rig`; Test 2 report |
 | Scope (e) Automatic scene construction, animation, camera control, rendering in Blender | **Done (basic)**: deterministic layout from the scene graph, 6 action types, tracking camera, EEVEE render, `.blend` saved | 3 test scenes + baseline |
 | Scope (f) Dialogue and sound-effect generation and sync | **Partial**: SFX synthesized and anchored to animation events, sync measured at ≤ 2 ms. Dialogue path (local TTS) implemented but not exercised by the test prompts. No background music. | `audio_events.json`; audio_sync checks |
-| Objective (d) Evaluation (semantic, temporal, resources, reliability, A/V sync) | **Done for 3 prompts**: 9-group automatic verification incl. measured A/V onset and an LLM frame judge | `docs/evaluation.md` |
+| Objective (d) Evaluation (semantic, temporal, resources, reliability, A/V sync) | **Done for 4 prompts**: 9-group automatic verification incl. measured A/V onset and an LLM frame judge (judge found to be noisy; repeated 3× per scene) | `docs/evaluation.md` |
 | Objective (e) CPU-only / minimal-GPU feasibility | **Partial evidence**: rendering on a laptop without CUDA; reconstruction needs 2.4 GB of GPU memory on a T4. CPU-only TripoSR not measured. | evaluation.md §4 |
 | Expected benefits (f)–(h): controlled harness, verification, execution controls | **Done**: tool allow-lists, step/attempt limits, timeouts, billing gate, fallback ladder, JSONL logs | `docs/architecture.md` |
 
@@ -38,7 +38,7 @@
 - evaluation report ✔
 - reproducible instructions (README) ✔
 
-All of these were demonstrated in the Level 1 run `20261111-112950_t2_robot_kick_full`. That run also exposed defects which were then fixed and re-verified; see evaluation.md.
+All of these were demonstrated in the Level 1 runs `20261111-112950_t2_robot_kick_full` and `20261111-115303_t4_bounce_spin_full`. Those runs also exposed defects, which were then fixed and re-verified; see evaluation.md.
 
 ## 2. Individual contributions
 
@@ -50,9 +50,9 @@ paragraph to reflect your own account and the course's AI-use policy.)*
 
 ## 3. Known problems
 
-1. Single-view reconstruction of simple smooth shapes (a ball) is lumpy, so Test 1 failed the semantic judge.
+1. Single-view reconstruction of simple smooth shapes (a ball) is lumpy. Test 1 failed the v1 semantic judge.
 2. Procedural rig weights are bounding-box heuristics; the deformation is coarse on thin humanoids.
-3. The evaluation set is small (3 prompts, 1 run each); semantic judgement is by one LLM.
+3. The evaluation set is small (4 prompts). Semantic judgement is by one LLM, which proved noisy and prompt-sensitive (evaluation §3).
 4. Rendering time (≈ 0.4–1.0 s per frame on the laptop) dominates local run time.
 
 ## 4. Differences from the approved proposal

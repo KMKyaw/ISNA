@@ -7,3 +7,5 @@ run() { .venv/bin/python -m src.main --spec "$1" --allow-billable --judge --no-k
 run outputs/m2_planner/test1_spec.json t1_ball_cube_final
 run "$S2" t2_robot_kick_final
 run outputs/m2_planner/test3_spec.json t3_chair_table_final
+S4=$(ls -td outputs/*_t4_bounce_spin_full | head -1)/scene_spec.json
+run "$S4" t4_bounce_spin_final

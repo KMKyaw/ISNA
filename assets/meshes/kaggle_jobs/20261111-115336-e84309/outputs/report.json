@@ -1,0 +1,140 @@
+{
+  "started": "2026-11-11 04:53:50",
+  "stages": [
+    {
+      "stage": "env",
+      "t": 9.7,
+      "gpu": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+      "internet": true
+    },
+    {
+      "stage": "manifest",
+      "t": 9.91,
+      "job_id": "20261111-115336-e84309",
+      "n_items": 1
+    },
+    {
+      "stage": "pip",
+      "t": 19.36,
+      "rc": 0
+    },
+    {
+      "stage": "code",
+      "t": 33.08,
+      "commit": "107cefdc244c39106fa830359024f6a2f1c78871"
+    },
+    {
+      "stage": "worker",
+      "t": 89.34,
+      "attempt": 1,
+      "rc": 0,
+      "seconds": 56.3
+    }
+  ],
+  "items": [
+    {
+      "asset_id": "green_truck_2efa410d4410aa29",
+      "ok": true,
+      "input_sha256": "4b5f6e5787a1d50a61c7ff4e3e519c6f4f38678495a9d4ccf463df6e904f2603",
+      "input_sha256_match": true,
+      "inference_s": 5.579,
+      "extract_s": 2.543,
+      "raw_faces": 107944,
+      "components_total": 2,
+      "components_kept": 1,
+      "faces_inverted": true,
+      "volume": 0.08071090935527789,
+      "faces": 107884,
+      "vertices": 53942,
+      "watertight": true,
+      "extents": [
+        0.7556301653385162,
+        0.8452349603176117,
+        0.6220313906669617
+      ],
+      "bounds": [
+        [
+          -0.40162768959999084,
+          -0.4121720492839813,
+          -0.3059261441230774
+        ],
+        [
+          0.3540024757385254,
+          0.43306291103363037,
+          0.3161052465438843
+        ]
+      ],
+      "has_vertex_colors": true,
+      "peak_gpu_mem_mb": 2379.5
+    }
+  ],
+  "errors": [],
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "gpu": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "internet": true,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "torch_arch_list": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "manifest_path": "/kaggle/input/datasets/kaungmyatkyaw/agentic3d-recon-inputs/job_manifest.json",
+  "job_id": "20261111-115336-e84309",
+  "triposr_commit": "107cefdc244c39106fa830359024f6a2f1c78871",
+  "transformers": "5.20.2",
+  "model_load_s": 32.97,
+  "device": "cuda:0",
+  "load_info": {
+    "ckpt_tensors": 549,
+    "model_tensors": 549,
+    "unmatched_model": [
+      "image_tokenizer.model.layers.0.attention.q_proj.weight",
+      "image_tokenizer.model.layers.0.attention.q_proj.bias",
+      "image_tokenizer.model.layers.0.attention.k_proj.weight",
+      "image_tokenizer.model.layers.0.attention.k_proj.bias",
+      "image_tokenizer.model.layers.0.attention.v_proj.weight",
+      "image_tokenizer.model.layers.0.attention.v_proj.bias",
+      "image_tokenizer.model.layers.0.attention.o_proj.weight",
+      "image_tokenizer.model.layers.0.attention.o_proj.bias",
+      "image_tokenizer.model.layers.0.layernorm_before.weight",
+      "image_tokenizer.model.layers.0.layernorm_before.bias",
+      "image_tokenizer.model.layers.0.layernorm_after.weight",
+      "image_tokenizer.model.layers.0.layernorm_after.bias"
+    ],
+    "unmatched_ckpt": [
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.value.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.value.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.output.dense.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.output.dense.bias",
+      "image_tokenizer.model.encoder.layer.0.intermediate.dense.weight",
+      "image_tokenizer.model.encoder.layer.0.intermediate.dense.bias",
+      "image_tokenizer.model.encoder.layer.0.output.dense.weight",
+      "image_tokenizer.model.encoder.layer.0.output.dense.bias"
+    ],
+    "n_unmatched_model": 192,
+    "n_unmatched_ckpt": 192,
+    "remapped": 192,
+    "remap_examples": [
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.weight -> image_tokenizer.model.layers.0.attention.q_proj.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.bias -> image_tokenizer.model.layers.0.attention.q_proj.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.weight -> image_tokenizer.model.layers.0.attention.k_proj.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.bias -> image_tokenizer.model.layers.0.attention.k_proj.bias"
+    ],
+    "strict_load_ok": true
+  },
+  "success": true,
+  "total_seconds": 89.34
+}

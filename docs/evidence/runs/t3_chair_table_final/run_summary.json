@@ -1,9 +1,9 @@
 {
   "prompt": "A wooden chair stands beside a round table.",
-  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114756_t3_chair_table_final",
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-121329_t3_chair_table_final",
   "aborted": null,
   "scene_id": "chair_beside_table",
-  "total_seconds": 155.0,
+  "total_seconds": 268.0,
   "agents": {
     "scene_planner": {
       "status": "skipped",
@@ -18,7 +18,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.0,
+      "duration_s": 0.001,
       "uses_llm": false,
       "metrics": {
         "new_images": 0
@@ -36,7 +36,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.144,
+      "duration_s": 1.732,
       "uses_llm": false,
       "metrics": {}
     },
@@ -56,7 +56,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.002,
+      "duration_s": 0.003,
       "uses_llm": false,
       "metrics": {
         "n_sound_events": 0
@@ -66,7 +66,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 144.668,
+      "duration_s": 255.145,
       "uses_llm": false,
       "metrics": {}
     },
@@ -74,19 +74,19 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 8.999,
+      "duration_s": 9.849,
       "uses_llm": true,
       "metrics": {}
     }
   },
   "timings_s": {
-    "asset_generation": 0.0,
+    "asset_generation": 0.001,
     "reconstruction": 0.001,
-    "scene_builder": 0.144,
+    "scene_builder": 1.732,
     "animation": 0.003,
-    "audio": 0.002,
-    "scene_builder_render": 144.668,
-    "verification": 8.999
+    "audio": 0.003,
+    "scene_builder_render": 255.145,
+    "verification": 9.849
   },
   "fallback_levels": [
     "wooden_chair: L2_cached_reconstruction",
@@ -216,8 +216,8 @@
       "level": "L2_cached_reconstruction"
     }
   },
-  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114756_t3_chair_table_final/final.mp4",
-  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114756_t3_chair_table_final/chair_beside_table.blend",
+  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-121329_t3_chair_table_final/final.mp4",
+  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-121329_t3_chair_table_final/chair_beside_table.blend",
   "verification": {
     "summary": {
       "pipeline": {
@@ -385,7 +385,7 @@
         {
           "check": "round_table:above_ground",
           "passed": true,
-          "detail": "min z -0.000 m"
+          "detail": "min z 0.000 m"
         }
       ],
       "spatial": [
@@ -458,26 +458,26 @@
         {
           "check": "frames_not_blank",
           "passed": true,
-          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 31.16, \"mean\": 158.67}, {\"t\": 3.0, \"ok\": true, \"std\": 31.16, \"mean\": 158.68}, {\"t\": 5.9, \"ok\": true, \"std\": 31.16, \"mean\": 158.68}]"
+          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 30.3, \"mean\": 158.41}, {\"t\": 3.0, \"ok\": true, \"std\": 30.3, \"mean\": 158.41}, {\"t\": 5.9, \"ok\": true, \"std\": 30.3, \"mean\": 158.41}]"
         }
       ],
       "semantic": [
         {
           "check": "llm_judge:Both the wooden_chair and round_table are visible in the fra",
           "passed": true,
-          "detail": "[V.satisfied] In all provided frames both the round table (left) and the wooden chair (right) are clearly visible from the front camera.",
+          "detail": "[satisfied] In all frames both the chair and the round table are clearly visible from the front viewpoint.",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:The wooden_chair is positioned beside the round_table with a",
           "passed": true,
-          "detail": "[V.satisfied] Across the frames the chair sits to the right of the table with a small, consistent gap between them that visually corresponds to roughly 0.2 m.",
+          "detail": "[satisfied] Across the frames the chair sits to the right of the table with a small, consistent gap roughly equal to a hand's width, visually consistent with ~0.2 m.",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:Both objects use warm medium-brown wood appearance as descri",
           "passed": true,
-          "detail": "[V.satisfied] The table and chair share a warm, medium-brown wood-like color and similar shading/texture in the rendered frames.",
+          "detail": "[satisfied] Both the table and chair share a warm, medium-brown wood tone and visible wood grain in the renders.",
           "judged_by": "gpt-5-mini"
         },
         {
@@ -490,6 +490,6 @@
     }
   },
   "timeline_adjustments": [],
-  "billing_ledger_est_total_usd": 0.255,
-  "blender_render_seconds": 138.38
+  "billing_ledger_est_total_usd": 0.39,
+  "blender_render_seconds": 249.29
 }

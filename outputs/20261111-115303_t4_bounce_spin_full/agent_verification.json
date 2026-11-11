@@ -1,0 +1,316 @@
+{
+  "agent": "verification",
+  "status": "success",
+  "output": {
+    "summary": {
+      "pipeline": {
+        "passed": 7,
+        "total": 7,
+        "status": "pass"
+      },
+      "spec": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "assets": {
+        "passed": 3,
+        "total": 3,
+        "status": "pass"
+      },
+      "scene": {
+        "passed": 8,
+        "total": 8,
+        "status": "pass"
+      },
+      "spatial": {
+        "passed": 1,
+        "total": 2,
+        "status": "fail"
+      },
+      "temporal": {
+        "passed": 3,
+        "total": 3,
+        "status": "pass"
+      },
+      "audio_sync": {
+        "passed": 3,
+        "total": 3,
+        "status": "pass"
+      },
+      "video": {
+        "passed": 7,
+        "total": 7,
+        "status": "pass"
+      },
+      "semantic": {
+        "passed": 1,
+        "total": 3,
+        "status": "fail"
+      }
+    },
+    "groups": {
+      "pipeline": [
+        {
+          "check": "agent:scene_planner",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:asset_generation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:reconstruction",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:animation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:audio",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder_render",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        }
+      ],
+      "spec": [
+        {
+          "check": "schema_valid",
+          "passed": true,
+          "detail": "2 objects, 2 actions, 2 relations"
+        }
+      ],
+      "assets": [
+        {
+          "check": "yellow_ball:primitive",
+          "passed": true,
+          "detail": "planner requested procedural primitive",
+          "provenance": "procedural_primitive"
+        },
+        {
+          "check": "green_truck:image",
+          "passed": true,
+          "detail": "/Users/kaungmyatkyaw/ISNA/assets/images/green_truck_2efa410d4410aa29/raw.png"
+        },
+        {
+          "check": "green_truck:mesh",
+          "passed": true,
+          "detail": "triposr_kaggle: /Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-115336-e84309/outputs/green_truck_2efa410d4410aa29/mesh.ply",
+          "provenance": "triposr_kaggle",
+          "level": "L1_full_pipeline"
+        }
+      ],
+      "scene": [
+        {
+          "check": "yellow_ball:imported",
+          "passed": true,
+          "detail": "source=primitive, faces=None, vcol=None"
+        },
+        {
+          "check": "yellow_ball:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 29"
+        },
+        {
+          "check": "yellow_ball:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "yellow_ball:above_ground",
+          "passed": true,
+          "detail": "min z 0.000 m"
+        },
+        {
+          "check": "green_truck:imported",
+          "passed": true,
+          "detail": "source=mesh, faces=12000, vcol=Col"
+        },
+        {
+          "check": "green_truck:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 29"
+        },
+        {
+          "check": "green_truck:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "green_truck:above_ground",
+          "passed": true,
+          "detail": "min z 0.001 m"
+        }
+      ],
+      "spatial": [
+        {
+          "check": "yellow_ball beside green_truck",
+          "passed": true,
+          "detail": "gap 0.15 m, |dy| 0.00, overlap=False (frame 1)"
+        },
+        {
+          "check": "yellow_ball left_of green_truck",
+          "passed": false,
+          "detail": "subj max-x 0.65 <= obj min-x -0.30 (frame 1)"
+        }
+      ],
+      "temporal": [
+        {
+          "check": "yellow_ball:keyframes",
+          "passed": true,
+          "detail": "1008 keyframes"
+        },
+        {
+          "check": "green_truck:keyframes",
+          "passed": true,
+          "detail": "1008 keyframes"
+        },
+        {
+          "check": "a0:bounce_height",
+          "passed": true,
+          "detail": "max lift 0.23 m"
+        }
+      ],
+      "audio_sync": [
+        {
+          "check": "s0_bounce:onset_vs_event",
+          "passed": true,
+          "detail": "expected 1.167s (anim event a0_bounce1 frame 29), measured onset 1.166s, error 0.7 ms (tol 52 ms)",
+          "anchored": true,
+          "planner_offset_s": 0.4167
+        },
+        {
+          "check": "s1_bounce:onset_vs_event",
+          "passed": true,
+          "detail": "expected 1.833s (anim event a0_bounce2 frame 45), measured onset 1.832s, error 1.3 ms (tol 52 ms)",
+          "anchored": true,
+          "planner_offset_s": 0.4333
+        },
+        {
+          "check": "s2_bounce:onset_vs_event",
+          "passed": true,
+          "detail": "expected 2.500s (anim event a0_bounce3 frame 61), measured onset 2.5s, error 0.0 ms (tol 52 ms)",
+          "anchored": true,
+          "planner_offset_s": 0.45
+        },
+        {
+          "check": "detected_onsets",
+          "passed": null,
+          "detail": "[1.166, 1.832, 2.5]"
+        }
+      ],
+      "video": [
+        {
+          "check": "video_stream",
+          "passed": true,
+          "detail": "h264 640x480"
+        },
+        {
+          "check": "frame_count",
+          "passed": true,
+          "detail": "144 frames (expected 144)"
+        },
+        {
+          "check": "resolution",
+          "passed": true,
+          "detail": "640x480"
+        },
+        {
+          "check": "frame_rate",
+          "passed": true,
+          "detail": "24/1"
+        },
+        {
+          "check": "audio_stream",
+          "passed": true,
+          "detail": "aac"
+        },
+        {
+          "check": "av_duration_match",
+          "passed": true,
+          "detail": "video 6.000s audio 6.000s expected 6.000s"
+        },
+        {
+          "check": "frames_not_blank",
+          "passed": true,
+          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 25.39, \"mean\": 167.19}, {\"t\": 3.0, \"ok\": true, \"std\": 25.39, \"mean\": 167.18}, {\"t\": 5.9, \"ok\": true, \"std\": 25.46, \"mean\": 167.16}]"
+        }
+      ],
+      "semantic": [
+        {
+          "check": "llm_judge:The yellow ball performs three distinct vertical bounces bet",
+          "passed": true,
+          "detail": "[satisfied] Frames show the ball at different heights consistent with three bounce events at the provided interaction times (1.1667, 1.8333, 2.5 s). The peak displacement visible in the mid-bounce frames is on the order of the ball size and consistent with ~0.25 m.",
+          "judged_by": "gpt-5-mini"
+        },
+        {
+          "check": "llm_judge:The yellow ball is positioned beside (and slightly left of) ",
+          "passed": false,
+          "detail": "[not_satisfied] In all frames the ball is positioned to the right of the truck, not to the left. The lateral gap is visible but appears larger than ~0.15 m; the 'left of' requirement is not met.",
+          "judged_by": "gpt-5-mini"
+        },
+        {
+          "check": "llm_judge:The green toy truck spins in place continuously from 0s to 6",
+          "passed": null,
+          "detail": "[not_visually_verifiable] Frames show the truck rotating and changing orientation across the sequence, but the exact continuity over the entire 0\u20136 s interval and the total number of rotations (\u22482) cannot be reliably measured from the discrete frames alone.",
+          "judged_by": "gpt-5-mini"
+        },
+        {
+          "check": "llm_judge:Each bounce contact produces a corresponding bounce sound ev",
+          "passed": null,
+          "detail": "[not_visually_verifiable] Audio events cannot be determined from visual frames.",
+          "judged_by": "gpt-5-mini"
+        },
+        {
+          "check": "llm_judge:overall_matches_prompt",
+          "passed": false,
+          "detail": "frames at [0.0, 1.17, 1.5, 1.83, 2.5, 3.0, 4.5, 5.95]",
+          "judged_by": "gpt-5-mini"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 16.423,
+  "tool_calls": [
+    {
+      "tool": "ffprobe",
+      "ok": true,
+      "duration_s": 0.211
+    },
+    {
+      "tool": "decode_audio",
+      "ok": true,
+      "duration_s": 0.09
+    },
+    {
+      "tool": "vlm_judge",
+      "ok": true,
+      "duration_s": 15.667
+    }
+  ],
+  "metrics": {}
+}

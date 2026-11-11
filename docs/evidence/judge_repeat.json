@@ -1,0 +1,282 @@
+{
+  "20261111-120516_t1_ball_cube_final": {
+    "prompt": "A red ball rolls toward a blue cube.",
+    "runs": [
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "The red ball rolls from its starting position and reaches the blue cub",
+            "satisfied"
+          ],
+          [
+            "A rolling sound plays while the ball moves.",
+            "not_visually_verifiable"
+          ],
+          [
+            "An impact sound is heard at the moment the ball contacts the cube (aro",
+            "not_visually_verifiable"
+          ],
+          [
+            "The blue cube is struck but remains visually in place (no separate act",
+            "satisfied"
+          ]
+        ]
+      },
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "The red ball rolls from its starting position and reaches the blue cub",
+            "satisfied"
+          ],
+          [
+            "A rolling sound plays while the ball moves.",
+            "not_visually_verifiable"
+          ],
+          [
+            "An impact sound is heard at the moment the ball contacts the cube (aro",
+            "not_visually_verifiable"
+          ],
+          [
+            "The blue cube is struck but remains visually in place (no separate act",
+            "satisfied"
+          ]
+        ]
+      },
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "The red ball rolls from its starting position and reaches the blue cub",
+            "satisfied"
+          ],
+          [
+            "A rolling sound plays while the ball moves.",
+            "not_visually_verifiable"
+          ],
+          [
+            "An impact sound is heard at the moment the ball contacts the cube (aro",
+            "not_visually_verifiable"
+          ],
+          [
+            "The blue cube is struck but remains visually in place (no separate act",
+            "satisfied"
+          ]
+        ]
+      }
+    ],
+    "overall_true": 3,
+    "n": 3
+  },
+  "20261111-120923_t2_robot_kick_final": {
+    "prompt": "A robot approaches a ball and kicks it.",
+    "runs": [
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "Robot moves from its starting position and approaches until touching t",
+            "satisfied"
+          ],
+          [
+            "Robot performs a kick action that contacts the ball at time 2.4s (kick",
+            "satisfied"
+          ],
+          [
+            "An impact sound is played at 2.4s linked to the kick action.",
+            "not_visually_verifiable"
+          ],
+          [
+            "After contact (>=2.4s) the ball rolls away for ~3 meters and produces ",
+            "satisfied"
+          ],
+          [
+            "Final positions: the ball ends up to the right_of the robot (as seen b",
+            "satisfied"
+          ]
+        ]
+      },
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "Robot moves from its starting position and approaches until touching t",
+            "satisfied"
+          ],
+          [
+            "Robot performs a kick action that contacts the ball at time 2.4s (kick",
+            "satisfied"
+          ],
+          [
+            "An impact sound is played at 2.4s linked to the kick action.",
+            "not_visually_verifiable"
+          ],
+          [
+            "After contact (>=2.4s) the ball rolls away for ~3 meters and produces ",
+            "not_satisfied"
+          ],
+          [
+            "Final positions: the ball ends up to the right_of the robot (as seen b",
+            "satisfied"
+          ]
+        ]
+      },
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "Robot moves from its starting position and approaches until touching t",
+            "satisfied"
+          ],
+          [
+            "Robot performs a kick action that contacts the ball at time 2.4s (kick",
+            "not_satisfied"
+          ],
+          [
+            "An impact sound is played at 2.4s linked to the kick action.",
+            "not_visually_verifiable"
+          ],
+          [
+            "After contact (>=2.4s) the ball rolls away for ~3 meters and produces ",
+            "not_satisfied"
+          ],
+          [
+            "Final positions: the ball ends up to the right_of the robot (as seen b",
+            "satisfied"
+          ]
+        ]
+      }
+    ],
+    "overall_true": 3,
+    "n": 3
+  },
+  "20261111-121329_t3_chair_table_final": {
+    "prompt": "A wooden chair stands beside a round table.",
+    "runs": [
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "Both the wooden_chair and round_table are visible in the frame from th",
+            "satisfied"
+          ],
+          [
+            "The wooden_chair is positioned beside the round_table with approximate",
+            "satisfied"
+          ],
+          [
+            "Both objects use warm medium-brown wood appearance as described.",
+            "satisfied"
+          ]
+        ]
+      },
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "Both the wooden_chair and round_table are visible in the frame from th",
+            "satisfied"
+          ],
+          [
+            "The wooden_chair is positioned beside the round_table with approximate",
+            "satisfied"
+          ],
+          [
+            "Both objects use warm medium-brown wood appearance as described.",
+            "satisfied"
+          ]
+        ]
+      },
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "Both the wooden_chair and round_table are visible in the frame from th",
+            "satisfied"
+          ],
+          [
+            "The wooden_chair is positioned beside the round_table with approximate",
+            "satisfied"
+          ],
+          [
+            "Both objects use warm medium-brown wood appearance as described.",
+            "satisfied"
+          ]
+        ]
+      }
+    ],
+    "overall_true": 3,
+    "n": 3
+  },
+  "20261111-121758_t4_bounce_spin_final": {
+    "prompt": "A yellow ball bounces three times next to a green toy truck that spins around.",
+    "runs": [
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "The yellow ball performs three distinct vertical bounces between 0.5s ",
+            "satisfied"
+          ],
+          [
+            "The yellow ball is positioned beside (and slightly left of) the green ",
+            "satisfied"
+          ],
+          [
+            "The green toy truck spins in place continuously from 0s to 6s (about t",
+            "satisfied"
+          ],
+          [
+            "Each bounce contact produces a corresponding bounce sound event linked",
+            "not_visually_verifiable"
+          ]
+        ]
+      },
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "The yellow ball performs three distinct vertical bounces between 0.5s ",
+            "satisfied"
+          ],
+          [
+            "The yellow ball is positioned beside (and slightly left of) the green ",
+            "satisfied"
+          ],
+          [
+            "The green toy truck spins in place continuously from 0s to 6s (about t",
+            "satisfied"
+          ],
+          [
+            "Each bounce contact produces a corresponding bounce sound event linked",
+            "not_visually_verifiable"
+          ]
+        ]
+      },
+      {
+        "overall": true,
+        "criteria": [
+          [
+            "The yellow ball performs three distinct vertical bounces between 0.5s ",
+            "satisfied"
+          ],
+          [
+            "The yellow ball is positioned beside (and slightly left of) the green ",
+            "satisfied"
+          ],
+          [
+            "The green toy truck spins in place continuously from 0s to 6s (about t",
+            "not_satisfied"
+          ],
+          [
+            "Each bounce contact produces a corresponding bounce sound event linked",
+            "not_visually_verifiable"
+          ]
+        ]
+      }
+    ],
+    "overall_true": 3,
+    "n": 3
+  }
+}

@@ -1,9 +1,9 @@
 {
   "prompt": "A red ball rolls toward a blue cube.",
-  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114520_t1_ball_cube_final",
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-120516_t1_ball_cube_final",
   "aborted": null,
   "scene_id": "red_ball_toward_blue_cube",
-  "total_seconds": 74.2,
+  "total_seconds": 245.9,
   "agents": {
     "scene_planner": {
       "status": "skipped",
@@ -18,7 +18,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.0,
+      "duration_s": 0.001,
       "uses_llm": false,
       "metrics": {
         "new_images": 0
@@ -36,7 +36,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.137,
+      "duration_s": 2.228,
       "uses_llm": false,
       "metrics": {}
     },
@@ -44,7 +44,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.004,
+      "duration_s": 0.006,
       "uses_llm": false,
       "metrics": {
         "n_frames": 144,
@@ -66,7 +66,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 0.007,
+      "duration_s": 0.011,
       "uses_llm": false,
       "metrics": {
         "n_sound_events": 2
@@ -76,7 +76,7 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 62.967,
+      "duration_s": 228.054,
       "uses_llm": false,
       "metrics": {}
     },
@@ -84,19 +84,19 @@
       "status": "success",
       "fallbacks": [],
       "errors": [],
-      "duration_s": 10.385,
+      "duration_s": 13.448,
       "uses_llm": true,
       "metrics": {}
     }
   },
   "timings_s": {
-    "asset_generation": 0.0,
+    "asset_generation": 0.001,
     "reconstruction": 0.001,
-    "scene_builder": 0.137,
-    "animation": 0.004,
-    "audio": 0.007,
-    "scene_builder_render": 62.967,
-    "verification": 10.385
+    "scene_builder": 2.228,
+    "animation": 0.006,
+    "audio": 0.011,
+    "scene_builder_render": 228.054,
+    "verification": 13.448
   },
   "fallback_levels": [
     "red_ball: L2_cached_reconstruction"
@@ -169,8 +169,8 @@
       "level": "planner_requested_primitive"
     }
   },
-  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114520_t1_ball_cube_final/final.mp4",
-  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-114520_t1_ball_cube_final/red_ball_toward_blue_cube.blend",
+  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-120516_t1_ball_cube_final/final.mp4",
+  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-120516_t1_ball_cube_final/red_ball_toward_blue_cube.blend",
   "verification": {
     "summary": {
       "pipeline": {
@@ -312,7 +312,7 @@
         {
           "check": "red_ball:above_ground",
           "passed": true,
-          "detail": "min z -0.001 m"
+          "detail": "min z -0.000 m"
         },
         {
           "check": "blue_cube:imported",
@@ -412,32 +412,32 @@
         {
           "check": "frames_not_blank",
           "passed": true,
-          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 25.34, \"mean\": 166.88}, {\"t\": 3.0, \"ok\": true, \"std\": 25.61, \"mean\": 167.02}, {\"t\": 5.9, \"ok\": true, \"std\": 25.6, \"mean\": 167.01}]"
+          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 25.37, \"mean\": 166.89}, {\"t\": 3.0, \"ok\": true, \"std\": 25.62, \"mean\": 167.03}, {\"t\": 5.9, \"ok\": true, \"std\": 25.62, \"mean\": 167.02}]"
         }
       ],
       "semantic": [
         {
           "check": "llm_judge:The red ball rolls from its starting position and reaches th",
           "passed": true,
-          "detail": "[V.satisfied] Frames show the ball moving from left at t=0.0 to contact the cube by t=2.0, which is before 3s.",
+          "detail": "[satisfied] Frames show the red ball at left at t=0, moving right and contacting the blue cube by the frame at t=2.0 s, which is before 3 s.",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:A rolling sound plays while the ball moves.",
           "passed": null,
-          "detail": "[V.not_visually_verifiable] Sound cannot be determined from image frames.",
+          "detail": "[not_visually_verifiable] Whether a rolling sound is played cannot be determined from image frames alone.",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:An impact sound is heard at the moment the ball contacts the",
           "passed": null,
-          "detail": "[V.not_visually_verifiable] Sound and its timing cannot be determined from images; visual contact occurs at t=2.0, not 1s.",
+          "detail": "[not_visually_verifiable] Audio cannot be judged from frames. (The visual contact occurs at t=2.0 s per the provided interaction timing.)",
           "judged_by": "gpt-5-mini"
         },
         {
           "check": "llm_judge:The blue cube is struck but remains visually in place (no se",
           "passed": true,
-          "detail": "[V.satisfied] Frames show the ball contacting the cube and the cube remaining stationary with no visible separate action.",
+          "detail": "[satisfied] Frames showing the scene after contact (t=2.0 and later) indicate the cube is contacted by the ball but remains stationary with no separate motion or action.",
           "judged_by": "gpt-5-mini"
         },
         {
@@ -450,6 +450,6 @@
     }
   },
   "timeline_adjustments": [],
-  "billing_ledger_est_total_usd": 0.215,
-  "blender_render_seconds": 57.87
+  "billing_ledger_est_total_usd": 0.35,
+  "blender_render_seconds": 217.48
 }

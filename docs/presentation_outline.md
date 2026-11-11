@@ -24,7 +24,7 @@ Figures referenced are in `docs/evidence/`. Each number here comes from
 
 5. **Scene planning and asset generation**
    - Example prompt → `scene_spec.json` (Test 2 snippet: approach → kick → roll, impact linked to the kick).
-   - Closed vocabulary; first-attempt validity 4/4.
+   - Closed vocabulary; first-attempt validity 5/5.
    - Generated reference images: `m3_triposr_inputs.png`.
 
 6. **Kaggle 3D reconstruction and Blender implementation**
@@ -35,22 +35,22 @@ Figures referenced are in `docs/evidence/`. Each number here comes from
    - Blender: axis fix, ground alignment, decimation to 12k faces, vertex colours.
 
 7. **Demonstration**
-   - Play `outputs/20261111-114635_t2_robot_kick_final/final.mp4` (with sound).
-   - Contact sheets: `t2_robot_kick_final_sheet.png`, `t3_chair_table_final_sheet.png`, `t1_ball_cube_final_sheet.png`.
+   - Play `outputs/20261111-120923_t2_robot_kick_final/final.mp4` (with sound).
+   - Contact sheets: `t2_robot_kick_final_sheet.png`, `t3_chair_table_final_sheet.png`, `t4_bounce_spin_final_sheet.png`, `t1_ball_cube_final_sheet.png`.
    - Mention that the first L1 run (`t2_robot_kick_full_sheet.png`) kicked backwards and missed sync by 98 ms; the verifier caught both.
 
 8. **Evaluation results**
    - Verification-group table (evaluation.md §2).
    - Audio onset error 0–2 ms, against a ≈ 52 ms tolerance.
-   - Spatial relations hold on measured bounding boxes.
-   - LLM judge: Tests 2 and 3 match the prompt; Test 1 does not.
-   - Cost: about $0.26 estimated OpenAI spend, about 0.1 GPU-hours.
+   - Spatial relations hold on measured bounding boxes; spin of 719.9° measured against 720° requested.
+   - LLM judge is noisy: v1 verdicts flipped between identical renders; v2 says 3/3 matches for all scenes, but v2 is not blind. Present this honestly.
+   - Cost: about $0.65 estimated OpenAI spend, 0.15 GPU-hours.
 
 9. **Limitations and scope comparison**
    - Lumpy single-view reconstructions of smooth primitives.
    - Heuristic procedural rig instead of UniRig / Puppeteer.
    - No BGM; dialogue path untested.
-   - 3-prompt evaluation; the LLM judge is not a human study.
+   - 4-prompt evaluation; the LLM judge is not a human study.
    - Table of differences from the proposal (progress_report §4).
 
 10. **Conclusion and remaining-work timeline**

@@ -1,0 +1,72 @@
+{
+  "agent": "reconstruction",
+  "status": "success",
+  "output": {
+    "green_truck": {
+      "asset_id": "green_truck_2efa410d4410aa29",
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-115336-e84309/outputs/green_truck_2efa410d4410aa29/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-115336-e84309/outputs/green_truck_2efa410d4410aa29/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-115336-e84309/outputs/green_truck_2efa410d4410aa29/mesh.glb",
+      "faces": 107884,
+      "extents": [
+        0.7556,
+        0.8452,
+        0.622
+      ],
+      "job_id": "20261111-115336-e84309",
+      "kaggle_item": {
+        "asset_id": "green_truck_2efa410d4410aa29",
+        "ok": true,
+        "input_sha256": "4b5f6e5787a1d50a61c7ff4e3e519c6f4f38678495a9d4ccf463df6e904f2603",
+        "input_sha256_match": true,
+        "inference_s": 5.579,
+        "extract_s": 2.543,
+        "raw_faces": 107944,
+        "components_total": 2,
+        "components_kept": 1,
+        "faces_inverted": true,
+        "volume": 0.08071090935527789,
+        "faces": 107884,
+        "vertices": 53942,
+        "watertight": true,
+        "extents": [
+          0.7556301653385162,
+          0.8452349603176117,
+          0.6220313906669617
+        ],
+        "bounds": [
+          [
+            -0.40162768959999084,
+            -0.4121720492839813,
+            -0.3059261441230774
+          ],
+          [
+            0.3540024757385254,
+            0.43306291103363037,
+            0.3161052465438843
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      },
+      "source_image": "/Users/kaungmyatkyaw/ISNA/assets/images/green_truck_2efa410d4410aa29/raw.png",
+      "model": "TripoSR (stabilityai/TripoSR)",
+      "backend": "Kaggle Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+      "registered": "2026-11-11 11:55:51",
+      "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-115336-e84309/outputs/green_truck_2efa410d4410aa29/mesh.ply",
+      "axis_fix_deg": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "provenance": "triposr_kaggle_cached",
+      "level": "L2_cached_reconstruction"
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.001,
+  "tool_calls": [],
+  "metrics": {}
+}

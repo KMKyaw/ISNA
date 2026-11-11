@@ -68,13 +68,13 @@ Compatibility problems found on the 2026 Kaggle image, and their fixes:
 | **transformers 5.20 renamed ViT parameters** (`encoder.layer.N.attention.attention.query` → `layers.N.attention.q_proj`, `intermediate.dense` → `mlp.fc1`, `output.dense` → `mlp.fc2`, …), so TripoSR's strict `load_state_dict` failed | Job `20261111-111240-15720c` (2 submissions, both failed). Downgrading to `transformers==4.44.2` also failed to install. | An explicit rename table, verified against the `modeling_vit.py` of the transformers 5.20.2 wheel, then a **strict** load (all 549 tensors, identical shapes). The registration order also changed, so naive order-based remapping would have been wrong. |
 | Floaters from the shadow region | `components_total` 13 (ball) | Keep connected components with ≥ 5 % of the largest component's faces. |
 
-Successful job `20261111-112042-91bdbf` (4 images): 195 s end to end, of which the kernel took 108 s. Model load 30.8 s; inference 0.82–0.84 s per image (5.6 s for the first, including CUDA warm-up); marching cubes at 256³ about 2.2 s per mesh; peak GPU memory 2.38 GB. The Test 2 fresh run then reconstructed a new robot image in a second successful job (see evaluation.md).
+Successful job `20261111-112042-91bdbf` (4 images): 195 s end to end, of which the kernel took 108 s. Model load 30.8 s; inference 0.82–0.84 s per image (5.6 s for the first, including CUDA warm-up); marching cubes at 256³ about 2.2 s per mesh; peak GPU memory 2.38 GB. Two later single-image jobs (robot `9a1d18`, truck `e84309`) also succeeded; see evaluation.md §5.
 
 ## 6. Scene Builder (`src/agents/scene_builder.py`, `src/blender/build_scene.py`)
 
 - **Normalisation:**
   - Axis fix: TripoSR renders azimuth 0, the input view, from +X, so a raw mesh's visible front faces +X. We rotate −90° about Z so it faces the camera side (−Y). The first guess, +90°, showed the chair's back; this was caught visually and fixed.
-  - Ground alignment: fit a plane to the lowest 4 % of vertices and rotate it level. Measured tilts were 1.6–6.4°, inherited from the elevated view in the input image; corrections are capped at 15°.
+  - Ground alignment: rest the mesh on the physically stable pose (`trimesh.poses.compute_stable_poses`, convex-hull facets) that is nearest to upright, applying only its tilt component so the facing is preserved, capped at 25°. Fallback: plane fit to the lowest vertices. Measured tilts inherited from the elevated input view were 10.5–19.0°. An earlier lowest-4 %-plane fit underestimated them (1–6°), which left the truck visibly wobbling while it spun (defect 10).
   - Uniform scale so the largest dimension equals `size_m`; origin moved to the bottom centre.
   - Decimate to ≤ 12 k faces (the proposal targets low-poly assets).
   - TripoSR vertex colours drive a Principled BSDF through a Color Attribute node.
@@ -153,4 +153,7 @@ Causal consistency rules (logged as `timeline_adjustments`):
 | 5 | Impact onset masked by the overlapping roll sound (98 ms error) | audio_sync measured from MP4 | high-pass + adaptive onset detector; roll sound anchored to its action start |
 | 6 | Procedural kick swung backwards | `kick_leg_centroid_shift_local` > 0 | bone-angle sign flipped, re-measured |
 | 7 | Objects tiny in wide-motion scenes | contact sheet | tracking camera |
-| 8 | Judge marked audio criteria "false" and penalised 0.1 s timing shifts | semantic group | three-valued verdict + actual event times given to the judge |
+| 8 | Judge marked audio criteria "false" and penalised 0.1 s timing shifts | semantic group | three-valued verdict + actual event times given to the judge (v1 → v2 judge prompt; see evaluation §3 for the non-blind caveat) |
+| 9 | `beside` applied before `left_of` → left_of violated (T4 L1 run) | spatial group | directional relations solved before side-agnostic ones; unit test |
+| 10 | Truck wobbled while spinning (residual 19° tilt) | contact sheet; stable-pose analysis | stable-pose ground alignment |
+| 11 | Rotate actions were not verified at all | review of the T4 report | Blender reports per-frame heading; `rotation_angle` check (719.9° measured vs 720°) |

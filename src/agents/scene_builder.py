@@ -50,26 +50,58 @@ def _euler_xyz_matrix(deg):
     return Rz @ Ry @ Rx
 
 
-def ground_align(V, max_tilt_deg: float = 15.0):
-    """Rotation that makes the support plane (lowest 4 % of vertices) horizontal.
-
-    Single-image reconstructions inherit a small tilt from the input view
-    elevation; objects that rest on the ground should stand level.
-    """
+def _tilt_to_up(u):
+    """Minimal rotation taking unit vector u to +Z (tilt only, no yaw)."""
     import numpy as np
-    z = V[:, 2]
-    lo = V[z < z.min() + 0.04 * (z.max() - z.min())]
-    if len(lo) < 20:
-        return np.eye(3), 0.0
-    _, _, vt = np.linalg.svd(lo - lo.mean(0), full_matrices=False)
-    n = vt[2] if vt[2][2] > 0 else -vt[2]
-    tilt = math.degrees(math.acos(min(1.0, abs(float(n[2])))))
-    if tilt < 0.5 or tilt > max_tilt_deg:
-        return np.eye(3), tilt if tilt <= max_tilt_deg else 0.0
-    axis = np.cross(n, [0, 0, 1.0]); axis /= np.linalg.norm(axis)
+    u = np.asarray(u, float) / np.linalg.norm(u)
+    c = float(np.clip(u[2], -1, 1))
+    tilt = math.degrees(math.acos(c))
+    if tilt < 0.3:
+        return np.eye(3), tilt
+    axis = np.cross(u, [0, 0, 1.0]); axis /= np.linalg.norm(axis)
     a = math.radians(tilt)
     K = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
     return np.eye(3) + math.sin(a) * K + (1 - math.cos(a)) * K @ K, tilt
+
+
+def ground_align(V, faces=None, max_tilt_deg: float = 25.0):
+    """Tilt correction so the object rests upright on the ground.
+
+    Single-image reconstructions inherit a tilt from the input view's elevation
+    (measured 10-19 deg for our assets). Primary method: the physically stable
+    resting pose (convex-hull facet, trimesh.poses.compute_stable_poses) that is
+    nearest to upright; only its tilt component is applied (facing preserved).
+    Fallback: plane fit to the lowest vertices.
+    """
+    import numpy as np
+    method = "none"
+    if faces is not None:
+        try:
+            import trimesh
+            m = trimesh.Trimesh(vertices=V, faces=faces, process=False)
+            T, _ = trimesh.poses.compute_stable_poses(m, n_samples=1, threshold=0.0)
+            best = None
+            for t in T:
+                u = t[:3, :3].T @ np.array([0, 0, 1.0])     # original direction that becomes up
+                tilt = math.degrees(math.acos(np.clip(u[2], -1, 1)))
+                if best is None or tilt < best[0]:
+                    best = (tilt, u)
+            if best and best[0] <= max_tilt_deg:
+                R, tilt = _tilt_to_up(best[1])
+                return R, tilt, "stable_pose"
+            method = "stable_pose_rejected"
+        except Exception:  # noqa: BLE001
+            method = "stable_pose_failed"
+    z = V[:, 2]
+    lo = V[z < z.min() + 0.04 * (z.max() - z.min())]
+    if len(lo) < 20:
+        return np.eye(3), 0.0, method
+    _, _, vt = np.linalg.svd(lo - lo.mean(0), full_matrices=False)
+    n = vt[2] if vt[2][2] > 0 else -vt[2]
+    R, tilt = _tilt_to_up(n)
+    if tilt > max_tilt_deg:
+        return np.eye(3), 0.0, method + "+plane_rejected"
+    return R, tilt, method + "+plane_fit"
 
 
 def mesh_dims(path: str, axis_fix_deg, size_m: float) -> dict:
@@ -79,12 +111,12 @@ def mesh_dims(path: str, axis_fix_deg, size_m: float) -> dict:
     m = trimesh.load(path, force="mesh", process=False)
     R0 = _euler_xyz_matrix(axis_fix_deg)
     V = np.asarray(m.vertices) @ R0.T
-    Ra, tilt = ground_align(V)
+    Ra, tilt, how = ground_align(V, np.asarray(m.faces))
     V = V @ Ra.T
     ext = V.max(0) - V.min(0)
     s = size_m / float(max(ext.max(), 1e-9))
     return {"dims": tuple(float(x) for x in ext * s), "matrix": (Ra @ R0).round(6).tolist(),
-            "tilt_corrected_deg": round(tilt, 2)}
+            "tilt_corrected_deg": round(tilt, 2), "align_method": how}
 
 
 class SceneBuilderAgent(Agent):
@@ -108,7 +140,8 @@ class SceneBuilderAgent(Agent):
                 try:
                     mm = self.tool("measure_mesh", a["mesh_path"], axis_fix, o.size_m)
                     entry.update(source="mesh", mesh_path=a["mesh_path"], axis_fix_deg=axis_fix,
-                                 orient_matrix=mm["matrix"], tilt_corrected_deg=mm["tilt_corrected_deg"])
+                                 orient_matrix=mm["matrix"], tilt_corrected_deg=mm["tilt_corrected_deg"],
+                                 align_method=mm["align_method"])
                     dims[o.id] = mm["dims"]
                 except Exception as e:  # noqa: BLE001
                     self.fallback(f"{o.id}: mesh unreadable ({e}); procedural primitive used")
