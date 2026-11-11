@@ -42,7 +42,8 @@ def _bbox_at(obj_report: dict, frame: int) -> dict | None:
     return best
 
 
-def relation_on_bboxes(pred: RelationType, s: dict, o: dict, tol: float = 0.05) -> tuple[bool, str]:
+def relation_on_bboxes(pred: RelationType, s: dict, o: dict, tol: float = 0.05,
+                       requested_gap: float | None = None) -> tuple[bool, str]:
     smin, smax, omin, omax = s["bbox_min"], s["bbox_max"], o["bbox_min"], o["bbox_max"]
     gap_x = max(omin[0] - smax[0], smin[0] - omax[0])
     gap_y = max(omin[1] - smax[1], smin[1] - omax[1])
@@ -64,10 +65,12 @@ def relation_on_bboxes(pred: RelationType, s: dict, o: dict, tol: float = 0.05) 
         return ok, f"subj bottom {smin[2]:.2f} vs obj top {omax[2]:.2f}"
     if pred == RelationType.beside:
         same_row = abs(sc[1] - oc[1]) <= max(smax[1] - smin[1], omax[1] - omin[1]) / 2 + tol
-        ok = same_row and planar_gap <= 1.0 + tol and not overlap3
+        lim = max(1.0, (requested_gap or 0.0) * 1.25)
+        ok = same_row and planar_gap <= lim + tol and not overlap3
         return ok, f"gap {planar_gap:.2f} m, |dy| {abs(sc[1] - oc[1]):.2f}, overlap={overlap3}"
     if pred == RelationType.near:
-        return planar_gap <= 1.5 + tol and not overlap3, f"gap {planar_gap:.2f} m, overlap={overlap3}"
+        lim = max(1.5, (requested_gap or 0.0) * 1.25)
+        return planar_gap <= lim + tol and not overlap3, f"gap {planar_gap:.2f} m (limit {lim:.2f} m), overlap={overlap3}"
     return False, "unknown"
 
 
@@ -195,7 +198,7 @@ class VerificationAgent(Agent):
         for rel in spec.relationships:
             if rel.subject in objs and rel.object in objs:
                 s, o = _bbox_at(objs[rel.subject], 1), _bbox_at(objs[rel.object], 1)
-                ok, det = relation_on_bboxes(rel.predicate, s, o)
+                ok, det = relation_on_bboxes(rel.predicate, s, o, requested_gap=rel.distance_m)
                 G["spatial"].append(_chk(f"{rel.subject} {rel.predicate.value} {rel.object}", ok, det + " (frame 1)"))
         # ---- temporal
         fps = spec.fps
@@ -232,6 +235,30 @@ class VerificationAgent(Agent):
                 zs = [q["bbox_min"][2] for q in objs[a.actor]["samples"] if f0 <= q["frame"] <= f1]
                 G["temporal"].append(_chk(f"{a.id}:bounce_height", bool(zs) and max(zs) > 0.05,
                                           f"max lift {max(zs) if zs else 0:.2f} m"))
+            elif a.type == ActionType.orbit and a.target in objs:
+                tc, tb = center(a.target, f0)
+                sm = [q for q in objs[a.actor]["samples"] if f0 <= q["frame"] <= f1]
+                angs, gaps = [], []
+                for q in sm:
+                    cx = (q["bbox_min"][0] + q["bbox_max"][0]) / 2
+                    cy = (q["bbox_min"][1] + q["bbox_max"][1]) / 2
+                    angs.append(math.atan2(cy - tc[1], cx - tc[0]))
+                    gx = max(tb["bbox_min"][0] - q["bbox_max"][0], q["bbox_min"][0] - tb["bbox_max"][0])
+                    gy = max(tb["bbox_min"][1] - q["bbox_max"][1], q["bbox_min"][1] - tb["bbox_max"][1])
+                    gaps.append(max(gx, gy))
+                swept = sum(((b - a_ + math.pi) % (2 * math.pi)) - math.pi for a_, b in zip(angs, angs[1:]))
+                want = a.angle_deg if a.angle_deg is not None else 360.0
+                ok = bool(angs) and abs(math.degrees(swept) - want) <= max(20.0, 0.1 * abs(want))
+                G["temporal"].append(_chk(f"{a.id}:orbit_sweep", ok,
+                                          f"measured {math.degrees(swept):.1f} deg around {a.target} vs requested {want:.1f} deg"))
+                G["temporal"].append(_chk(f"{a.id}:orbit_clears_target", bool(gaps) and min(gaps) > 0.0,
+                                          f"minimum gap to {a.target} footprint {min(gaps) if gaps else 0:.2f} m"))
+            elif a.type == ActionType.fly:
+                want_h = a.height_m if a.height_m is not None else 3.0
+                zs = [q["bbox_min"][2] for q in objs[a.actor]["samples"] if q["frame"] >= f1 - 1]
+                lift = max(zs) if zs else 0.0
+                G["temporal"].append(_chk(f"{a.id}:fly_altitude", lift >= 0.8 * want_h,
+                                          f"lowest point reaches {lift:.2f} m above ground (requested climb {want_h:.2f} m)"))
             elif a.type == ActionType.rotate:
                 hs = [q for q in objs[a.actor]["samples"] if f0 <= q["frame"] <= f1 and "heading_deg" in q]
                 total = 0.0
@@ -250,6 +277,26 @@ class VerificationAgent(Agent):
                                            if objs[a.actor].get('max_skeletal_deformation_m') is not None else
                                            " (object-level transform only)")))
             moved_ids.add(a.actor)
+        # travelling objects should face where they are going (no crab-walking)
+        for a in spec.actions:
+            if a.type not in (ActionType.orbit, ActionType.move, ActionType.approach) or a.actor not in objs:
+                continue
+            f0, f1 = spec.t2f(a.start_time), spec.t2f(a.end_time)
+            sm = [q for q in objs[a.actor]["samples"] if f0 <= q["frame"] <= f1 and "heading_deg" in q]
+            errs = []
+            for q0, q1 in zip(sm, sm[1:]):
+                c0 = [(q0["bbox_min"][i] + q0["bbox_max"][i]) / 2 for i in range(2)]
+                c1 = [(q1["bbox_min"][i] + q1["bbox_max"][i]) / 2 for i in range(2)]
+                vx, vy = c1[0] - c0[0], c1[1] - c0[1]
+                if math.hypot(vx, vy) < 0.05:
+                    continue
+                travel = math.degrees(math.atan2(vx, -vy))
+                errs.append(abs((q1["heading_deg"] - travel + 180) % 360 - 180))
+            if len(errs) >= 3:
+                errs.sort()
+                med = errs[len(errs) // 2]
+                G["temporal"].append(_chk(f"{a.id}:faces_travel_direction", med <= 30.0,
+                                          f"median heading error {med:.1f} deg over {len(errs)} moving samples"))
         # causal check: kicked object must be stationary before contact and moving after
         for ev in tl.get("events", []):
             if ev["type"] == "contact" and ev.get("sound") == "impact" and ev["object"] in objs:

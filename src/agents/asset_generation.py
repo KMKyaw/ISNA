@@ -27,10 +27,14 @@ from src.utils.agent_base import Agent
 from src.utils.openai_client import EST_COST, pick_model, with_retries
 
 INDEX = settings.IMAGES_DIR / "index.json"
+VEHICLES = {"car", "truck", "vehicle", "bus", "van", "train", "boat", "plane", "airplane",
+            "motorcycle", "bike", "bicycle", "tractor", "spaceship", "flying_car"}
 
 
 def image_prompt(description: str, category: str) -> str:
     pose = ""
+    if category.lower() in VEHICLES:
+        pose = " seen from a front three-quarter angle so the front of the vehicle is visible,"
     if category.lower() in ("robot", "person", "character", "humanoid"):
         pose = " standing upright in a neutral pose with both legs and arms clearly visible,"
     return (f"A single {description},{pose} one isolated object centered in the frame, "

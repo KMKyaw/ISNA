@@ -15,6 +15,7 @@ from pathlib import Path
 
 from config import settings
 from src.agents.layout import solve_layout
+from src.agents.asset_generation import VEHICLES
 from src.agents.motion import Timeline, timeline_to_json
 from src.schemas.scene import CameraPreset, PrimitiveShape, SceneSpec
 from src.utils.agent_base import Agent
@@ -104,8 +105,28 @@ def ground_align(V, faces=None, max_tilt_deg: float = 25.0):
     return R, tilt, method + "+plane_fit"
 
 
-def mesh_dims(path: str, axis_fix_deg, size_m: float) -> dict:
-    """Measure a mesh after axis fix + ground alignment; returns dims and the matrix."""
+def heading_align(V):
+    """Yaw that puts a vehicle's long horizontal axis on local Y with its nose at -Y.
+
+    The image prompt asks for a front three-quarter view, so after the axis fix the
+    nose is the end of the long axis lying towards the camera side (more negative y).
+    """
+    import numpy as np
+    xy = V[:, :2] - V[:, :2].mean(0)
+    _, _, vt = np.linalg.svd(xy, full_matrices=False)
+    u = vt[0]                                    # long axis direction
+    s = xy @ u
+    lo, hi = s < np.quantile(s, 0.1), s > np.quantile(s, 0.9)
+    if V[hi, 1].mean() > V[lo, 1].mean():        # make +u point to the nose
+        u = -u
+    # rotate u onto (0, -1)
+    ang = math.atan2(-1.0, 0.0) - math.atan2(u[1], u[0])
+    c, s_ = math.cos(ang), math.sin(ang)
+    return np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1.0]]), math.degrees(ang)
+
+
+def mesh_dims(path: str, axis_fix_deg, size_m: float, vehicle: bool = False) -> dict:
+    """Measure a mesh after axis fix + ground alignment (+ vehicle heading); returns dims and matrix."""
     import numpy as np
     import trimesh
     m = trimesh.load(path, force="mesh", process=False)
@@ -113,10 +134,16 @@ def mesh_dims(path: str, axis_fix_deg, size_m: float) -> dict:
     V = np.asarray(m.vertices) @ R0.T
     Ra, tilt, how = ground_align(V, np.asarray(m.faces))
     V = V @ Ra.T
+    heading = None
+    if vehicle:
+        Rh, heading = heading_align(V)
+        V = V @ Rh.T
+        Ra = Rh @ Ra
     ext = V.max(0) - V.min(0)
     s = size_m / float(max(ext.max(), 1e-9))
     return {"dims": tuple(float(x) for x in ext * s), "matrix": (Ra @ R0).round(6).tolist(),
-            "tilt_corrected_deg": round(tilt, 2), "align_method": how}
+            "tilt_corrected_deg": round(tilt, 2), "align_method": how,
+            "heading_yaw_deg": None if heading is None else round(heading, 1)}
 
 
 class SceneBuilderAgent(Agent):
@@ -138,10 +165,11 @@ class SceneBuilderAgent(Agent):
             if a.get("mesh_path"):
                 axis_fix = a.get("axis_fix_deg", [0, 0, 0])
                 try:
-                    mm = self.tool("measure_mesh", a["mesh_path"], axis_fix, o.size_m)
+                    mm = self.tool("measure_mesh", a["mesh_path"], axis_fix, o.size_m,
+                                   vehicle=o.category.lower() in VEHICLES)
                     entry.update(source="mesh", mesh_path=a["mesh_path"], axis_fix_deg=axis_fix,
                                  orient_matrix=mm["matrix"], tilt_corrected_deg=mm["tilt_corrected_deg"],
-                                 align_method=mm["align_method"])
+                                 align_method=mm["align_method"], heading_yaw_deg=mm["heading_yaw_deg"])
                     dims[o.id] = mm["dims"]
                 except Exception as e:  # noqa: BLE001
                     self.fallback(f"{o.id}: mesh unreadable ({e}); procedural primitive used")
@@ -213,7 +241,8 @@ class SceneBuilderAgent(Agent):
             track_fit = max(track_fit, fit_for(cc))
             cents.append(cs_c)
         mode = "static"
-        if not spec.camera.distance_m and track_fit * 1.25 < fit:
+        drift = max(math.dist(cents[0], q) for q in cents) if cents else 0.0
+        if not spec.camera.distance_m and (track_fit * 1.25 < fit or drift > 0.15 * fit):
             mode = "tracking"
             win = max(1, spec.fps // 2)
             sm = []

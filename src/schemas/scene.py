@@ -32,6 +32,8 @@ class ActionType(str, Enum):
     roll = "roll"
     bounce = "bounce"
     kick = "kick"
+    orbit = "orbit"      # travel a circular path around a target (e.g. drive around a house)
+    fly = "fly"          # take off: climb to height_m while moving forward distance_m
 
 
 class RelationType(str, Enum):
@@ -64,6 +66,7 @@ class SoundType(str, Enum):
     whoosh = "whoosh"
     footstep = "footstep"
     roll = "roll"
+    engine = "engine"    # continuous; lasts as long as the linked action
 
 
 class CameraPreset(str, Enum):
@@ -130,14 +133,14 @@ class Action(BaseModel):
         default=None, description="XY direction for move/roll")
     distance_m: Optional[float] = Field(default=None, ge=0.0, le=20.0)
     angle_deg: Optional[float] = Field(default=None, ge=-1440, le=1440)
-    height_m: Optional[float] = Field(default=None, ge=0.0, le=5.0)
+    height_m: Optional[float] = Field(default=None, ge=0.0, le=10.0)
     count: Optional[int] = Field(default=None, ge=1, le=8, description="bounces")
 
     @model_validator(mode="after")
     def _check(self):
         if self.end_time <= self.start_time:
             raise ValueError(f"action {self.id or self.type}: end_time must exceed start_time")
-        if self.type in (ActionType.approach, ActionType.kick) and not self.target:
+        if self.type in (ActionType.approach, ActionType.kick, ActionType.orbit) and not self.target:
             raise ValueError(f"action '{self.type.value}' requires a target")
         if self.target is not None and self.target == self.actor:
             raise ValueError("action target cannot equal actor")

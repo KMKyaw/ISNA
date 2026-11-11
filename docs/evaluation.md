@@ -16,6 +16,8 @@ are in `docs/evidence/runs/`. OpenAI cost is the budget gate's conservative per-
 | `20261111-120923_t2_robot_kick_final` | Test 2 final (same spec as the L1 run, after the defect fixes) | L2 |
 | `20261111-121329_t3_chair_table_final` | Test 3 final | L2 (two meshes) |
 | `20261111-121758_t4_bounce_spin_final` | Test 4 final (after the layout and alignment fixes) | L2 |
+| `20261111-124147_t5_flying_car_full` | **Third Level 1 run**: a multi-stage prompt given after the first deck was built (new actions `orbit`, `fly`) | L1 (barnhouse, car) |
+| `20261111-124905_t5_flying_car_final` | Same spec after two render/verifier fixes | L2 |
 | `…_baseline` (M1) | Primitive-only renderer baseline | L4 by design |
 
 "L2 cached" means the mesh is a real TripoSR reconstruction made earlier today for the
@@ -53,6 +55,28 @@ Automatic verification groups in the final runs (passed/total). The semantic gro
 | temporal | 4/4 | 6/6 | 4/4 | 4/4 |
 | audio_sync | 1/1 | 1/1 | n/a | 3/3 |
 | video | 7/7 | 7/7 | 7/7 | 7/7 |
+
+### T5: “A car driving around the barnhouse and then fly up into the air as a flying car”
+
+Planner output (8 s): barnhouse (6 m, generated), car (4 m, generated, category vehicle),
+`orbit` 360° around the barnhouse at 0–5 s with an engine sound, then `fly` climbing 8 m and
+moving 6 m forward at 5–8 s with a whoosh at take-off.
+
+| Metric | Result |
+|---|---|
+| Reconstruction | ✔ job `2cf168`, 2 meshes (124,404 and 148,310 faces → 12,000) |
+| Orbit sweep (measured around the barn centre) | 357.5° vs 360° |
+| Orbit clears the barn | minimum footprint gap 0.46 m |
+| Faces direction of travel | median heading error 10.8° over 19 moving samples |
+| Fly altitude | lowest point reaches 7.99 m (requested 8 m) |
+| Spatial | `right_of` ✔, `near` ✔ (gap 1.74 m against the requested 2.0 m) |
+| Video | H.264 640×480, 24 fps, 192 frames |
+| LLM judge (v2) | overall matches; 4 criteria satisfied, 2 audio criteria not visually verifiable |
+| Full L1 run | 386.2 s (plan 17.6, images 30.8, Kaggle 181.3, render 140.2, verification 14.4) |
+
+In the first L1 run, the `near` check failed. The defect was in the verifier: it used a fixed
+1.5 m limit and ignored the requested 2.0 m gap. The render also showed the ground plane's
+edge, and the camera left most of the frame as empty sky. All three were fixed in the final run.
 
 ## 3. Semantic judgement (vision LLM, frames only)
 
@@ -105,11 +129,13 @@ Local render time varied between runs on the same laptop (58–250 s for 144 fra
 | `20261111-113029-9a1d18` | 1 | ✔ | 78 s | robot (T2 L1) |
 | `20261111-115336-e84309` | 1 | ✔ | 89 s | truck (T4 L1) |
 
-GPU quota used today: 0.15 h (2.60 h → 2.75 h of 30 h, per `kaggle quota`).
+| `20261111-124237-2cf168` | 2 | ✔ | – | barnhouse + car (T5 L1) |
+
+GPU quota used today: 0.18 h (2.60 h → 2.78 h of 30 h, per `kaggle quota`).
 
 ## 6. Resources and cost
 
-- OpenAI (est.): **$0.65** cumulative for 6 images (gpt-image-1-mini, medium) and 28 text calls (5 planning, 23 judge), against a cap of $2.00.
+- OpenAI (est.): **$0.74** cumulative for 8 images (gpt-image-1-mini, medium) and 31 text calls (6 planning, 25 judge), against a cap of $2.00.
 - TripoSR: 2.38 GB peak GPU memory on a 15 GB T4; inference under 1 s per image after warm-up. Model load (about 31 s) and Kaggle queueing dominate job time.
 - Local: no CUDA; EEVEE on an Apple-silicon laptop.
 

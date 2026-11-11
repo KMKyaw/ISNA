@@ -107,6 +107,14 @@ Parametric motion primitives are evaluated in scene time and sampled every frame
 | roll | ease-out (decelerating) translation. **No-slip rotation** angle = distance / radius about axis Z × direction. The origin is compensated so the centre stays at radius height (an early version rotated about the bottom pivot and sank the ball into the ground; caught in a render). |
 | bounce | parabolic hops with 0.6 restitution per hop; each landing is a timed `bounce` event |
 | kick | wind-up lean back, then strike (lean forward + 17 cm lunge), contact at the midpoint, then recover |
+| orbit | circular path around the target's centre at the current radius (the layout first pushes the actor out to clear the target's footprint + 0.6 m); `angle_deg` sweep, eased; the actor faces the circle's tangent |
+| fly | ease-in-out climb to `height_m` while moving `distance_m` along the current heading; nose pitches up to 12° mid-climb, then levels |
+
+Moving objects (`move`, `approach`, `orbit`) face their direction of travel.
+**Vehicle heading alignment** (`heading_align` in `scene_builder.py`): for vehicle categories, the
+mesh's long horizontal axis (PCA of the footprint) is turned onto local Y. Its nose is put at −Y,
+taking the end nearer the camera side, because the image prompt asks for a front three-quarter
+view. The reconstructed car drove with a 10.8° median heading error.
 
 Causal consistency rules (logged as `timeline_adjustments`):
 
@@ -157,3 +165,5 @@ Causal consistency rules (logged as `timeline_adjustments`):
 | 9 | `beside` applied before `left_of` → left_of violated (T4 L1 run) | spatial group | directional relations solved before side-agnostic ones; unit test |
 | 10 | Truck wobbled while spinning (residual 19° tilt) | contact sheet; stable-pose analysis | stable-pose ground alignment |
 | 11 | Rotate actions were not verified at all | review of the T4 report | Blender reports per-frame heading; `rotation_angle` check (719.9° measured vs 720°) |
+| 12 | `near`/`beside` checks ignored the planner's requested gap (T5) | spatial group vs spec | limit = max(default, 1.25 × requested gap) |
+| 13 | Ground-plane edge visible and mostly-empty sky in wide/tall scenes (T5) | contact sheet | ground enlarged to 400 m; tracking camera also triggers when the action centre moves > 15 % of the camera distance |

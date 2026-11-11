@@ -29,7 +29,7 @@ def base(**kw):
 # ---------------------------------------------------------------- schema
 def test_rejects_unsupported_action():
     with pytest.raises(ValidationError):
-        SceneSpec.model_validate(base(actions=[{"actor": "robot", "type": "fly", "start_time": 0, "end_time": 1}]))
+        SceneSpec.model_validate(base(actions=[{"actor": "robot", "type": "teleport", "start_time": 0, "end_time": 1}]))
 
 
 def test_rejects_unknown_reference_and_bad_time():
@@ -161,3 +161,31 @@ def test_directional_relation_wins_over_beside():
     for r in spec.relationships:
         ok, det = check_relation(P["ball"], r.predicate, P["robot"])
         assert ok, (r.predicate, det)
+
+
+def test_orbit_full_lap_faces_tangent_then_fly():
+    spec = SceneSpec.model_validate({
+        "scene_id": "car", "description": "d", "duration_seconds": 10, "fps": 24,
+        "objects": [{"id": "barn", "description": "barn", "category": "barn", "size_m": 4.0},
+                    {"id": "car", "description": "car", "category": "car", "size_m": 1.5}],
+        "relationships": [{"subject": "car", "predicate": "in_front_of", "object": "barn"}],
+        "actions": [{"id": "a0", "actor": "car", "type": "orbit", "target": "barn", "start_time": 0, "end_time": 6,
+                     "angle_deg": 360},
+                    {"id": "a1", "actor": "car", "type": "fly", "start_time": 6.5, "end_time": 9.5, "height_m": 3}]})
+    dims = {"barn": (4.0, 3.5, 3.0), "car": (0.7, 1.5, 0.6)}
+    P = solve_layout(spec, dims)
+    bx, by = P["barn"].position[:2]
+    r0 = math.dist(P["car"].position[:2], (bx, by))
+    assert r0 >= math.hypot(4.0, 3.5) / 2 + 0.75 + 0.6 - 1e-6      # orbit radius clears the barn
+    tl = build_timeline(spec, P, dims)
+    fr = tl.frames["car"]
+    end_orbit = fr[spec.t2f(6.0) - 1]["location"]
+    assert math.dist(end_orbit[:2], fr[0]["location"][:2]) < 0.05     # full lap returns to start
+    # heading along tangent mid-orbit
+    k = spec.t2f(3.0) - 1
+    a, b = fr[k]["location"], fr[k + 1]["location"]
+    w, x, y, z = fr[k]["quat"]
+    yaw = math.degrees(math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)))
+    travel = math.degrees(math.atan2(b[0] - a[0], -(b[1] - a[1])))
+    assert abs((yaw - travel + 180) % 360 - 180) < 10
+    assert abs(fr[-1]["location"][2] - 3.0) < 1e-6                   # climbed to 3 m

@@ -174,6 +174,9 @@ def build_timeline(spec: SceneSpec, layout: dict, dims: dict) -> Timeline:
             # rolls until it touches the target: arrival contact at end_time
             tl.events.append(TimedEvent(f"{a.id}_arrival", "contact", SoundType.thud.value,
                                         a.end_time, spec.t2f(a.end_time), a.target, a.id))
+        if a.type == ActionType.fly:
+            tl.events.append(TimedEvent(f"{a.id}_takeoff", "takeoff", None, a.start_time,
+                                        spec.t2f(a.start_time), a.actor, a.id))
         tl.events.append(TimedEvent(f"{a.id}_start", "action_start", None, a.start_time,
                                     spec.t2f(a.start_time), a.actor, a.id))
         tl.events.append(TimedEvent(f"{a.id}_end", "action_end", None, a.end_time,
@@ -248,6 +251,7 @@ def _init_action(a: Action, st: _ObjState, state, dims, last_kicker_dir, spec) -
         n = math.hypot(dx, dy) or 1.0
         dist = a.distance_m if a.distance_m is not None else (min(n, 2.0) if a.target else 1.5)
         d["goal"] = [st.pos[0] + dx / n * dist, st.pos[1] + dy / n * dist, st.pos[2]]
+        d["face_travel"] = True
     elif a.type == ActionType.roll:
         if a.direction:
             dx, dy = a.direction
@@ -272,7 +276,26 @@ def _init_action(a: Action, st: _ObjState, state, dims, last_kicker_dir, spec) -
         d["dir"] = (ux, uy)
         d["dist"] = dist
         d["radius"] = _radius(dims[a.actor])
+    elif a.type == ActionType.orbit:
+        tp = state[a.target].pos
+        dx, dy = st.pos[0] - tp[0], st.pos[1] - tp[1]
+        d["center"] = (tp[0], tp[1])
+        d["r"] = math.hypot(dx, dy) or 1.0
+        d["theta0"] = math.atan2(dy, dx)
+        d["sweep"] = math.radians(a.angle_deg if a.angle_deg is not None else 360.0)
+    elif a.type == ActionType.fly:
+        d["h"] = a.height_m if a.height_m is not None else 3.0
+        d["dist"] = a.distance_m if a.distance_m is not None else 2.0
+        d["front"] = (math.sin(st.yaw), -math.cos(st.yaw))       # local -Y rotated by yaw
     return d
+
+
+def _face_travel(st: _ObjState, vx: float, vy: float, blend: float = 1.0) -> None:
+    """Turn the object so its front (local -Y) points along its velocity."""
+    if math.hypot(vx, vy) < 1e-9:
+        return
+    target = _unwrap(st.yaw, yaw_facing(vx, vy))
+    st.yaw = st.yaw + (target - st.yaw) * blend
 
 
 def _unwrap(cur: float, target: float) -> float:
@@ -292,6 +315,8 @@ def _apply(a: Action, d: dict, st: _ObjState, p0: float, p1: float) -> None:
         if "yaw_target" in d:
             turn = min(1.0, p1 / 0.2)
             st.yaw = d["yaw0"] + (d["yaw_target"] - d["yaw0"]) * ease_in_out(turn)
+        elif a.type == ActionType.move and d.get("face_travel"):
+            _face_travel(st, g[0] - s[0], g[1] - s[1], blend=min(1.0, p1 / 0.2))
     elif a.type == ActionType.rotate:
         ang = math.radians(a.angle_deg if a.angle_deg is not None else 360.0)
         st.yaw = d["yaw0"] + ang * ease_in_out(p1)
@@ -310,6 +335,21 @@ def _apply(a: Action, d: dict, st: _ObjState, p0: float, p1: float) -> None:
         k = min(int(x), cnt - 1)
         frac = x - k
         st.z_off = 0.0 if p1 >= 1.0 else h * (0.6 ** k) * 4 * frac * (1 - frac)
+    elif a.type == ActionType.orbit:
+        th = d["theta0"] + d["sweep"] * ease_in_out(p1)
+        cx, cy = d["center"]
+        st.pos[0] = cx + d["r"] * math.cos(th)
+        st.pos[1] = cy + d["r"] * math.sin(th)
+        sgn = 1.0 if d["sweep"] >= 0 else -1.0
+        # tangent of the circle = direction of travel; ease the turn in over the first 10 %
+        _face_travel(st, -math.sin(th) * sgn, math.cos(th) * sgn, blend=min(1.0, 0.25 + p1 / 0.1))
+    elif a.type == ActionType.fly:
+        e = ease_in_out(p1)
+        fx, fy = d["front"]
+        st.pos[0] = d["start"][0] + fx * d["dist"] * e
+        st.pos[1] = d["start"][1] + fy * d["dist"] * e
+        st.pos[2] = d["start"][2] + d["h"] * e
+        st.pitch = -math.radians(12) * math.sin(math.pi * p1)   # nose up during the climb, then level
     elif a.type == ActionType.kick:
         if "yaw_target" in d:
             st.yaw = d["yaw0"] + (d["yaw_target"] - d["yaw0"]) * ease_in_out(min(1.0, p1 / 0.3))

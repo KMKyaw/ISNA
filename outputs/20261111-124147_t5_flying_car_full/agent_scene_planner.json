@@ -1,0 +1,259 @@
+{
+  "agent": "scene_planner",
+  "status": "success",
+  "output": {
+    "scene_id": "flying_car_orbit",
+    "description": "A car drives a full lap around a nearby barnhouse, then lifts off and flies upward as a flying car.",
+    "prompt": "A car driving around the barnhouse and then fly up into the air as a flying car",
+    "duration_seconds": 8.0,
+    "fps": 24,
+    "resolution": [
+      640,
+      480
+    ],
+    "objects": [
+      {
+        "id": "barnhouse",
+        "description": "a small rustic barn-like house with wooden siding and a pitched roof",
+        "category": "house",
+        "asset_type": "generated_3d",
+        "primitive_fallback": "cube",
+        "color": [
+          0.6,
+          0.3,
+          0.2
+        ],
+        "size_m": 6.0,
+        "position": null,
+        "rotation_z_deg": 0.0,
+        "rigging": false
+      },
+      {
+        "id": "car",
+        "description": "a compact futuristic car that can transform into a flying car",
+        "category": "vehicle",
+        "asset_type": "generated_3d",
+        "primitive_fallback": "cube",
+        "color": [
+          0.1,
+          0.2,
+          0.8
+        ],
+        "size_m": 4.0,
+        "position": null,
+        "rotation_z_deg": 0.0,
+        "rigging": false
+      }
+    ],
+    "relationships": [
+      {
+        "subject": "car",
+        "predicate": "right_of",
+        "object": "barnhouse",
+        "distance_m": 2.0
+      },
+      {
+        "subject": "car",
+        "predicate": "near",
+        "object": "barnhouse",
+        "distance_m": 2.0
+      }
+    ],
+    "actions": [
+      {
+        "id": "a0",
+        "actor": "car",
+        "type": "orbit",
+        "target": "barnhouse",
+        "start_time": 0.0,
+        "end_time": 5.0,
+        "direction": null,
+        "distance_m": null,
+        "angle_deg": 360.0,
+        "height_m": null,
+        "count": null
+      },
+      {
+        "id": "a1",
+        "actor": "car",
+        "type": "fly",
+        "target": null,
+        "start_time": 5.0,
+        "end_time": 8.0,
+        "direction": null,
+        "distance_m": 6.0,
+        "angle_deg": null,
+        "height_m": 8.0,
+        "count": null
+      }
+    ],
+    "audio_events": [
+      {
+        "id": "s0_engine",
+        "type": "engine",
+        "time": 0.0,
+        "source": "car",
+        "linked_action": "a0",
+        "volume": 0.8
+      },
+      {
+        "id": "s1_whoosh",
+        "type": "whoosh",
+        "time": 5.0,
+        "source": "car",
+        "linked_action": "a1",
+        "volume": 0.8
+      }
+    ],
+    "dialogue": [],
+    "camera": {
+      "preset": "front",
+      "look_at": null,
+      "distance_m": null,
+      "follow": false
+    },
+    "environment": {
+      "lighting": "day",
+      "ground_color": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "background_color": [
+        0.7,
+        0.8,
+        0.95
+      ]
+    },
+    "acceptance_criteria": [
+      "The car completes a full 360-degree orbit around the barnhouse between 0s and 5s.",
+      "An engine sound starts at 0s and is audible while the car is orbiting.",
+      "At 5s the car lifts off and flies upward, reaching about 8 meters by 8s.",
+      "A whoosh sound is heard at the start of the takeoff (linked to the fly action).",
+      "The car begins to the right of the barnhouse and is near it (~2 m) before orbiting."
+    ]
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 17.648,
+  "tool_calls": [
+    {
+      "tool": "billing_charge",
+      "ok": true,
+      "duration_s": 0.001
+    },
+    {
+      "tool": "openai_structured",
+      "ok": true,
+      "duration_s": 17.644
+    }
+  ],
+  "metrics": {
+    "model": "gpt-5-mini",
+    "attempts": 1,
+    "usage": {
+      "input_tokens": 1733,
+      "output_tokens": 1280
+    },
+    "raw_llm_output": {
+      "scene_id": "flying_car_orbit",
+      "description": "A car drives a full lap around a nearby barnhouse, then lifts off and flies upward as a flying car.",
+      "duration_seconds": 8.0,
+      "objects": [
+        {
+          "id": "barnhouse",
+          "description": "a small rustic barn-like house with wooden siding and a pitched roof",
+          "category": "house",
+          "asset_type": "generated_3d",
+          "primitive_fallback": "cube",
+          "color_rgb": [
+            0.6,
+            0.3,
+            0.2
+          ],
+          "size_m": 6.0,
+          "rigging": false
+        },
+        {
+          "id": "car",
+          "description": "a compact futuristic car that can transform into a flying car",
+          "category": "vehicle",
+          "asset_type": "generated_3d",
+          "primitive_fallback": "cube",
+          "color_rgb": [
+            0.1,
+            0.2,
+            0.8
+          ],
+          "size_m": 4.0,
+          "rigging": false
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "car",
+          "predicate": "right_of",
+          "object": "barnhouse",
+          "distance_m": 2.0
+        },
+        {
+          "subject": "car",
+          "predicate": "near",
+          "object": "barnhouse",
+          "distance_m": 2.0
+        }
+      ],
+      "actions": [
+        {
+          "id": "a0",
+          "actor": "car",
+          "type": "orbit",
+          "target": "barnhouse",
+          "start_time": 0.0,
+          "end_time": 5.0,
+          "distance_m": null,
+          "angle_deg": 360.0,
+          "height_m": null,
+          "count": null
+        },
+        {
+          "id": "a1",
+          "actor": "car",
+          "type": "fly",
+          "target": null,
+          "start_time": 5.0,
+          "end_time": 8.0,
+          "distance_m": 6.0,
+          "angle_deg": null,
+          "height_m": 8.0,
+          "count": null
+        }
+      ],
+      "audio_events": [
+        {
+          "type": "engine",
+          "time": 0.0,
+          "source": "car",
+          "linked_action": "a0"
+        },
+        {
+          "type": "whoosh",
+          "time": 5.0,
+          "source": "car",
+          "linked_action": "a1"
+        }
+      ],
+      "dialogue": [],
+      "camera_preset": "front",
+      "lighting": "day",
+      "acceptance_criteria": [
+        "The car completes a full 360-degree orbit around the barnhouse between 0s and 5s.",
+        "An engine sound starts at 0s and is audible while the car is orbiting.",
+        "At 5s the car lifts off and flies upward, reaching about 8 meters by 8s.",
+        "A whoosh sound is heard at the start of the takeoff (linked to the fly action).",
+        "The car begins to the right of the barnhouse and is near it (~2 m) before orbiting."
+      ]
+    }
+  }
+}

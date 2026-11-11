@@ -190,5 +190,69 @@
     },
     "seconds": 14.78,
     "created": "2026-11-11 11:53:34"
+  },
+  "54e6d5af5c40ac6c": {
+    "object": "barnhouse",
+    "description": "a small rustic barn-like house with wooden siding and a pitched roof",
+    "prompt": "A single a small rustic barn-like house with wooden siding and a pitched roof, one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+    "model": "gpt-image-1-mini",
+    "quality": "medium",
+    "size": "1024x1024",
+    "key": "54e6d5af5c40ac6c",
+    "image": "/Users/kaungmyatkyaw/ISNA/assets/images/barnhouse_54e6d5af5c40ac6c/raw.png",
+    "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/barnhouse_54e6d5af5c40ac6c/rgba.png",
+    "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/barnhouse_54e6d5af5c40ac6c/triposr_input.png",
+    "alpha_method": "api_transparency",
+    "foreground_fraction": 0.4332,
+    "api_info": {
+      "transparent_requested": true,
+      "usage": {
+        "input_tokens": 81,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 81
+        },
+        "output_tokens": 1056,
+        "total_tokens": 1137,
+        "output_tokens_details": {
+          "image_tokens": 1056,
+          "text_tokens": 0
+        }
+      }
+    },
+    "seconds": 16.21,
+    "created": "2026-11-11 12:42:20"
+  },
+  "cca13bfe1b3951ef": {
+    "object": "car",
+    "description": "a compact futuristic car that can transform into a flying car",
+    "prompt": "A single a compact futuristic car that can transform into a flying car, seen from a front three-quarter angle so the front of the vehicle is visible, one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+    "model": "gpt-image-1-mini",
+    "quality": "medium",
+    "size": "1024x1024",
+    "key": "cca13bfe1b3951ef",
+    "image": "/Users/kaungmyatkyaw/ISNA/assets/images/car_cca13bfe1b3951ef/raw.png",
+    "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/car_cca13bfe1b3951ef/rgba.png",
+    "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/car_cca13bfe1b3951ef/triposr_input.png",
+    "alpha_method": "api_transparency",
+    "foreground_fraction": 0.3681,
+    "api_info": {
+      "transparent_requested": true,
+      "usage": {
+        "input_tokens": 95,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 95
+        },
+        "output_tokens": 1056,
+        "total_tokens": 1151,
+        "output_tokens_details": {
+          "image_tokens": 1056,
+          "text_tokens": 0
+        }
+      }
+    },
+    "seconds": 14.63,
+    "created": "2026-11-11 12:42:35"
   }
 }

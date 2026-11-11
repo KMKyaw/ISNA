@@ -33,7 +33,23 @@ def _env(n, attack=0.002, decay=0.15):
     return a * np.exp(-t / decay)
 
 
-def synth(kind: str, rng: np.random.Generator) -> np.ndarray:
+def synth(kind: str, rng: np.random.Generator, duration: float | None = None) -> np.ndarray:
+    if kind == "engine":
+        dur = max(0.5, min(duration or 3.0, 20.0))
+        n = int(dur * SR)
+        t = np.arange(n) / SR
+        f = 55 + 25 * np.clip(t / dur, 0, 1)            # rev up slowly over the action
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)
+             + 0.15 * np.convolve(rng.normal(0, 1, n), np.ones(60) / 60, mode="same"))
+        fade = np.minimum(1.0, np.minimum(t / 0.3, (dur - t) / 0.4))
+        x = x * np.clip(fade, 0, 1) * 0.5
+        return (x / (np.max(np.abs(x)) + 1e-9) * 0.6).astype(np.float32)
+    if kind == "whoosh" and duration:
+        n = int(max(0.6, min(duration, 4.0)) * SR)
+        noise = np.convolve(rng.normal(0, 1, n), np.ones(40) / 40, mode="same")
+        x = noise * np.sin(np.linspace(0, np.pi, n)) ** 2 * 3
+        return (x / (np.max(np.abs(x)) + 1e-9)).astype(np.float32)
     if kind in ("impact", "thud"):
         n = int(0.45 * SR)
         t = np.arange(n) / SR
@@ -115,12 +131,13 @@ class AudioAgent(Agent):
         (roll/whoosh/footstep) -> start of their linked action; else planner time."""
         sound_events = [e for e in tl.events if e.sound]
         starts = {e.action_id: e for e in tl.events if e.type == "action_start"}
+        ends = {e.action_id: e for e in tl.events if e.type == "action_end"}
         used = set()
         out = []
         # contact sounds first so continuous sounds can never steal their anchors
         order = sorted(spec.audio_events, key=lambda e: e.type.value not in self.CONTACT_COMPAT)
         for ev in order:
-            cand, how, t = None, "planner_time", ev.time
+            cand, how, t, dur = None, "planner_time", ev.time, None
             compat = self.CONTACT_COMPAT.get(ev.type.value)
             if compat:
                 pool = [e for e in sound_events if e.sound in compat and e.id not in used]
@@ -136,10 +153,13 @@ class AudioAgent(Agent):
                     used.add(cand.id); t = cand.time
             elif ev.linked_action and ev.linked_action in starts:
                 cand = starts[ev.linked_action]; how = "linked_action_start"; t = cand.time
+                if ev.linked_action in ends:
+                    dur = ends[ev.linked_action].time - t
             out.append({"id": ev.id, "type": ev.type.value, "planned_time": ev.time,
                         "time": round(t, 4), "frame": spec.t2f(t), "anchored_to": cand.id if cand else None,
                         "anchor_method": how, "offset_from_plan_s": round(t - ev.time, 4),
-                        "volume": ev.volume, "derived": False})
+                        "volume": ev.volume, "derived": False,
+                        "duration": None if dur is None else round(dur, 3)})
         # every physical contact should be audible: add sounds the planner omitted
         for e in sound_events:
             if e.id not in used:
@@ -159,7 +179,7 @@ class AudioAgent(Agent):
         mix = np.zeros(n, dtype=np.float32)
         rng = np.random.default_rng(7)
         for ev in events:
-            x = self.tool("synth_sfx", ev["type"], rng) * ev["volume"]
+            x = self.tool("synth_sfx", ev["type"], rng, ev.get("duration")) * ev["volume"]
             i0 = int(round(ev["time"] * SR))
             seg = x[: max(0, n - i0)]
             mix[i0:i0 + len(seg)] += seg

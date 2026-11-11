@@ -237,8 +237,43 @@
       "est_usd": 0.02,
       "model": "gpt-5-mini",
       "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794375707.133684,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "attempt": 1
+    },
+    {
+      "ts": 1794375724.7824051,
+      "kind": "image:gpt-image-1-mini:medium",
+      "est_usd": 0.015,
+      "object": "barnhouse",
+      "prompt_hash": "54e6d5af5c40ac6c"
+    },
+    {
+      "ts": 1794375740.991307,
+      "kind": "image:gpt-image-1-mini:medium",
+      "est_usd": 0.015,
+      "object": "car",
+      "prompt_hash": "cca13bfe1b3951ef"
+    },
+    {
+      "ts": 1794376079.658286,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
+    },
+    {
+      "ts": 1794376291.573664,
+      "kind": "planner_call",
+      "est_usd": 0.02,
+      "model": "gpt-5-mini",
+      "purpose": "vlm_judge"
     }
   ],
-  "est_total_usd": 0.65,
-  "images": 6
+  "est_total_usd": 0.74,
+  "images": 8
 }

@@ -1,0 +1,173 @@
+{
+  "started": "2026-11-11 05:42:53",
+  "stages": [
+    {
+      "stage": "env",
+      "t": 9.49,
+      "gpu": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+      "internet": true
+    },
+    {
+      "stage": "manifest",
+      "t": 9.87,
+      "job_id": "20261111-124237-2cf168",
+      "n_items": 2
+    },
+    {
+      "stage": "pip",
+      "t": 17.73,
+      "rc": 0
+    },
+    {
+      "stage": "code",
+      "t": 32.11,
+      "commit": "107cefdc244c39106fa830359024f6a2f1c78871"
+    },
+    {
+      "stage": "worker",
+      "t": 96.01,
+      "attempt": 1,
+      "rc": 0,
+      "seconds": 63.9
+    }
+  ],
+  "items": [
+    {
+      "asset_id": "barnhouse_54e6d5af5c40ac6c",
+      "ok": true,
+      "input_sha256": "267e4c84e4ee798281ecb5856b537e06142de6babca2db962f5c0b019863135f",
+      "input_sha256_match": true,
+      "inference_s": 5.774,
+      "extract_s": 2.498,
+      "raw_faces": 124404,
+      "faces_inverted": true,
+      "volume": 0.15910105440117034,
+      "faces": 124404,
+      "vertices": 62204,
+      "watertight": true,
+      "extents": [
+        0.8578351140022278,
+        0.8318301141262054,
+        0.7855767011642456
+      ],
+      "bounds": [
+        [
+          -0.41224008798599243,
+          -0.4326981008052826,
+          -0.2899763584136963
+        ],
+        [
+          0.44559502601623535,
+          0.39913201332092285,
+          0.4956003427505493
+        ]
+      ],
+      "has_vertex_colors": true,
+      "peak_gpu_mem_mb": 2379.5
+    },
+    {
+      "asset_id": "car_cca13bfe1b3951ef",
+      "ok": true,
+      "input_sha256": "48f5018728c258e567c856b22e387fa49b5409937cec126e6c35644ada188410",
+      "input_sha256_match": true,
+      "inference_s": 0.844,
+      "extract_s": 2.255,
+      "raw_faces": 148378,
+      "components_total": 3,
+      "components_kept": 1,
+      "faces_inverted": true,
+      "volume": 0.1379577590901597,
+      "faces": 148310,
+      "vertices": 74111,
+      "watertight": true,
+      "extents": [
+        0.9272862076759338,
+        0.9902788698673248,
+        0.6853547096252441
+      ],
+      "bounds": [
+        [
+          -0.4462936520576477,
+          -0.42727532982826233,
+          -0.3618338108062744
+        ],
+        [
+          0.48099255561828613,
+          0.5630035400390625,
+          0.3235208988189697
+        ]
+      ],
+      "has_vertex_colors": true,
+      "peak_gpu_mem_mb": 2379.5
+    }
+  ],
+  "errors": [],
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "gpu": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "internet": true,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "torch_arch_list": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "manifest_path": "/kaggle/input/datasets/kaungmyatkyaw/agentic3d-recon-inputs/job_manifest.json",
+  "job_id": "20261111-124237-2cf168",
+  "triposr_commit": "107cefdc244c39106fa830359024f6a2f1c78871",
+  "transformers": "5.20.2",
+  "model_load_s": 31.64,
+  "device": "cuda:0",
+  "load_info": {
+    "ckpt_tensors": 549,
+    "model_tensors": 549,
+    "unmatched_model": [
+      "image_tokenizer.model.layers.0.attention.q_proj.weight",
+      "image_tokenizer.model.layers.0.attention.q_proj.bias",
+      "image_tokenizer.model.layers.0.attention.k_proj.weight",
+      "image_tokenizer.model.layers.0.attention.k_proj.bias",
+      "image_tokenizer.model.layers.0.attention.v_proj.weight",
+      "image_tokenizer.model.layers.0.attention.v_proj.bias",
+      "image_tokenizer.model.layers.0.attention.o_proj.weight",
+      "image_tokenizer.model.layers.0.attention.o_proj.bias",
+      "image_tokenizer.model.layers.0.layernorm_before.weight",
+      "image_tokenizer.model.layers.0.layernorm_before.bias",
+      "image_tokenizer.model.layers.0.layernorm_after.weight",
+      "image_tokenizer.model.layers.0.layernorm_after.bias"
+    ],
+    "unmatched_ckpt": [
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.value.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.value.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.output.dense.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.output.dense.bias",
+      "image_tokenizer.model.encoder.layer.0.intermediate.dense.weight",
+      "image_tokenizer.model.encoder.layer.0.intermediate.dense.bias",
+      "image_tokenizer.model.encoder.layer.0.output.dense.weight",
+      "image_tokenizer.model.encoder.layer.0.output.dense.bias"
+    ],
+    "n_unmatched_model": 192,
+    "n_unmatched_ckpt": 192,
+    "remapped": 192,
+    "remap_examples": [
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.weight -> image_tokenizer.model.layers.0.attention.q_proj.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.query.bias -> image_tokenizer.model.layers.0.attention.q_proj.bias",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.weight -> image_tokenizer.model.layers.0.attention.k_proj.weight",
+      "image_tokenizer.model.encoder.layer.0.attention.attention.key.bias -> image_tokenizer.model.layers.0.attention.k_proj.bias"
+    ],
+    "strict_load_ok": true
+  },
+  "success": true,
+  "total_seconds": 96.01
+}

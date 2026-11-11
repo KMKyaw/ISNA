@@ -255,7 +255,7 @@ def setup_world(env, lighting):
 
 
 def create_ground(env):
-    bpy.ops.mesh.primitive_plane_add(size=40.0, location=(0, 0, 0))
+    bpy.ops.mesh.primitive_plane_add(size=400.0, location=(0, 0, 0))
     g = bpy.context.active_object
     g.name = "ground"
     g.data.materials.append(make_material("mat_ground", env.get("ground_color", [0.55, 0.6, 0.55]), roughness=0.9))

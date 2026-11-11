@@ -12,6 +12,8 @@ origin at bottom-centre.
 """
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass, field
 
 from src.schemas.scene import ActionType, RelationType, SceneSpec
@@ -182,6 +184,18 @@ def _ensure_action_space(spec: SceneSpec, P: dict[str, Placement]) -> None:
     """Approach/kick need visible travel distance: push the actor away from the
     target along their current separation axis (keeps left/right relations)."""
     for a in spec.actions:
+        if a.type == ActionType.orbit and a.target:
+            s, t = P[a.actor], P[a.target]
+            dx, dy = s.position[0] - t.position[0], s.position[1] - t.position[1]
+            dist = math.hypot(dx, dy)
+            need = math.hypot(t.dims[0], t.dims[1]) / 2 + max(s.dims[0], s.dims[1]) / 2 + 0.6
+            if dist < need:
+                if dist < 1e-6:
+                    dx, dy, dist = 0.0, -1.0, 1.0
+                s.position[0] = t.position[0] + dx / dist * need
+                s.position[1] = t.position[1] + dy / dist * need
+                s.notes.append(f"moved to orbit radius {need:.2f} m around {t.id} (clears its footprint)")
+            continue
         if a.type not in (ActionType.approach,) or not a.target:
             continue
         s, t = P[a.actor], P[a.target]

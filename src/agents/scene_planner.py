@@ -99,13 +99,19 @@ Supported actions: {', '.join(a.value for a in ActionType)}
   - bounce: vertical bounces (count, height_m)
   - kick: actor strikes the target (target required). Contact happens at the midpoint
     of the kick action; the kicked object must then roll/move starting at that contact time.
+  - orbit: actor travels a circular path around the target (target required), e.g. a car
+    driving around a house; angle_deg = how far around (360 = full lap, negative = clockwise)
+  - fly: actor takes off and climbs to height_m (default 3) while moving forward distance_m
+  - move is also used for driving or walking in a straight line
+Vehicles and characters automatically face their direction of travel.
+Continuous sounds (engine, roll, whoosh, footstep) start at, and last for, their linked action.
 Supported relationships (subject predicate object): {', '.join(r.value for r in RelationType)}
 Supported sound types: {', '.join(s.value for s in SoundType)}
 Coordinate frame: camera looks from the front; left_of/right_of are as seen by the camera.
 
 Rules:
-- 1 to 3 objects (never more than 5). Use only objects implied by the prompt; no ground/floor/sky objects.
-- Times in seconds, 0 <= start < end <= duration_seconds. Default duration 6 s (max 10).
+- 1 to 3 objects (never more than 5). Large objects (houses, barns) can be 3-6 m; set size_m realistically. Use only objects implied by the prompt; no ground/floor/sky objects.
+- Times in seconds, 0 <= start < end <= duration_seconds. Default duration 6 s; up to 12 s for multi-stage scenes.
 - Order actions causally (e.g. approach -> kick -> target rolls).
 - Every physical contact that should be heard gets an audio event with linked_action set
   to the action id causing it (for a kick: the kick's id, time = kick midpoint).

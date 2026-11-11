@@ -1,0 +1,44 @@
+{"ts": 1794375707.131, "agent": "scene_planner", "event": "start", "msg": "Parse the prompt into a validated scene graph / scene specification", "uses_llm": true, "allowed_tools": ["billing_charge", "openai_structured"]}
+{"ts": 1794375707.134, "agent": "scene_planner", "event": "tool_call", "tool": "billing_charge", "ok": true, "duration_s": 0.001}
+{"ts": 1794375724.779, "agent": "scene_planner", "event": "tool_call", "tool": "openai_structured", "ok": true, "duration_s": 17.644}
+{"ts": 1794375724.779, "agent": "scene_planner", "event": "llm_output", "attempt": 1, "raw": {"scene_id": "flying_car_orbit", "description": "A car drives a full lap around a nearby barnhouse, then lifts off and flies upward as a flying car.", "duration_seconds": 8.0, "objects": [{"id": "barnhouse", "description": "a small rustic barn-like house with wooden siding and a pitched roof", "category": "house", "asset_type": "generated_3d", "primitive_fallback": "cube", "color_rgb": [0.6, 0.3, 0.2], "size_m": 6.0, "rigging": false}, {"id": "car", "description": "a compact futuristic car that can transform into a flying car", "category": "vehicle", "asset_type": "generated_3d", "primitive_fallback": "cube", "color_rgb": [0.1, 0.2, 0.8], "size_m": 4.0, "rigging": false}], "relationships": [{"subject": "car", "predicate": "right_of", "object": "barnhouse", "distance_m": 2.0}, {"subject": "car", "predicate": "near", "object": "barnhouse", "distance_m": 2.0}], "actions": [{"id": "a0", "actor": "car", "type": "orbit", "target": "barnhouse", "start_time": 0.0, "end_time": 5.0, "distance_m": null, "angle_deg": 360.0, "height_m": null, "count": null}, {"id": "a1", "actor": "car", "type": "fly", "target": null, "start_time": 5.0, "end_time": 8.0, "distance_m": 6.0, "angle_deg": null, "height_m": 8.0, "count": null}], "audio_events": [{"type": "engine", "time": 0.0, "source": "car", "linked_action": "a0"}, {"type": "whoosh", "time": 5.0, "source": "car", "linked_action": "a1"}], "dialogue": [], "camera_preset": "front", "lighting": "day", "acceptance_criteria": ["The car completes a full 360-degree orbit around the barnhouse between 0s and 5s.", "An engine sound starts at 0s and is audible while the car is orbiting.", "At 5s the car lifts off and flies upward, reaching about 8 meters by 8s.", "A whoosh sound is heard at the start of the takeoff (linked to the fly action).", "The car begins to the right of the barnhouse and is near it (~2 m) before orbiting."]}}
+{"ts": 1794375724.78, "agent": "scene_planner", "event": "end", "status": "success", "duration_s": 17.648, "fallbacks": [], "errors": []}
+{"ts": 1794375724.782, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1794375724.783, "agent": "asset_generation", "event": "tool_call", "tool": "billing_charge", "ok": true, "duration_s": 0.0}
+{"ts": 1794375740.671, "agent": "asset_generation", "event": "tool_call", "tool": "openai_image", "ok": true, "duration_s": 15.888}
+{"ts": 1794375740.992, "agent": "asset_generation", "event": "tool_call", "tool": "billing_charge", "ok": true, "duration_s": 0.0}
+{"ts": 1794375755.295, "agent": "asset_generation", "event": "tool_call", "tool": "openai_image", "ok": true, "duration_s": 14.303}
+{"ts": 1794375755.62, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 30.838, "fallbacks": [], "errors": []}
+{"ts": 1794375755.62, "agent": "reconstruction", "event": "start", "msg": "Turn generated object images into 3D meshes with TripoSR on Kaggle GPUs", "uses_llm": false, "allowed_tools": ["kaggle_check", "kaggle_run_job"]}
+{"ts": 1794375757.594, "agent": "reconstruction", "event": "tool_call", "tool": "kaggle_check", "ok": true, "duration_s": 1.972}
+{"ts": 1794375757.599, "agent": "reconstruction", "event": "kaggle", "msg": "staged job 20261111-124237-2cf168 with 2 images"}
+{"ts": 1794375767.036, "agent": "reconstruction", "event": "kaggle", "msg": "dataset version: kaungmyatkyaw/agentic3d-recon-inputs"}
+{"ts": 1794375767.764, "agent": "reconstruction", "event": "kaggle", "msg": "dataset ready"}
+{"ts": 1794375769.828, "agent": "reconstruction", "event": "kaggle", "msg": "kernel pushed (submission 1): Kernel version 6 successfully pushed.  Please check progress at https://www.kaggle.com/code/kaungmyatkyaw/agentic3d-triposr-recon"}
+{"ts": 1794375785.653, "agent": "reconstruction", "event": "kaggle", "msg": "status=running elapsed=1s"}
+{"ts": 1794375817.228, "agent": "reconstruction", "event": "kaggle", "msg": "status=running elapsed=32s"}
+{"ts": 1794375848.008, "agent": "reconstruction", "event": "kaggle", "msg": "status=running elapsed=63s"}
+{"ts": 1794375878.824, "agent": "reconstruction", "event": "kaggle", "msg": "status=running elapsed=94s"}
+{"ts": 1794375910.358, "agent": "reconstruction", "event": "kaggle", "msg": "status=complete elapsed=126s"}
+{"ts": 1794375936.951, "agent": "reconstruction", "event": "tool_call", "tool": "kaggle_run_job", "ok": true, "duration_s": 179.357}
+{"ts": 1794375936.955, "agent": "reconstruction", "event": "end", "status": "success", "duration_s": 181.335, "fallbacks": [], "errors": []}
+{"ts": 1794375936.956, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794375937.221, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 0.266}
+{"ts": 1794375937.579, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 0.357}
+{"ts": 1794375937.579, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 0.623, "fallbacks": [], "errors": []}
+{"ts": 1794375937.58, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1794375937.584, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.005, "fallbacks": [], "errors": []}
+{"ts": 1794375937.588, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1794375937.606, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.018}
+{"ts": 1794375937.611, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.005}
+{"ts": 1794375937.614, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.002}
+{"ts": 1794375937.615, "agent": "audio", "event": "end", "status": "success", "duration_s": 0.027, "fallbacks": [], "errors": []}
+{"ts": 1794375937.623, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794376077.855, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 140.232}
+{"ts": 1794376077.863, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 140.239, "fallbacks": [], "errors": []}
+{"ts": 1794376078.93, "agent": "audio", "event": "tool_call", "tool": "ffmpeg_mux", "ok": true, "duration_s": 1.062}
+{"ts": 1794376078.938, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1794376079.127, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.176}
+{"ts": 1794376079.592, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.081}
+{"ts": 1794376093.325, "agent": "verification", "event": "tool_call", "tool": "vlm_judge", "ok": true, "duration_s": 13.675}
+{"ts": 1794376093.326, "agent": "verification", "event": "end", "status": "success", "duration_s": 14.388, "fallbacks": [], "errors": []}
