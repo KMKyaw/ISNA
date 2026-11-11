@@ -1,0 +1,17 @@
+{
+  "id": "kaungmyatkyaw/agentic3d-unirig-rig",
+  "title": "agentic3d-unirig-rig",
+  "code_file": "rig.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "kaungmyatkyaw/agentic3d-rig-inputs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

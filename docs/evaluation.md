@@ -91,6 +91,13 @@ contact (0.0 ms error). Speech is present in the decoded MP4 audio at 0.30 s for
 | `20261111-150825_t7_dialogue_music` | playful, 104 bpm, under the T6 dialogue | all groups pass; stem gain in mix 0.97; music under speech at 0.31 of its prior level; both lines detected; impact 0.0 ms |
 | `20261111-151051_t8_flying_car_music` | upbeat, 120 bpm, with the engine and whoosh | all groups pass; stem gain in mix 0.99 |
 
+### T9 and T10: learned rigging (UniRig)
+
+| Run | What | Result |
+|---|---|---|
+| `20261111-153722_t9_unirig` | robot kick with dialogue and music, UniRig rig from job `bb394c` | all groups pass; 22 bones; kick chain bone_14–17; deformation 0.494 m; foot forward 0.270 m |
+| `20261111-154023_t10_unirig_pipeline` | same spec, rig cache removed; the pipeline submitted UniRig job `83f306` itself (254 s) | all groups pass (temporal 8/8); identical deformation and foot motion |
+
 ## 3. Semantic judgement (vision LLM, frames only)
 
 The judge (`gpt-5-mini`) sees 5–8 frames, including frames at interaction events, plus the
@@ -143,6 +150,9 @@ Local render time varied between runs on the same laptop (58–250 s for 144 fra
 | `20261111-115336-e84309` | 1 | ✔ | 89 s | truck (T4 L1) |
 
 | `20261111-124237-2cf168` | 2 | ✔ | – | barnhouse + car (T5 L1) |
+
+| `20261111-152839-bb394c` (UniRig) | 1 mesh | ✔ | 185 s | 22 bones, skin 32,768 × 22 |
+| `20261111-154023-83f306` (UniRig, via pipeline) | 1 mesh | ✔ | – | same result (fixed seed) |
 
 GPU quota used today: 0.18 h (2.60 h → 2.78 h of 30 h, per `kaggle quota`).
 

@@ -53,9 +53,9 @@ def register_job_outputs(job_result: dict, images: dict[str, str]) -> int:
 
 class ReconstructionAgent(Agent):
     name = "reconstruction"
-    role = "Turn generated object images into 3D meshes with TripoSR on Kaggle GPUs"
+    role = "Turn generated object images into 3D meshes (TripoSR) and rig characters (UniRig) on Kaggle GPUs"
     uses_llm = False
-    allowed_tools = frozenset({"kaggle_check", "kaggle_run_job"})
+    allowed_tools = frozenset({"kaggle_check", "kaggle_run_job", "kaggle_rig_job"})
     max_attempts = 1
     timeout_s = settings.KAGGLE_JOB_TIMEOUT_S + 1200
 
@@ -105,4 +105,33 @@ class ReconstructionAgent(Agent):
                 self.fallback(f"{oid}: reconstruction unavailable -> library mesh {lib[0].name}")
             else:
                 self.fallback(f"{oid}: reconstruction unavailable -> procedural primitive (L4)")
+        # learned rigging (UniRig on Kaggle) for objects the planner flagged for rigging
+        rig_ids = [oid for oid in payload.get("rig_objects", []) if oid in results]
+        if rig_ids and "kaggle_rig_job" in self.allowed_tools:
+            from src.agents.rigging import find_rig
+            todo_rig = [oid for oid in rig_ids if not find_rig(results[oid]["mesh_path"])]
+            for oid in rig_ids:
+                if oid not in todo_rig:
+                    self.logger.log(self.name, "rig_cache_hit", msg=oid)
+            if todo_rig and allow_kaggle:
+                try:
+                    from src.agents.asset_generation import VEHICLES
+                    from src.agents.scene_builder import mesh_dims
+                    # same orientation the Scene Builder applies, so rig and mesh agree
+                    items = [{"asset_id": oid, "mesh_path": results[oid]["mesh_path"],
+                              "orient_matrix": mesh_dims(results[oid]["mesh_path"], results[oid]["axis_fix_deg"], 1.0,
+                                                         vehicle=categories.get(oid, "").lower() in VEHICLES)["matrix"]}
+                             for oid in todo_rig]
+                    jr = self.tool("kaggle_rig_job", items)
+                    self.metric("rig_job", {"job_id": jr.job_id, "status": jr.status, "seconds": jr.seconds,
+                                            "errors": jr.errors})
+                    for oid in todo_rig:
+                        if not find_rig(results[oid]["mesh_path"]):
+                            self.fallback(f"{oid}: UniRig rigging failed; procedural rig will be used")
+                except Exception as e:  # noqa: BLE001
+                    self.fallback(f"rigging job failed ({type(e).__name__}: {e}); procedural rig will be used")
+            elif todo_rig:
+                self.fallback(f"{todo_rig}: no cached learned rig and Kaggle disabled; procedural rig will be used")
+            for oid in rig_ids:
+                results[oid]["learned_rig"] = bool(find_rig(results[oid]["mesh_path"]))
         return results

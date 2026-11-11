@@ -1,0 +1,42 @@
+{
+  "edf77889cc52c22c00288365e967a40ddee1bf9d5f9e977e7cd84c10f9ed959c": {
+    "dir": "/Users/kaungmyatkyaw/ISNA/assets/rigs/jobs/20261111-154023-83f306/outputs/robot",
+    "joints": 22,
+    "skin_shape": [
+      32768,
+      22
+    ],
+    "weights_sum_mean": 1.0,
+    "names": [
+      "bone_0",
+      "bone_1",
+      "bone_2",
+      "bone_3",
+      "bone_4",
+      "bone_5",
+      "bone_6",
+      "bone_7",
+      "bone_8",
+      "bone_9",
+      "bone_10",
+      "bone_11",
+      "bone_12",
+      "bone_13",
+      "bone_14",
+      "bone_15",
+      "bone_16",
+      "bone_17",
+      "bone_18",
+      "bone_19",
+      "bone_20",
+      "bone_21"
+    ],
+    "valid": true,
+    "asset_id": "robot",
+    "input_ply": "/Users/kaungmyatkyaw/ISNA/assets/rigs/inputs/robot.ply",
+    "job_id": "20261111-154023-83f306",
+    "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+    "model": "UniRig (VAST-AI/UniRig, articulation-xl)",
+    "seconds": 253.5
+  }
+}

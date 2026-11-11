@@ -16,7 +16,8 @@ from src.agents.animation import AnimationAgent
 from src.agents.asset_generation import AssetGenerationAgent, openai_image
 from src.agents.audio import AudioAgent, mux, synth, synth_music, tts_say, write_wav
 from src.agents.reconstruction import ReconstructionAgent
-from src.agents.scene_builder import SceneBuilderAgent, mesh_dims, run_blender
+from src.agents.rigging import run_rig_job
+from src.agents.scene_builder import SceneBuilderAgent, load_learned_rig, mesh_dims, run_blender
 from src.agents.scene_planner import ScenePlannerAgent, openai_structured
 from src.agents.verification import VerificationAgent, decode_audio, ffprobe, vlm_judge
 from src.cloud.kaggle_runner import KaggleRunner
@@ -116,9 +117,12 @@ class Orchestrator:
                 "kaggle_check": kr.check_access,
                 "kaggle_run_job": lambda items: kr.run_job(
                     items, settings.MESHES_DIR / "kaggle_jobs",
-                    log=lambda m: lg.log("reconstruction", "kaggle", msg=m))})
+                    log=lambda m: lg.log("reconstruction", "kaggle", msg=m)),
+                "kaggle_rig_job": lambda items: run_rig_job(
+                    items, log=lambda m: lg.log("reconstruction", "kaggle_rig", msg=str(m)))})
             res = ra.execute({"images": images, "allow_kaggle": self.allow_kaggle,
-                              "categories": {o.id: o.category for o in spec.objects}})
+                              "categories": {o.id: o.category for o in spec.objects},
+                              "rig_objects": [o.id for o in spec.objects if o.rigging]})
             record(res)
             recon = res.output or {}
         assets = {}
@@ -140,7 +144,8 @@ class Orchestrator:
         (out / "assets.json").write_text(json.dumps(assets, indent=2, default=str))
 
         # 4. layout ------------------------------------------------------------
-        tools_sb = {"measure_mesh": mesh_dims, "run_blender": run_blender}
+        tools_sb = {"measure_mesh": mesh_dims, "run_blender": run_blender,
+                    "load_learned_rig": load_learned_rig}
         sb = SceneBuilderAgent(lg, tools_sb)
         res = sb.execute({"stage": "layout", "spec": spec, "assets": assets})
         record(res)

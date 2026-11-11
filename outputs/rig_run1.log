@@ -1,0 +1,54 @@
+[rig] {'quota_raw': 'resource  used   remaining  total   refreshAt            \n--------  -----  ---------  ------  -------------------  \nGPU       2.78h  27.22h     30.00h  2026-11-14T00:00:00  \nTPU       0.00h  20.00h     20.00h  2026-11-14T00:00:00', 'gpu_used_h': 2.78, 'gpu_remaining_h': 27.22, 'gpu_total_h': 30.0, 'auth_ok': True}
+[rig] staged job 20261111-152839-bb394c with 1 images
+[rig] dataset create: kaungmyatkyaw/agentic3d-rig-inputs
+[rig] dataset ready
+[rig] kernel pushed (submission 1): Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/kaungmyatkyaw/agentic3d-unirig-rig
+[rig] status=running elapsed=1s
+[rig] status=running elapsed=31s
+[rig] status=running elapsed=63s
+[rig] status=running elapsed=94s
+[rig] status=running elapsed=125s
+[rig] status=running elapsed=156s
+[rig] status=complete elapsed=187s
+{
+ "job_id": "20261111-152839-bb394c",
+ "status": "complete",
+ "seconds": 222.4,
+ "errors": [],
+ "assets": {
+  "robot": {
+   "dir": "/Users/kaungmyatkyaw/ISNA/assets/rigs/jobs/20261111-152839-bb394c/outputs/robot",
+   "joints": 22,
+   "skin_shape": [
+    32768,
+    22
+   ],
+   "weights_sum_mean": 1.0,
+   "names": [
+    "bone_0",
+    "bone_1",
+    "bone_2",
+    "bone_3",
+    "bone_4",
+    "bone_5",
+    "bone_6",
+    "bone_7",
+    "bone_8",
+    "bone_9",
+    "bone_10",
+    "bone_11",
+    "bone_12",
+    "bone_13",
+    "bone_14",
+    "bone_15",
+    "bone_16",
+    "bone_17",
+    "bone_18",
+    "bone_19",
+    "bone_20",
+    "bone_21"
+   ],
+   "valid": true
+  }
+ }
+}

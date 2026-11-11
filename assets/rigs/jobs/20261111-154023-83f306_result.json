@@ -1,0 +1,134 @@
+{
+  "job_id": "20261111-154023-83f306",
+  "status": "complete",
+  "submitted": true,
+  "seconds": 253.5,
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/assets/rigs/jobs/20261111-154023-83f306",
+  "report": {
+    "started": "2026-11-11 08:40:36",
+    "stages": [
+      {
+        "stage": "manifest",
+        "t": 0.4,
+        "job_id": "20261111-154023-83f306",
+        "n": 1
+      },
+      {
+        "stage": "pip_uv",
+        "t": 8.1,
+        "rc": 0,
+        "seconds": 7.7
+      },
+      {
+        "stage": "uv_python311",
+        "t": 9.4,
+        "rc": 0,
+        "seconds": 1.3
+      },
+      {
+        "stage": "torch241_cu121",
+        "t": 45.5,
+        "rc": 0,
+        "seconds": 36.1
+      },
+      {
+        "stage": "deps",
+        "t": 57.4,
+        "rc": 0,
+        "seconds": 11.9
+      },
+      {
+        "stage": "pyg_scatter_cluster",
+        "t": 61.6,
+        "rc": 0,
+        "seconds": 4.2
+      },
+      {
+        "stage": "clone_unirig",
+        "t": 69.5,
+        "rc": 0,
+        "seconds": 1.4
+      },
+      {
+        "stage": "patched",
+        "t": 69.5
+      },
+      {
+        "stage": "prep_robot",
+        "t": 76.3,
+        "rc": 0,
+        "seconds": 6.7
+      },
+      {
+        "stage": "skeleton",
+        "t": 129.3,
+        "rc": 0,
+        "seconds": 53.0
+      },
+      {
+        "stage": "skin",
+        "t": 190.2,
+        "rc": 0,
+        "seconds": 60.9
+      }
+    ],
+    "items": [
+      {
+        "asset_id": "robot",
+        "prep": "{\"vertices\": 25000, \"faces\": 50000}",
+        "files": {
+          "predict_skeleton.npz": "/tmp/UniRig/dataset_inference_clean/robot/predict_skeleton.npz",
+          "predict_skin.npz": "/tmp/UniRig/dataset_inference_clean/robot/predict_skin.npz",
+          "skeleton.obj": "/tmp/UniRig/dataset_inference_clean/robot/skeleton.obj"
+        },
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "gpu": "Tesla T4, 15360 MiB",
+    "host_python": "3.13.16",
+    "job_id": "20261111-154023-83f306",
+    "venv": "3.11.18 2.4.1+cu121 True (7, 5)",
+    "unirig_commit": "6793c6640ff01c8fb389f3993434124bb43d2933",
+    "success": true,
+    "total_seconds": 190.2
+  },
+  "log_path": "/Users/kaungmyatkyaw/ISNA/assets/rigs/jobs/20261111-154023-83f306_sub1.log",
+  "errors": [],
+  "verified_assets": {
+    "robot": {
+      "dir": "/Users/kaungmyatkyaw/ISNA/assets/rigs/jobs/20261111-154023-83f306/outputs/robot",
+      "joints": 22,
+      "skin_shape": [
+        32768,
+        22
+      ],
+      "weights_sum_mean": 1.0,
+      "names": [
+        "bone_0",
+        "bone_1",
+        "bone_2",
+        "bone_3",
+        "bone_4",
+        "bone_5",
+        "bone_6",
+        "bone_7",
+        "bone_8",
+        "bone_9",
+        "bone_10",
+        "bone_11",
+        "bone_12",
+        "bone_13",
+        "bone_14",
+        "bone_15",
+        "bone_16",
+        "bone_17",
+        "bone_18",
+        "bone_19",
+        "bone_20",
+        "bone_21"
+      ],
+      "valid": true
+    }
+  }
+}

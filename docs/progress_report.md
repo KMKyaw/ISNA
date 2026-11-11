@@ -61,7 +61,7 @@ paragraph to reflect your own account and the course's AI-use policy.)*
 |---|---|---|
 | Compact instruction-tuned LM (e.g. Qwen2.5-Coder) for parsing | OpenAI `gpt-5-mini` via API | Faster to integrate; schema-constrained decoding. A local small model is a possible later swap. |
 | SDXL-type image model | OpenAI image API | No local GPU needed; transparent backgrounds simplify reconstruction |
-| Existing rigging model (UniRig / Puppeteer) | Procedural 3-bone rig (experimental) | Time; additional GPU requirements |
+| Existing rigging model (UniRig / Puppeteer) | UniRig on Kaggle T4 (learned skeleton + skinning), procedural 3-bone rig as fallback | — |
 | Dialogue, SFX, optional background music via audio models | Procedural SFX; local TTS dialogue path; no BGM | MVP scope |
 | Camera movement | Static or tracking camera | MVP scope |
 | Low-resource, CPU-only or minimal-GPU operation (objective (e)) | Cloud APIs (OpenAI) and a cloud GPU (Kaggle) | Fastest path to a working end-to-end MVP; objective (e) to be revisited with the advisor |
@@ -74,7 +74,7 @@ which is not available in the repository.
 | Week | Work |
 |---|---|
 | +1 | Sphericity / shape-fidelity check with primitive fallback; planner guidance for geometric primitives; enlarge the prompt set to ≥ 10 prompts |
-| +2 | Integrate an existing rigging model (UniRig or Puppeteer) on Kaggle for humanoid assets; compare with the procedural rig |
+| +2 | ~~Integrate an existing rigging model on Kaggle~~ (done: UniRig, 11 Nov); extend learned rigging to more characters and walk cycles |
 | +3 | Dialogue end-to-end test (TTS) and optional background music; simple camera moves (orbit / dolly) |
 | +4 | Comparison against a direct text-to-video baseline (qualitative); decide with the advisor whether objective (e), CPU-only / minimal-GPU operation, is kept, and if so, test a local-model path |
 | +5 | Final evaluation (repeated runs, human ratings if possible), final report and presentation |

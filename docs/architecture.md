@@ -50,7 +50,7 @@ prompt ──► [1 Scene Planner · LLM] ──► SceneSpec (validated; repair
 |---|---|---|---|---|---|
 | 1 | Scene Planner | **Yes** (OpenAI Structured Outputs, `gpt-5-mini`) | `openai_structured`, `billing_charge` | ≤3 schema-repair attempts, 300 s | `SceneSpec` |
 | 2 | Asset Generation | No (image model is generative, but the decisions are deterministic templates) | `openai_image`, `billing_charge` | image cap, cache first | images + metadata |
-| 3 | Reconstruction | No | `kaggle_check`, `kaggle_run_job` | ≤2 submissions, 3600 s job timeout, quota check | meshes + provenance |
+| 3 | Reconstruction | No | `kaggle_check`, `kaggle_run_job`, `kaggle_rig_job` (UniRig) | ≤2 submissions, 3600 s job timeout, quota check | meshes + provenance |
 | 4 | Scene Builder | No | `measure_mesh`, `run_blender` | Blender timeout 900 s | layout, build plan, Blender report |
 | 5 | Animation | No | – (pure computation) | 60 s | timeline + events |
 | 6 | Audio | No | `synth_sfx`, `tts_local`, `write_wav`, `ffmpeg_mux` | 2 attempts | WAV + event table |

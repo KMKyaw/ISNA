@@ -134,6 +134,40 @@ Causal consistency rules (logged as `timeline_adjustments`):
 
 **What it is not:** an anatomically correct skeleton. Weights come from bounding-box heuristics, not from the mesh's actual limbs, so on a thin humanoid the deformation is coarse. UniRig/Puppeteer-style learned rigging (proposal refs [5], [6]) was not integrated.
 
+## 8b. Learned rigging with UniRig on Kaggle (proposal scope (d), reference [5])
+
+`kaggle/rigging/rig.py`, `src/agents/rigging.py`, and `add_learned_rig` in `build_scene.py`.
+
+**Flow:**
+1. The Reconstruction Agent exports each mesh the planner flagged with `rigging: true`. The mesh is in the same oriented frame the Scene Builder uses (Z up, front −Y).
+2. It uploads the mesh to a private dataset and runs a private T4 kernel. That kernel runs UniRig's skeleton stage (autoregressive transformer, articulation-xl checkpoint), then its skinning stage (point-transformer backbone plus bone cross-attention).
+3. The job returns `predict_skeleton.npz` and `predict_skin.npz`. Results are cached by input hash.
+4. Locally, joints, tails and per-vertex weights are mapped from UniRig's [−1, 1] frame back to the mesh by matching bounding boxes.
+5. Blender builds an armature with the predicted 22 bones and copies each vertex's top-4 weights from its nearest UniRig sample point.
+
+**Compatibility work for the 2026 Kaggle image:**
+- Kaggle runs Python 3.13 and torch 2.11; UniRig targets Python 3.11. The job creates a Python 3.11 environment with `uv`, using torch 2.4.1+cu121 (supports sm_75), spconv-cu120, and torch_scatter/torch_cluster from the PyG wheel index.
+- `bpy==4.2`, needed only for file import/export, is replaced by a stub. The input `.npz` is built with UniRig's own `RawData` class, and the armature is built in local Blender 5.3.
+- FlashAttention-2 does not run on the T4:
+  - the skeleton transformer is switched to `sdpa`;
+  - the skin backbone runs with `enable_flash: False`;
+  - `flash_attn.modules.mha.MHA` is replaced by a torch module with the same parameter names and math as flash-attn v2.6.3's non-flash path, so the pretrained weights load unchanged.
+- Voxel skinning uses the `open3d` backend instead of `pyrender`, so no OpenGL is needed.
+- Precision is fp32, since bf16 is not native on Turing GPUs.
+
+**Animation with the learned skeleton:**
+- The kicking leg is found geometrically: a bone at 25–70 % of the height whose sub-chain (≤ 6 bones) reaches the floor on the +X side. The top of the longest such chain, the hip, is chosen.
+- It is swung about the character's lateral axis. The sign is chosen so the foot moves towards local −Y (forward); wind-up is 40°, strike 55°.
+- A measurement-only vertex group (`kick_leg`) records the vertices of that chain for verification.
+- If no learned rig is cached, or loading fails, the procedural 3-bone rig (§8) is used and logged as a fallback.
+
+**Measured (robot, 71,368-face TripoSR mesh):**
+- Jobs `20261111-152839-bb394c` and `20261111-154023-83f306` (the second triggered by the pipeline itself): 185–220 s on a T4. That is 31 s of torch install, 53 s skeleton, 60 s skinning.
+- 22 bones (spine, two 4-bone arms, two 4-bone legs).
+- Skin weights on 32,768 sample points; every row sums to 1.0.
+- In the scene: chain `bone_14…bone_17`, 1,031 leg vertices, max skeletal deformation 0.494 m.
+- New check `kicking_foot_moves_forward`: 0.270 m forward. Both runs gave identical numbers (fixed seed).
+
 ## 9. Audio (`src/agents/audio.py`)
 
 - **Anchoring:**

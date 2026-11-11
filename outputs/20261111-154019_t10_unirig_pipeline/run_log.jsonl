@@ -1,0 +1,48 @@
+{"ts": 1794386419.06, "agent": "orchestrator", "event": "spec_loaded", "msg": "scenes/robot_kick_unirig.json"}
+{"ts": 1794386420.437, "agent": "guardrail", "event": "check", "status": "ok", "stage": "scene_spec_text", "flagged": false, "categories": [], "method": "openai_moderation", "detail": "12 text(s); mild flags below 0.7 ignored (max 0.42)"}
+{"ts": 1794386420.438, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1794386420.439, "agent": "asset_generation", "event": "cache_hit", "msg": "robot -> /Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/raw.png"}
+{"ts": 1794386420.439, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 0.001, "fallbacks": [], "errors": []}
+{"ts": 1794386420.439, "agent": "reconstruction", "event": "start", "msg": "Turn generated object images into 3D meshes (TripoSR) and rig characters (UniRig) on Kaggle GPUs", "uses_llm": false, "allowed_tools": ["kaggle_check", "kaggle_rig_job", "kaggle_run_job"]}
+{"ts": 1794386420.441, "agent": "reconstruction", "event": "cache_hit", "msg": "robot <- job 20261111-113029-9a1d18"}
+{"ts": 1794386423.147, "agent": "reconstruction", "event": "kaggle_rig", "msg": "{'quota_raw': 'resource  used   remaining  total   refreshAt            \\n--------  -----  ---------  ------  -------------------  \\nGPU       2.83h  27.17h     30.00h  2026-11-14T00:00:00  \\nTPU       0.00h  20.00h     20.00h  2026-11-14T00:00:00', 'gpu_used_h': 2.83, 'gpu_remaining_h': 27.17, 'gpu_total_h': 30.0, 'auth_ok': True}"}
+{"ts": 1794386423.152, "agent": "reconstruction", "event": "kaggle_rig", "msg": "staged job 20261111-154023-83f306 with 1 images"}
+{"ts": 1794386430.208, "agent": "reconstruction", "event": "kaggle_rig", "msg": "dataset version: kaungmyatkyaw/agentic3d-rig-inputs"}
+{"ts": 1794386430.989, "agent": "reconstruction", "event": "kaggle_rig", "msg": "dataset ready"}
+{"ts": 1794386432.983, "agent": "reconstruction", "event": "kaggle_rig", "msg": "kernel pushed (submission 1): Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/kaungmyatkyaw/agentic3d-unirig-rig"}
+{"ts": 1794386449.017, "agent": "reconstruction", "event": "kaggle_rig", "msg": "status=running elapsed=1s"}
+{"ts": 1794386480.476, "agent": "reconstruction", "event": "kaggle_rig", "msg": "status=running elapsed=32s"}
+{"ts": 1794386511.334, "agent": "reconstruction", "event": "kaggle_rig", "msg": "status=running elapsed=63s"}
+{"ts": 1794386542.959, "agent": "reconstruction", "event": "kaggle_rig", "msg": "status=running elapsed=95s"}
+{"ts": 1794386573.779, "agent": "reconstruction", "event": "kaggle_rig", "msg": "status=running elapsed=126s"}
+{"ts": 1794386605.332, "agent": "reconstruction", "event": "kaggle_rig", "msg": "status=running elapsed=157s"}
+{"ts": 1794386636.048, "agent": "reconstruction", "event": "kaggle_rig", "msg": "status=running elapsed=188s"}
+{"ts": 1794386667.583, "agent": "reconstruction", "event": "kaggle_rig", "msg": "status=complete elapsed=220s"}
+{"ts": 1794386676.619, "agent": "reconstruction", "event": "tool_call", "tool": "kaggle_rig_job", "ok": true, "duration_s": 255.073}
+{"ts": 1794386676.619, "agent": "reconstruction", "event": "end", "status": "success", "duration_s": 256.18, "fallbacks": [], "errors": []}
+{"ts": 1794386676.62, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1794386677.033, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 0.414}
+{"ts": 1794386677.075, "agent": "scene_builder", "event": "tool_call", "tool": "load_learned_rig", "ok": true, "duration_s": 0.042}
+{"ts": 1794386677.075, "agent": "scene_builder", "event": "learned_rig", "msg": "robot: UniRig skeleton + skin"}
+{"ts": 1794386677.076, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 0.456, "fallbacks": [], "errors": []}
+{"ts": 1794386677.076, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1794386677.08, "agent": "animation", "event": "adjustment", "msg": "a1: kick lengthened 0.40s -> 0.60s (min readable kick duration)"}
+{"ts": 1794386677.08, "agent": "animation", "event": "adjustment", "msg": "a2: start re-anchored from 2.40s to kick contact 2.50s"}
+{"ts": 1794386677.08, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.004, "fallbacks": [], "errors": []}
+{"ts": 1794386677.083, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_music", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1794386677.085, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1794386677.087, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.003}
+{"ts": 1794386680.69, "agent": "audio", "event": "tool_call", "tool": "tts_local", "ok": true, "duration_s": 3.603}
+{"ts": 1794386681.463, "agent": "audio", "event": "tool_call", "tool": "tts_local", "ok": true, "duration_s": 0.772}
+{"ts": 1794386681.539, "agent": "audio", "event": "tool_call", "tool": "synth_music", "ok": true, "duration_s": 0.075}
+{"ts": 1794386681.547, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.002}
+{"ts": 1794386681.549, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.001}
+{"ts": 1794386681.55, "agent": "audio", "event": "end", "status": "success", "duration_s": 4.467, "fallbacks": [], "errors": []}
+{"ts": 1794386681.557, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1794386787.903, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 106.346}
+{"ts": 1794386787.908, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 106.351, "fallbacks": [], "errors": []}
+{"ts": 1794386788.889, "agent": "audio", "event": "tool_call", "tool": "ffmpeg_mux", "ok": true, "duration_s": 0.98}
+{"ts": 1794386788.894, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1794386789.079, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.177}
+{"ts": 1794386789.521, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.078}
+{"ts": 1794386789.569, "agent": "verification", "event": "end", "status": "success", "duration_s": 0.675, "fallbacks": [], "errors": []}

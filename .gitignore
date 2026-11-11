@@ -15,3 +15,5 @@ kaggle/push_staging/
 outputs/openai_models.json
 scratch_*.py
 docs/evidence/views/*_image.png
+kaggle/rig_inputs_staging/
+kaggle/push_staging_*/

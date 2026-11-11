@@ -69,11 +69,12 @@ def mesh_bounds(obj):
 
 
 def bake_to_bottom_center(obj):
-    """Move mesh data so the object origin sits at its bottom-centre."""
+    """Move mesh data so the object origin sits at its bottom-centre; returns the offset."""
     mn, mx = mesh_bounds(obj)
     off = Vector(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, mn.z))
     obj.data.transform(Matrix.Translation(-off))
     obj.data.update()
+    return off
 
 
 def create_primitive(spec):
@@ -148,8 +149,9 @@ def prepare_mesh_asset(spec):
     ext = mx - mn
     s = spec["size_m"] / max(ext.x, ext.y, ext.z, 1e-6)
     obj.data.transform(Matrix.Scale(s, 4))
-    bake_to_bottom_center(obj)
+    off = bake_to_bottom_center(obj)
     info["normalize_scale"] = s
+    info["_norm_offset"] = list(off)
     # low-poly simplification (project targets low-poly assets)
     target_faces = spec.get("target_faces", 12000)
     if len(obj.data.polygons) > target_faces:
@@ -240,6 +242,117 @@ def add_procedural_rig(obj, spec, kick_windows):
             bone_keys += 2
     return arm, {"rig": "procedural_3bone", "bones": ["root", "body", "kick_leg"],
                  "leg_weighted_vertices": n_leg, "bone_keyframes": bone_keys}
+
+
+def add_learned_rig(obj, rig_npz, norm_scale, norm_offset, kick_windows):
+    """Armature + skin weights predicted by UniRig (learned rigging on Kaggle).
+
+    Joints/tails arrive in the oriented mesh frame; the same scale and bottom-centre
+    offset applied to the mesh are applied here. Each mesh vertex takes the top-k weights
+    of its nearest UniRig sample point. The kick drives the predicted leg chain.
+    """
+    import numpy as np
+    from mathutils import kdtree
+    d = np.load(rig_npz, allow_pickle=True)
+    off = Vector(norm_offset)
+    J = [Vector(j) * norm_scale - off for j in d["joints"]]
+    T = [Vector(t) * norm_scale - off for t in d["tails"]]
+    parents = [int(p) for p in d["parents"]]
+    names = [str(n) for n in d["names"]]
+    mn, mx = mesh_bounds(obj)
+    h = mx.z - mn.z
+    arm_data = bpy.data.armatures.new(f"{obj.name}_rig")
+    arm = bpy.data.objects.new(f"{obj.name}_rig", arm_data)
+    bpy.context.scene.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = arm_data.edit_bones
+    bones = []
+    for i, nm in enumerate(names):
+        b = eb.new(nm)
+        b.head = J[i]
+        tail = T[i] if (T[i] - J[i]).length > 1e-4 else J[i] + Vector((0, 0, 0.03 * h))
+        b.tail = tail
+        bones.append(b)
+    for i, p in enumerate(parents):
+        if p >= 0:
+            bones[i].parent = bones[p]
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    # skin weights: nearest UniRig sample point -> top-k weights
+    pts = [Vector(p) * norm_scale - off for p in d["points"]]
+    kd = kdtree.KDTree(len(pts))
+    for i, p in enumerate(pts):
+        kd.insert(p, i)
+    kd.balance()
+    groups = [obj.vertex_groups.new(name=nm) for nm in names]
+    w_idx, w_val = d["w_idx"], d["w_val"]
+    for v in obj.data.vertices:
+        _, si, _ = kd.find(v.co)
+        for j, wv in zip(w_idx[si], w_val[si]):
+            if wv > 1e-3:
+                groups[int(j)].add([v.index], float(wv), "ADD")
+
+    # leg chain for the kick: a bone near hip height whose subtree reaches the floor on +X
+    children = {i: [] for i in range(len(names))}
+    for i, p in enumerate(parents):
+        if p >= 0:
+            children[p].append(i)
+
+    def subtree(i):
+        out, st = [], [i]
+        while st:
+            k = st.pop(); out.append(k); st += children[k]
+        return out
+    cands = []
+    for i in range(len(names)):
+        zr = (J[i].z - mn.z) / h
+        sub = subtree(i)
+        low = min(min(J[k].z, T[k].z) for k in sub)
+        if 0.25 <= zr <= 0.7 and (low - mn.z) / h < 0.15 and len(sub) <= 6 and J[i].x > 0:
+            cands.append((len(sub), J[i].x, i))      # prefer the hip: top of the longest leg chain
+    info = {"rig": "unirig_learned", "bones": len(names), "bone_names": names[:40]}
+    if not cands:
+        info["kick_chain"] = None
+        info["warning"] = "no leg chain found; skeleton imported without kick deformation"
+    else:
+        hip = max(cands)[2]
+        chain = subtree(hip)
+        chain_names = [names[k] for k in chain]
+        info["kick_chain"] = chain_names
+        # measurement-only group (no bone of this name, so it never deforms anything)
+        meas = obj.vertex_groups.new(name="kick_leg")
+        chain_set = {groups[k].index for k in chain}
+        n_leg = 0
+        for v in obj.data.vertices:
+            wsum = sum(g.weight for g in v.groups if g.group in chain_set)
+            if wsum > 0.5:
+                meas.add([v.index], 1.0, "REPLACE"); n_leg += 1
+        info["leg_weighted_vertices"] = n_leg
+        foot = min((T[k] for k in chain), key=lambda q: q.z)
+        dvec = foot - J[hip]
+        axis = Vector((1.0, 0.0, 0.0))
+        fwd_sign = 1.0 if (Matrix.Rotation(math.radians(30), 3, axis) @ dvec - dvec).y < 0 else -1.0
+        info["forward_sign"] = fwd_sign
+    mod = obj.modifiers.new("rig", "ARMATURE")
+    mod.object = arm
+    obj.parent = arm
+    arm.rotation_mode = "QUATERNION"
+    bone_keys = 0
+    if cands:
+        pb = arm.pose.bones[names[hip]]
+        pb.rotation_mode = "QUATERNION"
+        M = arm.data.bones[names[hip]].matrix_local.to_3x3()
+        for w in kick_windows:
+            s_, c_, e_ = w["start_frame"], w["contact_frame"], w["end_frame"]
+            wind = s_ + int(0.7 * (c_ - s_))
+            for fr, ang in ((s_, 0.0), (wind, -40.0), (c_, 55.0), (e_, 0.0)):
+                R = Matrix.Rotation(math.radians(ang * fwd_sign), 3, axis)
+                pb.rotation_quaternion = (M.inverted() @ R @ M).to_quaternion()
+                pb.keyframe_insert("rotation_quaternion", frame=fr)
+                bone_keys += 1
+    info["bone_keyframes"] = bone_keys
+    return arm, info
 
 
 # ------------------------------------------------------------------ environment
@@ -455,7 +568,16 @@ def main(plan_path):
         obj.name = oid
         info["provenance"] = spec.get("provenance")
         anim_target = obj
-        if spec.get("rig") and spec["source"] == "mesh":
+        if spec.get("rig") == "unirig" and spec["source"] == "mesh" and spec.get("rig_npz"):
+            try:
+                arm, rinfo = add_learned_rig(obj, spec["rig_npz"], info["normalize_scale"], info["_norm_offset"],
+                                             [w for w in tl.get("kick_windows", []) if w["actor"] == oid])
+                info.update(rinfo)
+                anim_target = arm
+            except Exception as e:
+                report["errors"].append(f"{oid}: learned rig failed: {e}; procedural rig used")
+                spec = dict(spec, rig=True)
+        if spec.get("rig") is True and spec["source"] == "mesh":
             try:
                 arm, rinfo = add_procedural_rig(obj, spec, [w for w in tl.get("kick_windows", []) if w["actor"] == oid])
                 info.update(rinfo)

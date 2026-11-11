@@ -1,0 +1,73 @@
+{
+  "wav": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-154019_t10_unirig_pipeline/audio.wav",
+  "sample_rate": 48000,
+  "duration_s": 6.0,
+  "events": [
+    {
+      "id": "s0_impact",
+      "type": "impact",
+      "planned_time": 2.4,
+      "time": 2.5,
+      "frame": 61,
+      "anchored_to": "a1_contact",
+      "anchor_method": "linked_action_contact",
+      "offset_from_plan_s": 0.1,
+      "volume": 0.8,
+      "derived": false,
+      "duration": null
+    },
+    {
+      "id": "s1_roll",
+      "type": "roll",
+      "planned_time": 2.4,
+      "time": 2.5,
+      "frame": 61,
+      "anchored_to": "a2_start",
+      "anchor_method": "linked_action_start",
+      "offset_from_plan_s": 0.1,
+      "volume": 0.8,
+      "derived": false,
+      "duration": 2.6
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "robot",
+      "text": "Watch this kick!",
+      "start_time": 0.3,
+      "duration_s": 0.931,
+      "engine": "macOS say"
+    },
+    {
+      "speaker": "robot",
+      "text": "Goal!",
+      "start_time": 3.6,
+      "duration_s": 0.432,
+      "engine": "macOS say"
+    }
+  ],
+  "music": {
+    "mood": "playful",
+    "tempo_bpm": 104,
+    "chords": [
+      "G",
+      "D",
+      "Em",
+      "C"
+    ],
+    "volume": 0.22,
+    "ducked_windows": [
+      [
+        0.3,
+        1.231
+      ],
+      [
+        3.6,
+        4.032
+      ]
+    ],
+    "stem": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-154019_t10_unirig_pipeline/music_stem.wav",
+    "license": "procedurally synthesized in this project (numpy); no third-party samples"
+  },
+  "license": "procedurally synthesized in this project (numpy); no third-party samples"
+}

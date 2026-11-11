@@ -1,0 +1,89 @@
+{
+  "started": "2026-11-11 08:28:55",
+  "stages": [
+    {
+      "stage": "manifest",
+      "t": 0.4,
+      "job_id": "20261111-152839-bb394c",
+      "n": 1
+    },
+    {
+      "stage": "pip_uv",
+      "t": 6.5,
+      "rc": 0,
+      "seconds": 6.2
+    },
+    {
+      "stage": "uv_python311",
+      "t": 7.8,
+      "rc": 0,
+      "seconds": 1.3
+    },
+    {
+      "stage": "torch241_cu121",
+      "t": 38.8,
+      "rc": 0,
+      "seconds": 31.0
+    },
+    {
+      "stage": "deps",
+      "t": 58.7,
+      "rc": 0,
+      "seconds": 19.9
+    },
+    {
+      "stage": "pyg_scatter_cluster",
+      "t": 60.6,
+      "rc": 0,
+      "seconds": 1.9
+    },
+    {
+      "stage": "clone_unirig",
+      "t": 66.9,
+      "rc": 0,
+      "seconds": 1.6
+    },
+    {
+      "stage": "patched",
+      "t": 66.9
+    },
+    {
+      "stage": "prep_robot",
+      "t": 71.9,
+      "rc": 0,
+      "seconds": 5.0
+    },
+    {
+      "stage": "skeleton",
+      "t": 125.0,
+      "rc": 0,
+      "seconds": 53.1
+    },
+    {
+      "stage": "skin",
+      "t": 184.6,
+      "rc": 0,
+      "seconds": 59.6
+    }
+  ],
+  "items": [
+    {
+      "asset_id": "robot",
+      "prep": "{\"vertices\": 25000, \"faces\": 50000}",
+      "files": {
+        "predict_skeleton.npz": "/tmp/UniRig/dataset_inference_clean/robot/predict_skeleton.npz",
+        "predict_skin.npz": "/tmp/UniRig/dataset_inference_clean/robot/predict_skin.npz",
+        "skeleton.obj": "/tmp/UniRig/dataset_inference_clean/robot/skeleton.obj"
+      },
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "gpu": "Tesla T4, 15360 MiB",
+  "host_python": "3.13.16",
+  "job_id": "20261111-152839-bb394c",
+  "venv": "3.11.18 2.4.1+cu121 True (7, 5)",
+  "unirig_commit": "6793c6640ff01c8fb389f3993434124bb43d2933",
+  "success": true,
+  "total_seconds": 184.7
+}

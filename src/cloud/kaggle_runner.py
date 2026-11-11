@@ -60,7 +60,9 @@ class KaggleRunner:
                  dataset_slug: str = settings.KAGGLE_DATASET_SLUG,
                  kernel_slug: str = settings.KAGGLE_KERNEL_SLUG,
                  accelerator: str = settings.KAGGLE_ACCELERATOR,
-                 kernel_src: Path = settings.KAGGLE_DIR / "reconstruction"):
+                 kernel_src: Path = settings.KAGGLE_DIR / "reconstruction",
+                 code_file: str = "reconstruct.py",
+                 staging_name: str = "inputs_staging"):
         self.user = username
         self.dataset = f"{username}/{dataset_slug}"
         self.dataset_slug = dataset_slug
@@ -68,8 +70,9 @@ class KaggleRunner:
         self.kernel_slug = kernel_slug
         self.accelerator = accelerator
         self.kernel_src = kernel_src
-        self.staging = settings.KAGGLE_DIR / "inputs_staging"
-        self.push_dir = settings.KAGGLE_DIR / "push_staging"
+        self.code_file = code_file
+        self.staging = settings.KAGGLE_DIR / staging_name
+        self.push_dir = settings.KAGGLE_DIR / f"push_staging_{kernel_slug}"
 
     # ------------------------------------------------------------ checks
     def check_access(self) -> dict:
@@ -91,7 +94,7 @@ class KaggleRunner:
         self.staging.mkdir(parents=True)
         man = {"job_id": job_id, "params": params, "items": []}
         for it in items:
-            dst = self.staging / f"{it['asset_id']}.png"
+            dst = self.staging / f"{it['asset_id']}{Path(it['path']).suffix or '.png'}"
             shutil.copy(it["path"], dst)
             man["items"].append({"asset_id": it["asset_id"], "image": dst.name, "sha256": sha256(dst)})
         (self.staging / "job_manifest.json").write_text(json.dumps(man, indent=2))
@@ -130,9 +133,9 @@ class KaggleRunner:
         if self.push_dir.exists():
             shutil.rmtree(self.push_dir)
         self.push_dir.mkdir(parents=True)
-        shutil.copy(self.kernel_src / "reconstruct.py", self.push_dir / "reconstruct.py")
+        shutil.copy(self.kernel_src / self.code_file, self.push_dir / self.code_file)
         meta = {
-            "id": self.kernel, "title": self.kernel_slug, "code_file": "reconstruct.py",
+            "id": self.kernel, "title": self.kernel_slug, "code_file": self.code_file,
             "language": "python", "kernel_type": "script", "is_private": True,
             "enable_gpu": True, "enable_tpu": False, "enable_internet": True,
             "dataset_sources": [self.dataset], "competition_sources": [],
@@ -214,7 +217,8 @@ class KaggleRunner:
 
     # ------------------------------------------------------------ one-shot
     def run_job(self, items: list[dict], dest_root: Path, params: dict | None = None,
-                log=print, max_submissions: int = settings.KAGGLE_MAX_SUBMISSIONS) -> JobResult:
+                log=print, max_submissions: int = settings.KAGGLE_MAX_SUBMISSIONS,
+                verify=None) -> JobResult:
         t0 = time.time()
         params = params or {"mc_resolution": 256, "chunk_size": 8192, "render_views": True}
         job_id, _ = self.stage_inputs(items, params)
@@ -239,7 +243,7 @@ class KaggleRunner:
             if st == "complete":
                 self.download(job_dir)
                 res.output_dir = str(job_dir)
-                verified, errs = self.verify_outputs(job_dir, job_id, expected)
+                verified, errs = (verify or self.verify_outputs)(job_dir, job_id, expected)
                 res.report = verified.get("report")
                 res.verified_assets = verified.get("assets", {})
                 res.errors += errs

@@ -150,7 +150,7 @@ class SceneBuilderAgent(Agent):
     name = "scene_builder"
     role = "Normalize assets, solve spatial layout, configure camera/lights, run Blender"
     uses_llm = False
-    allowed_tools = frozenset({"measure_mesh", "run_blender"})
+    allowed_tools = frozenset({"measure_mesh", "run_blender", "load_learned_rig"})
     max_attempts = 1
     timeout_s = settings.BLENDER_TIMEOUT_S + 60
 
@@ -167,6 +167,16 @@ class SceneBuilderAgent(Agent):
                 try:
                     mm = self.tool("measure_mesh", a["mesh_path"], axis_fix, o.size_m,
                                    vehicle=o.category.lower() in VEHICLES)
+                    if o.rigging and "load_learned_rig" in self.allowed_tools:
+                        try:
+                            npz = self.tool("load_learned_rig", a["mesh_path"], o.id)
+                            if npz:
+                                entry.update(rig="unirig", rig_npz=str(npz))
+                                self.logger.log(self.name, "learned_rig", msg=f"{o.id}: UniRig skeleton + skin")
+                            else:
+                                self.fallback(f"{o.id}: no learned rig cached; procedural rig used")
+                        except Exception as e:  # noqa: BLE001
+                            self.fallback(f"{o.id}: learned rig unusable ({e}); procedural rig used")
                     entry.update(source="mesh", mesh_path=a["mesh_path"], axis_fix_deg=axis_fix,
                                  orient_matrix=mm["matrix"], tilt_corrected_deg=mm["tilt_corrected_deg"],
                                  align_method=mm["align_method"], heading_yaw_deg=mm["heading_yaw_deg"])
@@ -335,3 +345,12 @@ def run_blender(plan_path: Path, log_path: Path | None = None) -> dict:
         tail = (p.stdout + p.stderr)[-1500:]
         raise RuntimeError(f"Blender exited {p.returncode}: {tail}")
     return {"returncode": p.returncode, "seconds": round(time.time() - t0, 2), "log": str(log_path)}
+
+
+def load_learned_rig(mesh_path: str, object_id: str):
+    """Tool: Blender-ready UniRig rig for a mesh, or None if none is cached."""
+    from src.agents.rigging import RIG_DIR, find_rig, prepare_rig_for_blender
+    r = find_rig(mesh_path)
+    if not r:
+        return None
+    return prepare_rig_for_blender(r, RIG_DIR / "blender" / f"{object_id}_{r['job_id']}.npz")

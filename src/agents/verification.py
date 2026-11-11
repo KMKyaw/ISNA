@@ -271,11 +271,18 @@ class VerificationAgent(Agent):
                                           f"measured heading change {total:.1f} deg vs requested {want:.1f} deg "
                                           f"({len(hs)} samples)"))
             elif a.type == ActionType.kick:
+                ro = objs[a.actor]
+                rig = ro.get("rig")
                 G["temporal"].append(_chk(f"{a.id}:kick_animated", True,
                                           f"kick keyframed frames {f0}-{f1}" +
-                                          (f"; skeletal deformation {objs[a.actor].get('max_skeletal_deformation_m')} m"
-                                           if objs[a.actor].get('max_skeletal_deformation_m') is not None else
+                                          (f"; {rig} rig, skeletal deformation {ro.get('max_skeletal_deformation_m')} m"
+                                           if ro.get('max_skeletal_deformation_m') is not None else
                                            " (object-level transform only)")))
+                shift = ro.get("kick_leg_centroid_shift_local")
+                if shift is not None:
+                    G["temporal"].append(_chk(f"{a.id}:kicking_foot_moves_forward", shift[1] < -0.05,
+                                              f"{rig}: kicking-leg vertices move {-shift[1]:.3f} m forward "
+                                              f"(local -Y) from wind-up start to contact"))
             moved_ids.add(a.actor)
         # travelling objects should face where they are going (no crab-walking)
         for a in spec.actions:

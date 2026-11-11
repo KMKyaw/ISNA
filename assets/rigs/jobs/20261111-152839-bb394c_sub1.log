@@ -1,0 +1,310 @@
+[{"stream_name":"stdout","time":1.091030683,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.091064253,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.091068257,"data":"\n"}
+,{"stream_name":"stdout","time":1.091070894,"data":"\n"}
+,{"stream_name":"stdout","time":1.442989314,"data":"[stage] {\"stage\": \"manifest\", \"t\": 0.4, \"job_id\": \"20261111-152839-bb394c\", \"n\": 1}\n"}
+,{"stream_name":"stdout","time":7.597483683,"data":"\n"}
+,{"stream_name":"stdout","time":7.597534444,"data":"\n"}
+,{"stream_name":"stdout","time":7.59754105,"data":"[stage] {\"stage\": \"pip_uv\", \"t\": 6.5, \"rc\": 0, \"seconds\": 6.2}\n"}
+,{"stream_name":"stdout","time":8.856452765,"data":"\n"}
+,{"stream_name":"stdout","time":8.856479614,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.2MiB)\n"}
+,{"stream_name":"stdout","time":8.856484314,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stdout","time":8.856488286,"data":"Installed Python 3.11.18 in 1.05s\n"}
+,{"stream_name":"stdout","time":8.856491935,"data":" + cpython-3.11.18-linux-x86_64-gnu (python3.11)\n"}
+,{"stream_name":"stdout","time":8.856495845,"data":"warning: `/root/.local/bin` is not on your PATH. To use installed Python executables, run `export PATH=\"/root/.local/bin:$PATH\"` or `uv python update-shell`.\n"}
+,{"stream_name":"stdout","time":8.856500245,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stdout","time":8.856520179,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stdout","time":8.856523749,"data":"Creating virtual environment at: /tmp/ur\n"}
+,{"stream_name":"stdout","time":8.856527389,"data":"Activate with: source /tmp/ur/bin/activate\n"}
+,{"stream_name":"stdout","time":8.856530935,"data":"\n"}
+,{"stream_name":"stdout","time":8.856534211,"data":"[stage] {\"stage\": \"uv_python311\", \"t\": 7.8, \"rc\": 0, \"seconds\": 1.3}\n"}
+,{"stream_name":"stdout","time":39.835232254,"data":"\n"}
+,{"stream_name":"stdout","time":39.835263512,"data":"Using Python 3.11.18 environment at: /tmp/ur\n"}
+,{"stream_name":"stdout","time":39.835269493,"data":"Resolved 25 packages in 736ms\n"}
+,{"stream_name":"stdout","time":39.835275762,"data":"Downloading numpy (16.1MiB)\n"}
+,{"stream_name":"stdout","time":39.835283302,"data":"Downloading nvidia-cusolver-cu12 (118.4MiB)\n"}
+,{"stream_name":"stdout","time":39.835286488,"data":"Downloading nvidia-cudnn-cu12 (634.0MiB)\n"}
+,{"stream_name":"stdout","time":39.835289564,"data":"Downloading triton (199.7MiB)\n"}
+,{"stream_name":"stdout","time":39.835292662,"data":"Downloading torchvision (6.7MiB)\n"}
+,{"stream_name":"stdout","time":39.835295791,"data":"Downloading sympy (6.0MiB)\n"}
+,{"stream_name":"stdout","time":39.835298702,"data":"Downloading networkx (2.0MiB)\n"}
+,{"stream_name":"stdout","time":39.835301717,"data":"Downloading pillow (6.8MiB)\n"}
+,{"stream_name":"stdout","time":39.835304756,"data":"Downloading nvidia-cublas-cu12 (391.6MiB)\n"}
+,{"stream_name":"stdout","time":39.835307733,"data":"Downloading torch (762.0MiB)\n"}
+,{"stream_name":"stdout","time":39.835310665,"data":"Downloading nvidia-cusparse-cu12 (186.9MiB)\n"}
+,{"stream_name":"stdout","time":39.835313622,"data":"Downloading nvidia-cuda-nvrtc-cu12 (22.6MiB)\n"}
+,{"stream_name":"stdout","time":39.835316588,"data":"Downloading nvidia-cufft-cu12 (116.0MiB)\n"}
+,{"stream_name":"stdout","time":39.835319532,"data":"Downloading nvidia-cuda-cupti-cu12 (13.5MiB)\n"}
+,{"stream_name":"stdout","time":39.835329942,"data":"Downloading nvidia-curand-cu12 (53.9MiB)\n"}
+,{"stream_name":"stdout","time":39.83533248,"data":"Downloading nvidia-nccl-cu12 (168.1MiB)\n"}
+,{"stream_name":"stdout","time":39.835334848,"data":" Downloaded networkx\n"}
+,{"stream_name":"stdout","time":39.835337223,"data":" Downloaded sympy\n"}
+,{"stream_name":"stdout","time":39.835339694,"data":" Downloaded pillow\n"}
+,{"stream_name":"stdout","time":39.835342036,"data":"Downloading nvidia-nvjitlink-cu12 (37.9MiB)\n"}
+,{"stream_name":"stdout","time":39.835344522,"data":" Downloaded numpy\n"}
+,{"stream_name":"stdout","time":39.835346828,"data":" Downloaded torchvision\n"}
+,{"stream_name":"stdout","time":39.835349264,"data":" Downloaded nvidia-cuda-cupti-cu12\n"}
+,{"stream_name":"stdout","time":39.835351616,"data":" Downloaded nvidia-cuda-nvrtc-cu12\n"}
+,{"stream_name":"stdout","time":39.835354052,"data":" Downloaded nvidia-nvjitlink-cu12\n"}
+,{"stream_name":"stdout","time":39.835356414,"data":" Downloaded nvidia-cusolver-cu12\n"}
+,{"stream_name":"stdout","time":39.835358898,"data":" Downloaded nvidia-curand-cu12\n"}
+,{"stream_name":"stdout","time":39.835361276,"data":" Downloaded nvidia-nccl-cu12\n"}
+,{"stream_name":"stdout","time":39.835363706,"data":" Downloaded nvidia-cusparse-cu12\n"}
+,{"stream_name":"stdout","time":39.835366066,"data":" Downloaded nvidia-cublas-cu12\n"}
+,{"stream_name":"stdout","time":39.835368435,"data":" Downloaded nvidia-cufft-cu12\n"}
+,{"stream_name":"stdout","time":39.83537087,"data":" Downloaded triton\n"}
+,{"stream_name":"stdout","time":39.835373198,"data":" Downloaded nvidia-cudnn-cu12\n"}
+,{"stream_name":"stdout","time":39.835379398,"data":" Downloaded torch\n"}
+,{"stream_name":"stdout","time":39.835381806,"data":"Prepared 25 packages in 29.82s\n"}
+,{"stream_name":"stdout","time":39.83538414,"data":"Installed 25 packages in 248ms\n"}
+,{"stream_name":"stdout","time":39.835386543,"data":" + filelock==4.2.4\n"}
+,{"stream_name":"stdout","time":39.835388914,"data":" + fsspec==2026.9.0\n"}
+,{"stream_name":"stdout","time":39.835391233,"data":" + jinja2==3.1.6\n"}
+,{"stream_name":"stdout","time":39.835393644,"data":" + markupsafe==3.0.3\n"}
+,{"stream_name":"stdout","time":39.835396057,"data":" + mpmath==1.3.0\n"}
+,{"stream_name":"stdout","time":39.835398435,"data":" + networkx==3.6.1\n"}
+,{"stream_name":"stdout","time":39.835400761,"data":" + numpy==2.4.6\n"}
+,{"stream_name":"stdout","time":39.835403076,"data":" + nvidia-cublas-cu12==12.1.3.1\n"}
+,{"stream_name":"stdout","time":39.835405476,"data":" + nvidia-cuda-cupti-cu12==12.1.105\n"}
+,{"stream_name":"stdout","time":39.835407948,"data":" + nvidia-cuda-nvrtc-cu12==12.1.105\n"}
+,{"stream_name":"stdout","time":39.835410328,"data":" + nvidia-cuda-runtime-cu12==12.1.105\n"}
+,{"stream_name":"stdout","time":39.835412714,"data":" + nvidia-cudnn-cu12==9.1.0.70\n"}
+,{"stream_name":"stdout","time":39.835415053,"data":" + nvidia-cufft-cu12==11.0.2.54\n"}
+,{"stream_name":"stdout","time":39.835417445,"data":" + nvidia-curand-cu12==10.3.2.106\n"}
+,{"stream_name":"stdout","time":39.835419813,"data":" + nvidia-cusolver-cu12==11.4.5.107\n"}
+,{"stream_name":"stdout","time":39.83542218,"data":" + nvidia-cusparse-cu12==12.1.0.106\n"}
+,{"stream_name":"stdout","time":39.835424535,"data":" + nvidia-nccl-cu12==2.20.5\n"}
+,{"stream_name":"stdout","time":39.835426896,"data":" + nvidia-nvjitlink-cu12==12.9.86\n"}
+,{"stream_name":"stdout","time":39.835429256,"data":" + nvidia-nvtx-cu12==12.1.105\n"}
+,{"stream_name":"stdout","time":39.835431601,"data":" + pillow==13.0.0\n"}
+,{"stream_name":"stdout","time":39.835436211,"data":" + sympy==1.14.0\n"}
+,{"stream_name":"stdout","time":39.835438657,"data":" + torch==2.4.1+cu121\n"}
+,{"stream_name":"stdout","time":39.835440978,"data":" + torchvision==0.19.1+cu121\n"}
+,{"stream_name":"stdout","time":39.835443366,"data":" + triton==3.0.0\n"}
+,{"stream_name":"stdout","time":39.835445672,"data":" + typing-extensions==4.16.0\n"}
+,{"stream_name":"stdout","time":39.835448023,"data":"\n"}
+,{"stream_name":"stdout","time":39.835450387,"data":"[stage] {\"stage\": \"torch241_cu121\", \"t\": 38.8, \"rc\": 0, \"seconds\": 31.0}\n"}
+,{"stream_name":"stdout","time":59.765549976,"data":"ading pygments (1.2MiB)\n"}
+,{"stream_name":"stdout","time":59.765594739,"data":"Downloading jedi (4.7MiB)\n"}
+,{"stream_name":"stdout","time":59.765599405,"data":"Downloading widgetsnbextension (2.1MiB)\n"}
+,{"stream_name":"stdout","time":59.765603297,"data":"Downloading pydantic-core (2.1MiB)\n"}
+,{"stream_name":"stdout","time":59.765607039,"data":"Downloading hf-xet (4.1MiB)\n"}
+,{"stream_name":"stdout","time":59.765628311,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stdout","time":59.765631998,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stdout","time":59.765635851,"data":"Downloading transformers (9.9MiB)\n"}
+,{"stream_name":"stdout","time":59.76563967,"data":"Downloading python-box (6.2MiB)\n"}
+,{"stream_name":"stdout","time":59.765643407,"data":"Downloading plotly (9.2MiB)\n"}
+,{"stream_name":"stdout","time":59.765647273,"data":"Downloading aiohttp (1.8MiB)\n"}
+,{"stream_name":"stdout","time":59.76565103,"data":"Downloading cumm-cu120 (25.0MiB)\n"}
+,{"stream_name":"stdout","time":59.76565495,"data":"Downloading spconv-cu120 (72.8MiB)\n"}
+,{"stream_name":"stdout","time":59.765658624,"data":"Downloading timm (2.7MiB)\n"}
+,{"stream_name":"stdout","time":59.765662111,"data":"Downloading tokenizers (3.0MiB)\n"}
+,{"stream_name":"stdout","time":59.765665692,"data":"Downloading open3d (382.2MiB)\n"}
+,{"stream_name":"stdout","time":59.765669052,"data":"Downloading dash (8.8MiB)\n"}
+,{"stream_name":"stdout","time":59.765672812,"data":" Downloaded pygments\n"}
+,{"stream_name":"stdout","time":59.765686915,"data":" Downloaded aiohttp\n"}
+,{"stream_name":"stdout","time":59.765690392,"data":" Downloaded pydantic-core\n"}
+,{"stream_name":"stdout","time":59.765693748,"data":" Downloaded widgetsnbextension\n"}
+,{"stream_name":"stdout","time":59.765697516,"data":" Downloaded timm\n"}
+,{"stream_name":"stdout","time":59.765701585,"data":" Downloaded tokenizers\n"}
+,{"stream_name":"stdout","time":59.765705882,"data":" Downloaded hf-xet\n"}
+,{"stream_name":"stdout","time":59.765709837,"data":" Downloaded jedi\n"}
+,{"stream_name":"stdout","time":59.765713949,"data":" Downloaded python-box\n"}
+,{"stream_name":"stdout","time":59.765718116,"data":" Downloaded plotly\n"}
+,{"stream_name":"stdout","time":59.765721799,"data":" Downloaded dash\n"}
+,{"stream_name":"stdout","time":59.765725407,"data":" Downloaded transformers\n"}
+,{"stream_name":"stdout","time":59.765728962,"data":" Downloaded numpy\n"}
+,{"stream_name":"stdout","time":59.765732973,"data":" Downloaded cumm-cu120\n"}
+,{"stream_name":"stdout","time":59.765736752,"data":" Downloaded scipy\n"}
+,{"stream_name":"stdout","time":59.765740235,"data":" Downloaded spconv-cu120\n"}
+,{"stream_name":"stdout","time":59.765743986,"data":" Downloaded open3d\n"}
+,{"stream_name":"stdout","time":59.765747199,"data":"Prepared 95 packages in 10.07s\n"}
+,{"stream_name":"stdout","time":59.76575058,"data":"Uninstalled 2 packages in 20ms\n"}
+,{"stream_name":"stdout","time":59.7657658,"data":"Installed 95 packages in 5.03s\n"}
+,{"stream_name":"stdout","time":59.765769604,"data":" + addict==2.4.0\n"}
+,{"stream_name":"stdout","time":59.765772837,"data":" + aiohappyeyeballs==2.7.1\n"}
+,{"stream_name":"stdout","time":59.765776788,"data":" + aiohttp==3.14.5\n"}
+,{"stream_name":"stdout","time":59.765780991,"data":" + aiosignal==1.4.0\n"}
+,{"stream_name":"stdout","time":59.765784925,"data":" + annotated-types==0.8.0\n"}
+,{"stream_name":"stdout","time":59.765788613,"data":" + asttokens==3.0.2\n"}
+,{"stream_name":"stdout","time":59.765792571,"data":" + attrs==26.1.0\n"}
+,{"stream_name":"stdout","time":59.765796595,"data":" + blinker==1.9.0\n"}
+,{"stream_name":"stdout","time":59.765800626,"data":" + ccimport==0.4.4\n"}
+,{"stream_name":"stdout","time":59.765804439,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stdout","time":59.765807672,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stdout","time":59.765811058,"data":" + click==8.5.1\n"}
+,{"stream_name":"stdout","time":59.765814642,"data":" + comm==0.2.3\n"}
+,{"stream_name":"stdout","time":59.765818045,"data":" + configargparse==1.9.0\n"}
+,{"stream_name":"stdout","time":59.765821525,"data":" + cumm-cu120==0.4.11\n"}
+,{"stream_name":"stdout","time":59.76582509,"data":" + dash==4.5.0\n"}
+,{"stream_name":"stdout","time":59.765832737,"data":" + einops==0.8.2\n"}
+,{"stream_name":"stdout","time":59.765836649,"data":" + executing==2.3.0\n"}
+,{"stream_name":"stdout","time":59.765840413,"data":" + fast-simplification==0.2.0\n"}
+,{"stream_name":"stdout","time":59.765844181,"data":" + fastjsonschema==2.22.3\n"}
+,{"stream_name":"stdout","time":59.765848097,"data":" + fire==0.7.1\n"}
+,{"stream_name":"stdout","time":59.765852503,"data":" + flask==3.1.3\n"}
+,{"stream_name":"stdout","time":59.765856278,"data":" + frozenlist==1.8.0\n"}
+,{"stream_name":"stdout","time":59.765860154,"data":" - fsspec==2026.9.0\n"}
+,{"stream_name":"stdout","time":59.765863992,"data":" + fsspec==2025.12.0\n"}
+,{"stream_name":"stdout","time":59.76586774,"data":" + hf-xet==1.8.0\n"}
+,{"stream_name":"stdout","time":59.765871476,"data":" + huggingface-hub==0.36.2\n"}
+,{"stream_name":"stdout","time":59.765875788,"data":" + idna==3.20\n"}
+,{"stream_name":"stdout","time":59.76587957,"data":" + importlib-metadata==10.2.0\n"}
+,{"stream_name":"stdout","time":59.76588352,"data":" + ipython==9.18.1\n"}
+,{"stream_name":"stdout","time":59.765891617,"data":" + ipython-pygments-lexers==1.1.1\n"}
+,{"stream_name":"stdout","time":59.765895497,"data":" + ipywidgets==8.1.9\n"}
+,{"stream_name":"stdout","time":59.765900065,"data":" + itsdangerous==2.2.0\n"}
+,{"stream_name":"stdout","time":59.765904728,"data":" + janus==2.0.0\n"}
+,{"stream_name":"stdout","time":59.765910477,"data":" + jedi==0.20.1\n"}
+,{"stream_name":"stdout","time":59.765914377,"data":" + jsonschema==4.26.0\n"}
+,{"stream_name":"stdout","time":59.765918397,"data":" + jsonschema-specifications==2025.9.1\n"}
+,{"stream_name":"stdout","time":59.765922707,"data":" + jupyter-core==5.9.1\n"}
+,{"stream_name":"stdout","time":59.765938459,"data":" + jupyterlab-widgets==3.0.17\n"}
+,{"stream_name":"stdout","time":59.765941979,"data":" + lark==1.3.1\n"}
+,{"stream_name":"stdout","time":59.765945211,"data":" + lazy-importer==0.1.0\n"}
+,{"stream_name":"stdout","time":59.765949738,"data":" + lightning==2.4.0\n"}
+,{"stream_name":"stdout","time":59.765953227,"data":" + lightning-utilities==0.15.3\n"}
+,{"stream_name":"stdout","time":59.765963058,"data":" + matplotlib-inline==0.2.2\n"}
+,{"stream_name":"stdout","time":59.765967408,"data":" + multidict==7.2.1\n"}
+,{"stream_name":"stdout","time":59.765971607,"data":" + narwhals==2.28.0\n"}
+,{"stream_name":"stdout","time":59.765975336,"data":" + nbformat==5.11.1\n"}
+,{"stream_name":"stdout","time":59.765978911,"data":" + nest-asyncio==1.6.0\n"}
+,{"stream_name":"stdout","time":59.765982801,"data":" + ninja==1.13.2\n"}
+,{"stream_name":"stdout","time":59.765987022,"data":" - numpy==2.4.6\n"}
+,{"stream_name":"stdout","time":59.76599321,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stdout","time":59.76599703,"data":" + omegaconf==2.4.0\n"}
+,{"stream_name":"stdout","time":59.766000665,"data":" + open3d==0.20.0\n"}
+,{"stream_name":"stdout","time":59.766004438,"data":" + packaging==24.2\n"}
+,{"stream_name":"stdout","time":59.76600796,"data":" + parso==0.8.7\n"}
+,{"stream_name":"stdout","time":59.766011752,"data":" + pccm==0.4.16\n"}
+,{"stream_name":"stdout","time":59.766015668,"data":" + pexpect==4.9.0\n"}
+,{"stream_name":"stdout","time":59.766019361,"data":" + platformdirs==4.14.5\n"}
+,{"stream_name":"stdout","time":59.76602275,"data":" + plotly==7.1.0\n"}
+,{"stream_name":"stdout","time":59.766026086,"data":" + portalocker==4.4.2\n"}
+,{"stream_name":"stdout","time":59.766029476,"data":" + prompt-toolkit==3.0.53\n"}
+,{"stream_name":"stdout","time":59.766032828,"data":" + propcache==0.5.4\n"}
+,{"stream_name":"stdout","time":59.766036156,"data":" + psutil==7.2.2\n"}
+,{"stream_name":"stdout","time":59.766039332,"data":" + ptyprocess==0.7.0\n"}
+,{"stream_name":"stdout","time":59.766047655,"data":" + pure-eval==0.2.4\n"}
+,{"stream_name":"stdout","time":59.766050416,"data":" + pybind11==3.1.0\n"}
+,{"stream_name":"stdout","time":59.766052794,"data":" + pydantic==2.14.3\n"}
+,{"stream_name":"stdout","time":59.766055108,"data":" + pydantic-core==2.50.4\n"}
+,{"stream_name":"stdout","time":59.766057429,"data":" + pygments==2.21.0\n"}
+,{"stream_name":"stdout","time":59.76605974,"data":" + python-box==8.0.0\n"}
+,{"stream_name":"stdout","time":59.766062117,"data":" + pytorch-lightning==2.4.0\n"}
+,{"stream_name":"stdout","time":59.766064445,"data":" + pyyaml==6.0.3\n"}
+,{"stream_name":"stdout","time":59.766066732,"data":" + referencing==0.37.0\n"}
+,{"stream_name":"stdout","time":59.76606914,"data":" + regex==2026.11.9\n"}
+,{"stream_name":"stdout","time":59.766087484,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stdout","time":59.766091431,"data":" + retrying==1.4.2\n"}
+,{"stream_name":"stdout","time":59.766095232,"data":" + rpds-py==2026.9.1\n"}
+,{"stream_name":"stdout","time":59.766098604,"data":" + safetensors==0.8.0\n"}
+,{"stream_name":"stdout","time":59.766102271,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stdout","time":59.766106242,"data":" + setuptools==84.2.1\n"}
+,{"stream_name":"stdout","time":59.76611014,"data":" + spconv-cu120==2.3.6\n"}
+,{"stream_name":"stdout","time":59.766113541,"data":" + stack-data==0.6.3\n"}
+,{"stream_name":"stdout","time":59.766116917,"data":" + termcolor==3.3.0\n"}
+,{"stream_name":"stdout","time":59.766120442,"data":" + timm==1.0.31\n"}
+,{"stream_name":"stdout","time":59.766123823,"data":" + tokenizers==0.21.4\n"}
+,{"stream_name":"stdout","time":59.766127186,"data":" + torchmetrics==1.9.0\n"}
+,{"stream_name":"stdout","time":59.766130597,"data":" + tqdm==4.70.1\n"}
+,{"stream_name":"stdout","time":59.766134048,"data":" + traitlets==5.16.1\n"}
+,{"stream_name":"stdout","time":59.766141232,"data":" + transformers==4.51.3\n"}
+,{"stream_name":"stdout","time":59.766147889,"data":" + trimesh==5.2.0\n"}
+,{"stream_name":"stdout","time":59.766150324,"data":" + typing-inspection==0.4.5\n"}
+,{"stream_name":"stdout","time":59.766152638,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stdout","time":59.76615493,"data":" + wcwidth==0.9.4\n"}
+,{"stream_name":"stdout","time":59.76615741,"data":" + werkzeug==3.1.9\n"}
+,{"stream_name":"stdout","time":59.766159802,"data":" + widgetsnbextension==4.0.16\n"}
+,{"stream_name":"stdout","time":59.766162128,"data":" + yarl==1.25.1\n"}
+,{"stream_name":"stdout","time":59.766164497,"data":" + zipp==4.1.2\n"}
+,{"stream_name":"stdout","time":59.766166802,"data":"\n"}
+,{"stream_name":"stdout","time":59.7661691,"data":"[stage] {\"stage\": \"deps\", \"t\": 58.7, \"rc\": 0, \"seconds\": 19.9}\n"}
+,{"stream_name":"stdout","time":61.698077358,"data":"\n"}
+,{"stream_name":"stdout","time":61.69810465,"data":"Using Python 3.11.18 environment at: /tmp/ur\n"}
+,{"stream_name":"stdout","time":61.698110228,"data":"Resolved 4 packages in 1.50s\n"}
+,{"stream_name":"stdout","time":61.698115278,"data":"Downloading torch-cluster (3.3MiB)\n"}
+,{"stream_name":"stdout","time":61.698119843,"data":"Downloading torch-scatter (10.4MiB)\n"}
+,{"stream_name":"stdout","time":61.698123702,"data":" Downloaded torch-cluster\n"}
+,{"stream_name":"stdout","time":61.698127579,"data":" Downloaded torch-scatter\n"}
+,{"stream_name":"stdout","time":61.698131362,"data":"Prepared 2 packages in 183ms\n"}
+,{"stream_name":"stdout","time":61.698135086,"data":"Installed 2 packages in 2ms\n"}
+,{"stream_name":"stdout","time":61.698138918,"data":" + torch-cluster==1.6.3+pt24cu121\n"}
+,{"stream_name":"stdout","time":61.698144829,"data":" + torch-scatter==2.1.2+pt24cu121\n"}
+,{"stream_name":"stdout","time":61.698153075,"data":"\n"}
+,{"stream_name":"stdout","time":61.6981559,"data":"[stage] {\"stage\": \"pyg_scatter_cluster\", \"t\": 60.6, \"rc\": 0, \"seconds\": 1.9}\n"}
+,{"stream_name":"stdout","time":66.357483909,"data":"3.11.18 2.4.1+cu121 True (7, 5)\n"}
+,{"stream_name":"stdout","time":66.357537122,"data":"\n"}
+,{"stream_name":"stdout","time":66.357544698,"data":"\n"}
+,{"stream_name":"stdout","time":67.908601501,"data":"\n"}
+,{"stream_name":"stdout","time":67.908628174,"data":"\n"}
+,{"stream_name":"stdout","time":67.908632533,"data":"[stage] {\"stage\": \"clone_unirig\", \"t\": 66.9, \"rc\": 0, \"seconds\": 1.6}\n"}
+,{"stream_name":"stdout","time":67.914004467,"data":"6793c6640ff01c8fb389f3993434124bb43d2933\n"}
+,{"stream_name":"stdout","time":67.914026676,"data":"\n"}
+,{"stream_name":"stdout","time":67.914031391,"data":"\n"}
+,{"stream_name":"stdout","time":67.915374213,"data":"[stage] {\"stage\": \"patched\", \"t\": 66.9}\n"}
+,{"stream_name":"stdout","time":72.942659182,"data":"{\"vertices\": 25000, \"faces\": 50000}\n"}
+,{"stream_name":"stdout","time":72.942736028,"data":"\n"}
+,{"stream_name":"stdout","time":72.942742532,"data":"\n"}
+,{"stream_name":"stdout","time":72.942747413,"data":"[stage] {\"stage\": \"prep_robot\", \"t\": 71.9, \"rc\": 0, \"seconds\": 5.0}\n"}
+,{"stream_name":"stdout","time":126.059934966,"data":"`torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":126.059976491,"data":"  @_TORCH_CUSTOM_BWD\n"}
+,{"stream_name":"stdout","time":126.059981783,"data":"/tmp/ur/lib/python3.11/site-packages/spconv/pytorch/functional.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":126.060001096,"data":"  @_TORCH_CUSTOM_BWD\n"}
+,{"stream_name":"stdout","time":126.060004656,"data":"/tmp/ur/lib/python3.11/site-packages/spconv/pytorch/functional.py:388: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":126.06000873,"data":"  @_TORCH_CUSTOM_BWD\n"}
+,{"stream_name":"stdout","time":126.060011926,"data":"/tmp/ur/lib/python3.11/site-packages/spconv/pytorch/functional.py:411: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":126.060015712,"data":"  @_TORCH_CUSTOM_BWD\n"}
+,{"stream_name":"stdout","time":126.060019111,"data":"/tmp/ur/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers\n"}
+,{"stream_name":"stdout","time":126.060022947,"data":"  warnings.warn(f\"Importing from {__name__} is deprecated, please import via timm.layers\", FutureWarning)\n"}
+,{"stream_name":"stdout","time":126.060026983,"data":"Seed set to 12345\n"}
+,{"stream_name":"stdout","time":126.060030376,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stdout","time":126.060033395,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stdout","time":126.060036892,"data":"HPU available: False, using: 0 HPUs\n"}
+,{"stream_name":"stdout","time":126.060041035,"data":"/tmp/ur/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/logger_connector/logger_connector.py:75: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `lightning.pytorch` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default\n"}
+,{"stream_name":"stdout","time":126.060046367,"data":"Restoring states from the checkpoint path at /root/.cache/huggingface/hub/models--VAST-AI--UniRig/snapshots/36842e2b5947e9e60f89275b83208c8e74071c63/skeleton/articulation-xl_quantization_256/model.ckpt\n"}
+,{"stream_name":"stdout","time":126.060050811,"data":"/tmp/ur/lib/python3.11/site-packages/lightning/pytorch/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.1, which is newer than your current Lightning version: v2.4.0\n"}
+,{"stream_name":"stdout","time":126.060054432,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stdout","time":126.06005789,"data":"Loaded model weights from the checkpoint at /root/.cache/huggingface/hub/models--VAST-AI--UniRig/snapshots/36842e2b5947e9e60f89275b83208c8e74071c63/skeleton/articulation-xl_quantization_256/model.ckpt\n"}
+,{"stream_name":"stdout","time":126.060061576,"data":"/tmp/ur/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:424: The 'predict_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=3` in the `DataLoader` to improve performance.\n"}
+,{"stream_name":"stdout","time":126.060065047,"data":"/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.\n"}
+,{"stream_name":"stdout","time":126.060068845,"data":"  self.gen = func(*args, **kwds)\n"}
+,{"stream_name":"stdout","time":126.060072452,"data":"\n"}
+,{"stream_name":"stdout","time":126.06007968,"data":"[stage] {\"stage\": \"skeleton\", \"t\": 125.0, \"rc\": 0, \"seconds\": 53.1}\n"}
+,{"stream_name":"stdout","time":185.690392671,"data":"ease use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":185.690426334,"data":"  @_TORCH_CUSTOM_BWD\n"}
+,{"stream_name":"stdout","time":185.69043181,"data":"/tmp/ur/lib/python3.11/site-packages/spconv/pytorch/functional.py:411: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.\n"}
+,{"stream_name":"stdout","time":185.690436406,"data":"  @_TORCH_CUSTOM_BWD\n"}
+,{"stream_name":"stdout","time":185.690440465,"data":"/tmp/ur/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers\n"}
+,{"stream_name":"stdout","time":185.690444792,"data":"  warnings.warn(f\"Importing from {__name__} is deprecated, please import via timm.layers\", FutureWarning)\n"}
+,{"stream_name":"stdout","time":185.690449037,"data":"Seed set to 12345\n"}
+,{"stream_name":"stdout","time":185.690453157,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stdout","time":185.690457875,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stdout","time":185.690462195,"data":"HPU available: False, using: 0 HPUs\n"}
+,{"stream_name":"stdout","time":185.690466597,"data":"/tmp/ur/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/logger_connector/logger_connector.py:75: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `lightning.pytorch` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default\n"}
+,{"stream_name":"stdout","time":185.6904728,"data":"Restoring states from the checkpoint path at /root/.cache/huggingface/hub/models--VAST-AI--UniRig/snapshots/36842e2b5947e9e60f89275b83208c8e74071c63/skin/articulation-xl/model.ckpt\n"}
+,{"stream_name":"stdout","time":185.690477372,"data":"/tmp/ur/lib/python3.11/site-packages/lightning/pytorch/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.1, which is newer than your current Lightning version: v2.4.0\n"}
+,{"stream_name":"stdout","time":185.69048251,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stdout","time":185.690487202,"data":"Loaded model weights from the checkpoint at /root/.cache/huggingface/hub/models--VAST-AI--UniRig/snapshots/36842e2b5947e9e60f89275b83208c8e74071c63/skin/articulation-xl/model.ckpt\n"}
+,{"stream_name":"stdout","time":185.690492603,"data":"/tmp/ur/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:424: The 'predict_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=3` in the `DataLoader` to improve performance.\n"}
+,{"stream_name":"stdout","time":185.690497479,"data":"/root/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.\n"}
+,{"stream_name":"stdout","time":185.690526955,"data":"  self.gen = func(*args, **kwds)\n"}
+,{"stream_name":"stdout","time":185.690534343,"data":"/tmp/UniRig/src/model/unirig_skin.py:365: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).\n"}
+,{"stream_name":"stdout","time":185.690552368,"data":"  'offset': torch.tensor(batch['offset']),\n"}
+,{"stream_name":"stdout","time":185.690555698,"data":"/tmp/UniRig/src/model/unirig_skin.py:434: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.\n"}
+,{"stream_name":"stdout","time":185.690560021,"data":"  skin_pred[i, :, :num_bones[i]] = F.softmax(pred)\n"}
+,{"stream_name":"stdout","time":185.690563527,"data":"\n"}
+,{"stream_name":"stdout","time":185.69056698,"data":"[stage] {\"stage\": \"skin\", \"t\": 184.6, \"rc\": 0, \"seconds\": 59.6}\n"}
+,{"stream_name":"stdout","time":185.706964102,"data":"\n"}
+,{"stream_name":"stdout","time":185.706985857,"data":"\n"}
+,{"stream_name":"stdout","time":185.712746965,"data":"\n"}
+,{"stream_name":"stdout","time":185.712782006,"data":"\n"}
+,{"stream_name":"stdout","time":185.716916679,"data":"\n"}
+,{"stream_name":"stdout","time":185.716932062,"data":"\n"}
+,{"stream_name":"stderr","time":188.118212871,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":188.118251194,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":188.478765393,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":188.478793178,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":189.486208498,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":190.564233041,"data":"[NbConvertApp] Writing 317767 bytes to __results__.html\n"}
+]

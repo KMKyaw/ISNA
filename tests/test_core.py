@@ -258,3 +258,27 @@ def test_music_bed_has_no_sharp_onsets_and_keeps_impact_detectable(mood):
 def test_duck_curve_lowers_music_during_speech():
     g = duck_curve(4 * SR, [(1.0, 2.0)])
     assert abs(g[int(1.5 * SR)] - 0.35) < 1e-6 and g[int(3.5 * SR)] == 1.0 and g[int(0.2 * SR)] == 1.0
+
+
+# ---------------------------------------------------------------- learned rigging (UniRig)
+from src.agents import rigging
+
+
+def test_unirig_frame_mapping_recovers_scale_and_offset():
+    rng = np.random.default_rng(5)
+    mesh = rng.uniform([-0.3, -0.2, 0.0], [0.3, 0.2, 1.2], (500, 3))
+    c0 = (mesh.min(0) + mesh.max(0)) / 2
+    s0 = (mesh.max(0) - mesh.min(0)).max() / 2
+    unirig = (mesh - c0) / s0                       # UniRig-style normalisation into [-1, 1]
+    s, c = rigging.to_mesh_frame(mesh, unirig)
+    assert np.allclose(unirig * s + c, mesh, atol=1e-9)
+
+
+def test_real_unirig_outputs_validate():
+    jobs = sorted((ROOT / "assets" / "rigs" / "jobs").glob("*_result.json"))
+    if not jobs:
+        pytest.skip("no UniRig job outputs on this machine")
+    r = json.loads(jobs[0].read_text())
+    out, errs = rigging.verify_rig_outputs(Path(r["output_dir"]), r["job_id"], list(r["verified_assets"]))
+    assert not errs and all(a["valid"] and a["joints"] >= 4 for a in out["assets"].values())
+    assert all(abs(a["weights_sum_mean"] - 1.0) < 1e-3 for a in out["assets"].values())
