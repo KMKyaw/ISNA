@@ -20,7 +20,7 @@
 | Scope (e) Automatic scene construction, animation, camera control, rendering in Blender | **Done (basic)**: deterministic layout from the scene graph, 6 action types, tracking camera, EEVEE render, `.blend` saved | 3 test scenes + baseline |
 | Scope (f) Dialogue and sound-effect generation and sync | **Partial**: SFX synthesized and anchored to animation events, sync measured at ≤ 2 ms. Dialogue path (local TTS) implemented but not exercised by the test prompts. No background music. | `audio_events.json`; audio_sync checks |
 | Objective (d) Evaluation (semantic, temporal, resources, reliability, A/V sync) | **Done for 4 prompts**: 9-group automatic verification incl. measured A/V onset and an LLM frame judge (judge found to be noisy; repeated 3× per scene) | `docs/evaluation.md` |
-| Objective (e) CPU-only / minimal-GPU feasibility | **Partial evidence**: rendering on a laptop without CUDA; reconstruction needs 2.4 GB of GPU memory on a T4. CPU-only TripoSR not measured. | evaluation.md §4 |
+| Objective (e) CPU-only / minimal-GPU feasibility | **Open, not addressed**: the implementation relies on OpenAI APIs and a Kaggle cloud GPU, so no low-resource claim is made. Local-only operation has not been evaluated. | – |
 | Expected benefits (f)–(h): controlled harness, verification, execution controls | **Done**: tool allow-lists, step/attempt limits, timeouts, billing gate, fallback ladder, JSONL logs | `docs/architecture.md` |
 
 **Definition-of-done status for the MVP:**
@@ -64,6 +64,7 @@ paragraph to reflect your own account and the course's AI-use policy.)*
 | Existing rigging model (UniRig / Puppeteer) | Procedural 3-bone rig (experimental) | Time; additional GPU requirements |
 | Dialogue, SFX, optional background music via audio models | Procedural SFX; local TTS dialogue path; no BGM | MVP scope |
 | Camera movement | Static or tracking camera | MVP scope |
+| Low-resource, CPU-only or minimal-GPU operation (objective (e)) | Cloud APIs (OpenAI) and a cloud GPU (Kaggle) | Fastest path to a working end-to-end MVP; objective (e) to be revisited with the advisor |
 
 ## 5. Remaining work and proposed timeline
 
@@ -75,5 +76,5 @@ which is not available in the repository.
 | +1 | Sphericity / shape-fidelity check with primitive fallback; planner guidance for geometric primitives; enlarge the prompt set to ≥ 10 prompts |
 | +2 | Integrate an existing rigging model (UniRig or Puppeteer) on Kaggle for humanoid assets; compare with the procedural rig |
 | +3 | Dialogue end-to-end test (TTS) and optional background music; simple camera moves (orbit / dolly) |
-| +4 | Resource study: CPU-only TripoSR timing, render-time vs. quality settings; comparison against a direct text-to-video baseline (qualitative) |
+| +4 | Comparison against a direct text-to-video baseline (qualitative); decide with the advisor whether objective (e), CPU-only / minimal-GPU operation, is kept, and if so, test a local-model path |
 | +5 | Final evaluation (repeated runs, human ratings if possible), final report and presentation |

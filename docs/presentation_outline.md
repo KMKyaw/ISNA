@@ -44,7 +44,7 @@ Figures referenced are in `docs/evidence/`. Each number here comes from
    - Audio onset error 0–2 ms, against a ≈ 52 ms tolerance.
    - Spatial relations hold on measured bounding boxes; spin of 719.9° measured against 720° requested.
    - LLM judge is noisy: v1 verdicts flipped between identical renders; v2 says 3/3 matches for all scenes, but v2 is not blind. Present this honestly.
-   - Cost: about $0.65 estimated OpenAI spend, 0.15 GPU-hours.
+   - Measured spend: about $0.74 estimated OpenAI spend, 0.18 GPU-hours. This is a cloud-API build, not a low-resource one.
 
 9. **Limitations and scope comparison**
    - Lumpy single-view reconstructions of smooth primitives.
