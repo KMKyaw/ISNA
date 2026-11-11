@@ -1,0 +1,11 @@
+.env
+key.txt
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+# large binary outputs are kept locally; selected evidence is copied to docs/evidence
+outputs/**/frames/
+assets/cache/
+kaggle/inputs_staging/

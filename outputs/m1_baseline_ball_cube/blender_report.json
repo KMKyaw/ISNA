@@ -1,0 +1,643 @@
+{
+  "plan": "/Users/kaungmyatkyaw/ISNA/outputs/m1_baseline_ball_cube/build_plan.json",
+  "blender_version": "5.3.0",
+  "objects": {
+    "ball": {
+      "source": "primitive",
+      "shape": "sphere",
+      "provenance": "procedural_primitive",
+      "anim_target": "ball",
+      "samples": [
+        {
+          "frame": 1,
+          "bbox_min": [
+            -3.4,
+            -0.25,
+            0.0
+          ],
+          "bbox_max": [
+            -2.9,
+            0.25,
+            0.5
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 7,
+          "bbox_min": [
+            -3.4,
+            -0.25,
+            0.0
+          ],
+          "bbox_max": [
+            -2.9,
+            0.25,
+            0.5
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 13,
+          "bbox_min": [
+            -3.4,
+            -0.25,
+            0.0
+          ],
+          "bbox_max": [
+            -2.9,
+            0.25,
+            0.5
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 19,
+          "bbox_min": [
+            -3.0624,
+            -0.25,
+            0.0001
+          ],
+          "bbox_max": [
+            -2.5626,
+            0.25,
+            0.4999
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 25,
+          "bbox_min": [
+            -2.7497,
+            -0.25,
+            0.0003
+          ],
+          "bbox_max": [
+            -2.2503,
+            0.25,
+            0.4997
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 31,
+          "bbox_min": [
+            -2.4625,
+            -0.25,
+            0.0
+          ],
+          "bbox_max": [
+            -1.9625,
+            0.25,
+            0.5
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 37,
+          "bbox_min": [
+            -2.199,
+            -0.25,
+            0.001
+          ],
+          "bbox_max": [
+            -1.701,
+            0.25,
+            0.499
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 43,
+          "bbox_min": [
+            -1.9621,
+            -0.25,
+            0.0004
+          ],
+          "bbox_max": [
+            -1.4629,
+            0.25,
+            0.4996
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 49,
+          "bbox_min": [
+            -1.7493,
+            -0.25,
+            0.0007
+          ],
+          "bbox_max": [
+            -1.2507,
+            0.25,
+            0.4993
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 55,
+          "bbox_min": [
+            -1.5616,
+            -0.25,
+            0.0009
+          ],
+          "bbox_max": [
+            -1.0634,
+            0.25,
+            0.4991
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 61,
+          "bbox_min": [
+            -1.3997,
+            -0.25,
+            0.0003
+          ],
+          "bbox_max": [
+            -0.9003,
+            0.25,
+            0.4997
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 67,
+          "bbox_min": [
+            -1.2615,
+            -0.25,
+            0.001
+          ],
+          "bbox_max": [
+            -0.7635,
+            0.25,
+            0.499
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 73,
+          "bbox_min": [
+            -1.1499,
+            -0.25,
+            0.0001
+          ],
+          "bbox_max": [
+            -0.6501,
+            0.25,
+            0.4999
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 79,
+          "bbox_min": [
+            -1.0618,
+            -0.25,
+            0.0007
+          ],
+          "bbox_max": [
+            -0.5632,
+            0.25,
+            0.4993
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 85,
+          "bbox_min": [
+            -0.9999,
+            -0.25,
+            0.0001
+          ],
+          "bbox_max": [
+            -0.5001,
+            0.25,
+            0.4999
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 91,
+          "bbox_min": [
+            -0.9619,
+            -0.25,
+            0.0006
+          ],
+          "bbox_max": [
+            -0.4631,
+            0.25,
+            0.4994
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 97,
+          "bbox_min": [
+            -0.95,
+            -0.25,
+            0.0
+          ],
+          "bbox_max": [
+            -0.45,
+            0.25,
+            0.5
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 103,
+          "bbox_min": [
+            -0.95,
+            -0.25,
+            0.0
+          ],
+          "bbox_max": [
+            -0.45,
+            0.25,
+            0.5
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 109,
+          "bbox_min": [
+            -0.95,
+            -0.25,
+            0.0
+          ],
+          "bbox_max": [
+            -0.45,
+            0.25,
+            0.5
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 115,
+          "bbox_min": [
+            -0.95,
+            -0.25,
+            0.0
+          ],
+          "bbox_max": [
+            -0.45,
+            0.25,
+            0.5
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 120,
+          "bbox_min": [
+            -0.95,
+            -0.25,
+            0.0
+          ],
+          "bbox_max": [
+            -0.45,
+            0.25,
+            0.5
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "keyframes": 840,
+      "dims": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "cube": {
+      "source": "primitive",
+      "shape": "cube",
+      "provenance": "procedural_primitive",
+      "anim_target": "cube",
+      "samples": [
+        {
+          "frame": 1,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 7,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 13,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 19,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 25,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 31,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 37,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 43,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 49,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 55,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 61,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 67,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 73,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 79,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 85,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 91,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 97,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 103,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 109,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 115,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        },
+        {
+          "frame": 120,
+          "bbox_min": [
+            -0.4,
+            -0.4,
+            0.0
+          ],
+          "bbox_max": [
+            0.4,
+            0.4,
+            0.8
+          ],
+          "visible_fraction": 1.0
+        }
+      ],
+      "keyframes": 840,
+      "dims": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "engine": "BLENDER_EEVEE",
+  "audio_strip": "sfx",
+  "camera": {
+    "location": [
+      0.3650999963283539,
+      -3.7302000522613525,
+      2.2651000022888184
+    ],
+    "lens": 35.0
+  },
+  "render_seconds": 48.44,
+  "log": [
+    "   0.04s object ball: primitive faces=512",
+    "   0.05s object cube: primitive faces=6",
+    "   0.17s saved blend",
+    "   1.85s preview rendered (frame 97)",
+    "  50.29s animation rendered in 48.44s"
+  ],
+  "total_seconds": 50.29
+}

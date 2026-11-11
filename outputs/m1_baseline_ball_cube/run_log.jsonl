@@ -1,0 +1,13 @@
+{"ts": 1794369565.973, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794369565.974, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 0.0, "fallbacks": [], "errors": []}
+{"ts": 1794369565.974, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1794369565.976, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.002, "fallbacks": [], "errors": []}
+{"ts": 1794369565.976, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1794369565.976, "agent": "audio", "event": "derived_sound", "msg": "thud at 4.00s for a0_ball_roll_arrival"}
+{"ts": 1794369565.996, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.002}
+{"ts": 1794369565.997, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1794369565.998, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.001}
+{"ts": 1794369565.998, "agent": "audio", "event": "end", "status": "success", "duration_s": 0.022, "fallbacks": [], "errors": []}
+{"ts": 1794369565.999, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794369618.021, "agent": "scene_builder", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 52.021}
+{"ts": 1794369618.024, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 52.025, "fallbacks": [], "errors": []}
