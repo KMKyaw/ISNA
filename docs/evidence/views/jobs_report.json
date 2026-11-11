@@ -1,0 +1,56 @@
+[
+  {
+    "name": "wooden_chair",
+    "faces": 49332,
+    "renders": [
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/wooden_chair_front34.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/wooden_chair_side.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/wooden_chair_back34.png"
+    ]
+  },
+  {
+    "name": "robot",
+    "faces": 71368,
+    "renders": [
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/robot_front34.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/robot_side.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/robot_back34.png"
+    ]
+  },
+  {
+    "name": "green_truck",
+    "faces": 107884,
+    "renders": [
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/green_truck_front34.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/green_truck_side.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/green_truck_back34.png"
+    ]
+  },
+  {
+    "name": "car",
+    "faces": 148310,
+    "renders": [
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/car_front34.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/car_side.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/car_back34.png"
+    ]
+  },
+  {
+    "name": "barnhouse",
+    "faces": 124404,
+    "renders": [
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/barnhouse_front34.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/barnhouse_side.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/barnhouse_back34.png"
+    ]
+  },
+  {
+    "name": "round_table",
+    "faces": 60436,
+    "renders": [
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/round_table_front34.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/round_table_side.png",
+      "/Users/kaungmyatkyaw/ISNA/docs/evidence/views/round_table_back34.png"
+    ]
+  }
+]

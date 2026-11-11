@@ -150,6 +150,7 @@ GPU quota used today: 0.18 h (2.60 h → 2.78 h of 30 h, per `kaggle quota`).
   - valid MP4 and `.blend` for every run.
 - **Semantic correctness** is supported by the geometric checks plus a noisy LLM judgement (§3). It has not been established by human evaluation.
 - **Known quality limits:**
+  - TripoSR shape error on the round table (T3): the top is skewed relative to the base. Its own multi-view renders show it, and so do our three-angle renders (`docs/evidence/views/round_table_*.png`). This is a reconstruction defect that rigid levelling cannot fix, and no current check detects it; the scene still passed all automated checks and the judge;
   - single-view reconstructions are lumpy for smooth primitives (the T1 ball);
   - the procedural rig is a bounding-box heuristic;
   - the small ball in T2 is hard to see at 640×480;

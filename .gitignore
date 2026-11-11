@@ -14,3 +14,4 @@ assets/meshes/kaggle_jobs/*/tsr_worker.py
 kaggle/push_staging/
 outputs/openai_models.json
 scratch_*.py
+docs/evidence/views/*_image.png

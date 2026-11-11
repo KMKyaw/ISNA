@@ -1,0 +1,296 @@
+[
+  {
+    "name": "wooden_chair",
+    "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/wooden_chair_006914230d6c3f2a/mesh.ply",
+    "orient_matrix": [
+      [
+        -0.00022,
+        0.999998,
+        -0.001977
+      ],
+      [
+        -0.975602,
+        0.00022,
+        0.219546
+      ],
+      [
+        0.219546,
+        0.001977,
+        0.9756
+      ]
+    ],
+    "out_dir": "/Users/kaungmyatkyaw/ISNA/docs/evidence/views",
+    "views": [
+      {
+        "tag": "front34",
+        "azimuth_deg": -35,
+        "elevation_deg": 18
+      },
+      {
+        "tag": "side",
+        "azimuth_deg": 90,
+        "elevation_deg": 12
+      },
+      {
+        "tag": "back34",
+        "azimuth_deg": 145,
+        "elevation_deg": 22
+      }
+    ],
+    "resolution": [
+      1194,
+      708
+    ],
+    "source": {
+      "asset_id": "wooden_chair_006914230d6c3f2a",
+      "job_id": "20261111-112042-91bdbf",
+      "faces": 49332,
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/rgba.png"
+    }
+  },
+  {
+    "name": "robot",
+    "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+    "orient_matrix": [
+      [
+        0.000538,
+        0.999986,
+        0.005234
+      ],
+      [
+        -0.979061,
+        -0.000538,
+        0.203565
+      ],
+      [
+        0.203565,
+        -0.005234,
+        0.979048
+      ]
+    ],
+    "out_dir": "/Users/kaungmyatkyaw/ISNA/docs/evidence/views",
+    "views": [
+      {
+        "tag": "front34",
+        "azimuth_deg": -35,
+        "elevation_deg": 18
+      },
+      {
+        "tag": "side",
+        "azimuth_deg": 90,
+        "elevation_deg": 12
+      },
+      {
+        "tag": "back34",
+        "azimuth_deg": 145,
+        "elevation_deg": 22
+      }
+    ],
+    "resolution": [
+      1194,
+      708
+    ],
+    "source": {
+      "asset_id": "robot_1b8e48568efd4dc3",
+      "job_id": "20261111-113029-9a1d18",
+      "faces": 71368,
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/rgba.png"
+    }
+  },
+  {
+    "name": "green_truck",
+    "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-115336-e84309/outputs/green_truck_2efa410d4410aa29/mesh.ply",
+    "orient_matrix": [
+      [
+        0.732268,
+        0.629972,
+        -0.258688
+      ],
+      [
+        -0.598294,
+        0.776552,
+        0.197511
+      ],
+      [
+        0.325311,
+        0.01014,
+        0.945553
+      ]
+    ],
+    "out_dir": "/Users/kaungmyatkyaw/ISNA/docs/evidence/views",
+    "views": [
+      {
+        "tag": "front34",
+        "azimuth_deg": -35,
+        "elevation_deg": 18
+      },
+      {
+        "tag": "side",
+        "azimuth_deg": 90,
+        "elevation_deg": 12
+      },
+      {
+        "tag": "back34",
+        "azimuth_deg": 145,
+        "elevation_deg": 22
+      }
+    ],
+    "resolution": [
+      1194,
+      708
+    ],
+    "source": {
+      "asset_id": "green_truck_2efa410d4410aa29",
+      "job_id": "20261111-115336-e84309",
+      "faces": 107884,
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/green_truck_2efa410d4410aa29/rgba.png"
+    }
+  },
+  {
+    "name": "car",
+    "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/car_cca13bfe1b3951ef/mesh.ply",
+    "orient_matrix": [
+      [
+        0.726841,
+        0.680579,
+        -0.092273
+      ],
+      [
+        -0.673955,
+        0.732643,
+        0.094972
+      ],
+      [
+        0.132239,
+        -0.006842,
+        0.991194
+      ]
+    ],
+    "out_dir": "/Users/kaungmyatkyaw/ISNA/docs/evidence/views",
+    "views": [
+      {
+        "tag": "front34",
+        "azimuth_deg": -35,
+        "elevation_deg": 18
+      },
+      {
+        "tag": "side",
+        "azimuth_deg": 90,
+        "elevation_deg": 12
+      },
+      {
+        "tag": "back34",
+        "azimuth_deg": 145,
+        "elevation_deg": 22
+      }
+    ],
+    "resolution": [
+      1194,
+      708
+    ],
+    "source": {
+      "asset_id": "car_cca13bfe1b3951ef",
+      "job_id": "20261111-124237-2cf168",
+      "faces": 148310,
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/car_cca13bfe1b3951ef/rgba.png"
+    }
+  },
+  {
+    "name": "barnhouse",
+    "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/barnhouse_54e6d5af5c40ac6c/mesh.ply",
+    "orient_matrix": [
+      [
+        -0.000672,
+        0.999976,
+        -0.006855
+      ],
+      [
+        -0.980951,
+        0.000672,
+        0.194253
+      ],
+      [
+        0.194253,
+        0.006855,
+        0.980928
+      ]
+    ],
+    "out_dir": "/Users/kaungmyatkyaw/ISNA/docs/evidence/views",
+    "views": [
+      {
+        "tag": "front34",
+        "azimuth_deg": -35,
+        "elevation_deg": 18
+      },
+      {
+        "tag": "side",
+        "azimuth_deg": 90,
+        "elevation_deg": 12
+      },
+      {
+        "tag": "back34",
+        "azimuth_deg": 145,
+        "elevation_deg": 22
+      }
+    ],
+    "resolution": [
+      1194,
+      708
+    ],
+    "source": {
+      "asset_id": "barnhouse_54e6d5af5c40ac6c",
+      "job_id": "20261111-124237-2cf168",
+      "faces": 124404,
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/barnhouse_54e6d5af5c40ac6c/rgba.png"
+    }
+  },
+  {
+    "name": "round_table",
+    "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-112042-91bdbf/outputs/round_table_a8389ec386ca5cb8/mesh.ply",
+    "orient_matrix": [
+      [
+        -0.003267,
+        0.999344,
+        0.036067
+      ],
+      [
+        -0.983733,
+        0.003267,
+        -0.179605
+      ],
+      [
+        -0.179605,
+        -0.036067,
+        0.983077
+      ]
+    ],
+    "out_dir": "/Users/kaungmyatkyaw/ISNA/docs/evidence/views",
+    "views": [
+      {
+        "tag": "front34",
+        "azimuth_deg": -35,
+        "elevation_deg": 18
+      },
+      {
+        "tag": "side",
+        "azimuth_deg": 90,
+        "elevation_deg": 12
+      },
+      {
+        "tag": "back34",
+        "azimuth_deg": 145,
+        "elevation_deg": 22
+      }
+    ],
+    "resolution": [
+      1194,
+      708
+    ],
+    "source": {
+      "asset_id": "round_table_a8389ec386ca5cb8",
+      "job_id": "20261111-112042-91bdbf",
+      "faces": 60436,
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/rgba.png"
+    }
+  }
+]
