@@ -76,6 +76,13 @@ class CameraPreset(str, Enum):
     top = "top"
 
 
+class MusicMood(str, Enum):
+    calm = "calm"
+    playful = "playful"
+    upbeat = "upbeat"
+    dramatic = "dramatic"
+
+
 class LightingPreset(str, Enum):
     studio = "studio"
     day = "day"
@@ -191,6 +198,9 @@ class SceneSpec(BaseModel):
     camera: CameraSpec = Field(default_factory=CameraSpec)
     environment: EnvironmentSpec = Field(default_factory=EnvironmentSpec)
     acceptance_criteria: list[str] = Field(default_factory=list, max_length=12)
+    background_music: Optional[MusicMood] = Field(
+        default=None, description="optional procedural background music bed (proposal: optional)")
+    music_volume: float = Field(default=0.22, ge=0.0, le=0.6)
 
     @field_validator("scene_id")
     @classmethod

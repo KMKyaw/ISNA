@@ -78,6 +78,73 @@ def synth(kind: str, rng: np.random.Generator, duration: float | None = None) ->
     return (x / (np.max(np.abs(x)) + 1e-9)).astype(np.float32)
 
 
+# ---------------------------------------------------------------- background music
+_NOTE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+MOODS = {   # tempo (bpm), chord roots as (note, minor?), arpeggio on?
+    "calm":     (72,  [("C", 0), ("A", 1), ("F", 0), ("G", 0)], False),
+    "playful":  (104, [("G", 0), ("D", 0), ("E", 1), ("C", 0)], True),
+    "upbeat":   (120, [("D", 0), ("G", 0), ("A", 0), ("G", 0)], True),
+    "dramatic": (80,  [("A", 1), ("F", 0), ("C", 0), ("G", 0)], False),
+}
+
+
+def _hz(semitones_from_a3: float) -> float:
+    return 220.0 * 2 ** (semitones_from_a3 / 12)
+
+
+def _tone(f: float, n: int, attack: float, release: float, harmonics=(1.0, 0.3, 0.12)) -> np.ndarray:
+    t = np.arange(n) / SR
+    x = sum(a * np.sin(2 * np.pi * f * (k + 1) * t) for k, a in enumerate(harmonics))
+    env = np.minimum(1.0, t / attack) * np.minimum(1.0, np.maximum(0.0, (n / SR - t) / release))
+    return x * env
+
+
+def synth_music(mood: str, duration: float) -> tuple[np.ndarray, dict]:
+    """Soft procedural music bed. Every note has a slow attack (>= 60 ms) so the bed
+    adds no sharp transients that could be mistaken for, or mask, sound-effect onsets."""
+    bpm, prog, arp = MOODS[mood]
+    n = int(duration * SR)
+    out = np.zeros(n, np.float32)
+    bar = 4 * 60.0 / bpm
+    b = 0
+    while b * bar < duration:
+        root, minor = prog[b % len(prog)]
+        r = _NOTE[root] - 9                                   # semitones from A3
+        chord = [r, r + (3 if minor else 4), r + 7]
+        i0 = int(b * bar * SR)
+        m = min(n - i0, int((bar + 0.4) * SR))                 # small overlap = legato pads
+        if m <= 0:
+            break
+        pad = sum(_tone(_hz(c) * d, m, 0.35, 0.4) for c in chord for d in (0.997, 1.003)) * 0.12
+        bass = _tone(_hz(r - 12), m, 0.12, 0.4, (1.0, 0.2)) * 0.25
+        out[i0:i0 + m] += (pad + bass).astype(np.float32)
+        if arp:                                               # gentle 8th-note arpeggio
+            step = 60.0 / bpm / 2
+            for k in range(8):
+                j0 = i0 + int(k * step * SR)
+                if j0 >= n:
+                    break
+                note = chord[k % 3] + 12
+                q = min(n - j0, int(step * 1.6 * SR))
+                out[j0:j0 + q] += (_tone(_hz(note), q, 0.06, step * 0.9, (1.0, 0.15)) * 0.10).astype(np.float32)
+        b += 1
+    out = np.convolve(out, np.ones(8) / 8, mode="same").astype(np.float32)   # soften highs
+    t = np.arange(n) / SR
+    out *= np.minimum(1.0, np.minimum(t / 1.0, (duration - t) / 1.0)).clip(0, 1)
+    out /= (np.max(np.abs(out)) + 1e-9)
+    return out, {"mood": mood, "tempo_bpm": bpm, "chords": [f"{c}{'m' if mi else ''}" for c, mi in prog]}
+
+
+def duck_curve(n: int, windows: list[tuple[float, float]], depth: float = 0.35, ramp: float = 0.15) -> np.ndarray:
+    """Gain curve that lowers the music to `depth` during dialogue windows."""
+    g = np.ones(n, np.float32)
+    t = np.arange(n) / SR
+    for a, b in windows:
+        inside = np.clip(np.minimum((t - (a - ramp)) / ramp, ((b + ramp) - t) / ramp), 0, 1)
+        g = np.minimum(g, 1 - (1 - depth) * inside)
+    return g
+
+
 def write_wav(path: Path, x: np.ndarray) -> None:
     x = np.clip(x, -1, 1)
     with wave.open(str(path), "wb") as w:
@@ -119,7 +186,7 @@ class AudioAgent(Agent):
     name = "audio"
     role = "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio"
     uses_llm = False
-    allowed_tools = frozenset({"synth_sfx", "tts_local", "write_wav", "ffmpeg_mux"})
+    allowed_tools = frozenset({"synth_sfx", "synth_music", "tts_local", "write_wav", "ffmpeg_mux"})
     max_attempts = 2
     timeout_s = 300
 
@@ -195,13 +262,26 @@ class AudioAgent(Agent):
                                  "duration_s": round(len(x) / SR, 3), "engine": "macOS say"})
             except Exception as e:  # noqa: BLE001
                 self.fallback(f"dialogue line {i} skipped: {e}")
+        music_meta = None
+        if spec.background_music:
+            try:
+                mus, info = self.tool("synth_music", spec.background_music.value, n / SR)
+                windows = [(d["start_time"], d["start_time"] + d["duration_s"]) for d in dialogue]
+                mus = mus[:n] * spec.music_volume * duck_curve(n, windows)
+                mix += mus
+                stem = out_dir / "music_stem.wav"
+                self.tool("write_wav", stem, mus)
+                music_meta = {**info, "volume": spec.music_volume, "ducked_windows": windows,
+                              "stem": str(stem), "license": LICENSE}
+            except Exception as e:  # noqa: BLE001
+                self.fallback(f"background music skipped: {e}")
         peak = float(np.max(np.abs(mix))) if n else 0.0
         if peak > 0.98:
             mix *= 0.98 / peak
         wav = out_dir / "audio.wav"
         self.tool("write_wav", wav, mix)
         meta = {"wav": str(wav), "sample_rate": SR, "duration_s": n / SR,
-                "events": events, "dialogue": dialogue, "license": LICENSE}
+                "events": events, "dialogue": dialogue, "music": music_meta, "license": LICENSE}
         (out_dir / "audio_events.json").write_text(json.dumps(meta, indent=2))
         self.metric("n_sound_events", len(events))
         return meta

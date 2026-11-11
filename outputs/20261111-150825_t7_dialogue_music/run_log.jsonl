@@ -1,0 +1,32 @@
+{"ts": 1794384505.567, "agent": "orchestrator", "event": "spec_loaded", "msg": "scenes/robot_kick_dialogue_music.json"}
+{"ts": 1794384507.267, "agent": "guardrail", "event": "check", "status": "ok", "stage": "scene_spec_text", "flagged": false, "categories": [], "method": "openai_moderation", "detail": "12 text(s); mild flags below 0.7 ignored (max 0.42)"}
+{"ts": 1794384507.267, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1794384507.269, "agent": "asset_generation", "event": "cache_hit", "msg": "robot -> /Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/raw.png"}
+{"ts": 1794384507.269, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 0.001, "fallbacks": [], "errors": []}
+{"ts": 1794384507.27, "agent": "reconstruction", "event": "start", "msg": "Turn generated object images into 3D meshes with TripoSR on Kaggle GPUs", "uses_llm": false, "allowed_tools": ["kaggle_check", "kaggle_run_job"]}
+{"ts": 1794384507.271, "agent": "reconstruction", "event": "cache_hit", "msg": "robot <- job 20261111-113029-9a1d18"}
+{"ts": 1794384507.271, "agent": "reconstruction", "event": "end", "status": "success", "duration_s": 0.002, "fallbacks": [], "errors": []}
+{"ts": 1794384507.272, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794384508.378, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 1.106}
+{"ts": 1794384508.378, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 1.106, "fallbacks": [], "errors": []}
+{"ts": 1794384508.379, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1794384508.383, "agent": "animation", "event": "adjustment", "msg": "a1: kick lengthened 0.40s -> 0.60s (min readable kick duration)"}
+{"ts": 1794384508.383, "agent": "animation", "event": "adjustment", "msg": "a2: start re-anchored from 2.40s to kick contact 2.50s"}
+{"ts": 1794384508.383, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.004, "fallbacks": [], "errors": []}
+{"ts": 1794384508.385, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_music", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1794384508.387, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1794384508.39, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.002}
+{"ts": 1794384509.376, "agent": "audio", "event": "tool_call", "tool": "tts_local", "ok": true, "duration_s": 0.986}
+{"ts": 1794384510.141, "agent": "audio", "event": "tool_call", "tool": "tts_local", "ok": true, "duration_s": 0.764}
+{"ts": 1794384510.229, "agent": "audio", "event": "tool_call", "tool": "synth_music", "ok": true, "duration_s": 0.086}
+{"ts": 1794384510.237, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.002}
+{"ts": 1794384510.239, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.001}
+{"ts": 1794384510.239, "agent": "audio", "event": "end", "status": "success", "duration_s": 1.854, "fallbacks": [], "errors": []}
+{"ts": 1794384510.247, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["measure_mesh", "run_blender"]}
+{"ts": 1794384648.998, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 138.751}
+{"ts": 1794384649.004, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 138.757, "fallbacks": [], "errors": []}
+{"ts": 1794384650.087, "agent": "audio", "event": "tool_call", "tool": "ffmpeg_mux", "ok": true, "duration_s": 1.079}
+{"ts": 1794384650.091, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1794384650.265, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.169}
+{"ts": 1794384650.708, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.08}
+{"ts": 1794384650.757, "agent": "verification", "event": "end", "status": "success", "duration_s": 0.666, "fallbacks": [], "errors": []}

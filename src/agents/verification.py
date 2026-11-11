@@ -361,9 +361,42 @@ class VerificationAgent(Agent):
                         f"error {err if err is None else round(err * 1000, 1)} ms (tol {tol * 1000:.0f} ms)",
                         anchored=anim is not None, planner_offset_s=ev.get("offset_from_plan_s")))
                 G["audio_sync"].append(_chk("detected_onsets", None, json.dumps([round(t, 3) for t in onsets])))
+                # background music: the known stem must be found in the decoded mix (least-squares
+                # gain ~1); speech is then measured on the mix with the stem removed
+                mus = audio.get("music")
+                stem = None
+                srm = 48000
+                if mus:
+                    from src.agents.audio import read_wav
+                    stem = read_wav(Path(mus["stem"]))
+                    m = min(len(x), len(stem))
+                    s_, x_ = stem[:m], x[:m]
+                    gain = float(np.dot(x_, s_) / (np.dot(s_, s_) + 1e-9))
+                    s_rms = float(np.sqrt(np.mean(s_ ** 2)))
+                    G["audio_sync"].append(_chk("music_bed_present", s_rms > 0.01 and 0.8 <= gain <= 1.2,
+                                                f"{mus['mood']} bed at {mus['tempo_bpm']} bpm: stem RMS {s_rms:.3f}; "
+                                                f"its gain in the decoded MP4 mix is {gain:.2f} (expected 1.0)"))
+                    x = x.copy()
+                    x[:m] = x[:m] - s_                      # residual: effects + speech
+                    if mus.get("ducked_windows"):
+                        from src.agents.audio import read_wav
+                        stem = read_wav(Path(mus["stem"]))
+                        ratios = []
+                        for a, b in mus["ducked_windows"]:
+                            dur = int((b - a) * srm)
+                            inside = stem[int(a * srm):int(b * srm)]
+                            before = stem[max(0, int(a * srm) - dur - int(0.3 * srm)):max(0, int(a * srm) - int(0.3 * srm))]
+                            if len(inside) and len(before):
+                                ri = float(np.sqrt(np.mean(inside ** 2)))
+                                rb = float(np.sqrt(np.mean(before ** 2))) + 1e-9
+                                ratios.append(ri / rb)
+                        ok = bool(ratios) and max(ratios) <= 0.6
+                        G["audio_sync"].append(_chk("music_ducked_under_dialogue", ok,
+                                                    "music level during speech vs just before: " +
+                                                    ", ".join(f"{r:.2f}" for r in ratios)))
                 # dialogue: speech energy must be present in each line's scheduled window
                 sr = 48000
-                env_floor = float(np.median(np.abs(x))) + 1e-4
+                env_floor = float(np.median(np.abs(x))) + 1e-4     # x has the music stem removed
                 for i, d in enumerate(audio.get("dialogue", [])):
                     a0 = int(d["start_time"] * sr)
                     a1 = int(min(len(x), (d["start_time"] + d["duration_s"]) * sr))

@@ -1,0 +1,4 @@
+{"ts": 1794384493.693, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1794384493.83, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.137}
+{"ts": 1794384494.222, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.077}
+{"ts": 1794384494.265, "agent": "verification", "event": "end", "status": "success", "duration_s": 0.573, "fallbacks": [], "errors": []}

@@ -14,7 +14,7 @@ from pathlib import Path
 from config import settings
 from src.agents.animation import AnimationAgent
 from src.agents.asset_generation import AssetGenerationAgent, openai_image
-from src.agents.audio import AudioAgent, mux, synth, tts_say, write_wav
+from src.agents.audio import AudioAgent, mux, synth, synth_music, tts_say, write_wav
 from src.agents.reconstruction import ReconstructionAgent
 from src.agents.scene_builder import SceneBuilderAgent, mesh_dims, run_blender
 from src.agents.scene_planner import ScenePlannerAgent, openai_structured
@@ -160,7 +160,8 @@ class Orchestrator:
         tl = res.output
 
         # 6. audio -------------------------------------------------------------
-        au = AudioAgent(lg, {"synth_sfx": synth, "tts_local": tts_say, "write_wav": write_wav,
+        au = AudioAgent(lg, {"synth_sfx": synth, "synth_music": synth_music, "tts_local": tts_say,
+                             "write_wav": write_wav,
                              "ffmpeg_mux": mux})
         res = au.execute({"spec": spec, "timeline": tl, "out_dir": out})
         record(res)

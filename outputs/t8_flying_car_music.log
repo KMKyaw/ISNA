@@ -1,0 +1,87 @@
+[orchestrator] spec_loaded {"msg": "scenes/flying_car_music.json"}
+[guardrail] check {"status": "ok"}
+[asset_generation] start {"msg": "Generate isolated 2D reference images for objects that need 3D reconstruction"}
+[asset_generation] cache_hit {"msg": "barnhouse -> /Users/kaungmyatkyaw/ISNA/assets/images/barnhouse_54e6d5af5c40ac6c/raw.png"}
+[asset_generation] cache_hit {"msg": "car -> /Users/kaungmyatkyaw/ISNA/assets/images/car_cca13bfe1b3951ef/raw.png"}
+[asset_generation] end {"status": "success"}
+[reconstruction] start {"msg": "Turn generated object images into 3D meshes with TripoSR on Kaggle GPUs"}
+[reconstruction] cache_hit {"msg": "barnhouse <- job 20261111-124237-2cf168"}
+[reconstruction] cache_hit {"msg": "car <- job 20261111-124237-2cf168"}
+[reconstruction] end {"status": "success"}
+[scene_builder] start {"msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender"}
+[scene_builder] tool_call {"tool": "measure_mesh"}
+[scene_builder] tool_call {"tool": "measure_mesh"}
+[scene_builder] end {"status": "success"}
+[animation] start {"msg": "Convert supported actions into keyframe timelines and timed interaction events"}
+[animation] end {"status": "success"}
+[audio] start {"msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio"}
+[audio] tool_call {"tool": "synth_sfx"}
+[audio] tool_call {"tool": "synth_sfx"}
+[audio] tool_call {"tool": "synth_music"}
+[audio] tool_call {"tool": "write_wav"}
+[audio] tool_call {"tool": "write_wav"}
+[audio] end {"status": "success"}
+[scene_builder_render] start {"msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender"}
+[scene_builder_render] tool_call {"tool": "run_blender"}
+[scene_builder_render] end {"status": "success"}
+[audio] tool_call {"tool": "ffmpeg_mux"}
+[verification] start {"msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification"}
+[verification] tool_call {"tool": "ffprobe"}
+[verification] tool_call {"tool": "decode_audio"}
+[verification] end {"status": "success"}
+{
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-151051_t8_flying_car_music",
+  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-151051_t8_flying_car_music/final.mp4",
+  "verification": {
+    "pipeline": {
+      "passed": 6,
+      "total": 6,
+      "status": "pass"
+    },
+    "spec": {
+      "passed": 1,
+      "total": 1,
+      "status": "pass"
+    },
+    "assets": {
+      "passed": 4,
+      "total": 4,
+      "status": "pass"
+    },
+    "scene": {
+      "passed": 8,
+      "total": 8,
+      "status": "pass"
+    },
+    "spatial": {
+      "passed": 2,
+      "total": 2,
+      "status": "pass"
+    },
+    "temporal": {
+      "passed": 7,
+      "total": 7,
+      "status": "pass"
+    },
+    "audio_sync": {
+      "passed": 1,
+      "total": 1,
+      "status": "pass"
+    },
+    "video": {
+      "passed": 7,
+      "total": 7,
+      "status": "pass"
+    },
+    "semantic": {
+      "passed": 0,
+      "total": 0,
+      "status": "n/a"
+    }
+  },
+  "fallbacks": [
+    "barnhouse: L2_cached_reconstruction",
+    "car: L2_cached_reconstruction"
+  ],
+  "aborted": null
+}

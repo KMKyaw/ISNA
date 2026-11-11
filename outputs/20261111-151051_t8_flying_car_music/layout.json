@@ -1,0 +1,35 @@
+{
+  "barnhouse": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      6.0,
+      5.848437976142036,
+      5.19858882605321
+    ],
+    "notes": [
+      "layout root"
+    ],
+    "support": null
+  },
+  "car": {
+    "position": [
+      6.789398129826656,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      3.2603935640466437,
+      4.0,
+      2.5412485574813433
+    ],
+    "notes": [
+      "right_of barnhouse (gap 2.00)",
+      "moved to orbit radius 6.79 m around barnhouse (clears its footprint)"
+    ],
+    "support": null
+  }
+}

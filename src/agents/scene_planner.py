@@ -19,7 +19,7 @@ from typing import Optional
 from pydantic import BaseModel, Field, ValidationError
 
 from config import settings
-from src.schemas.scene import (ActionType, AssetType, CameraPreset, LightingPreset,
+from src.schemas.scene import (ActionType, AssetType, CameraPreset, LightingPreset, MusicMood,
                                PrimitiveShape, RelationType, SceneSpec, SoundType)
 from src.utils.agent_base import Agent
 from src.utils.openai_client import EST_COST, pick_model, with_retries
@@ -85,6 +85,9 @@ class PlannerOutput(BaseModel):
     dialogue: list[LDialogue]
     camera_preset: CameraPreset
     lighting: LightingPreset
+    background_music: Optional[MusicMood] = Field(
+        description="mood of a soft background music bed when the prompt suggests a story, play or "
+                    "drama; null for plain static scenes")
     acceptance_criteria: list[str] = Field(description="checkable statements the final video must satisfy")
 
 
@@ -119,6 +122,7 @@ Rules:
 - Give at least one relationship that places the objects relative to each other.
 - Static scenes have no actions and may have no audio events.
 - Dialogue only if the prompt implies speech.
+- background_music: calm, playful, upbeat or dramatic when it fits the story; null otherwise.
 - Never output code; only fill the schema.
 """
 
@@ -141,6 +145,7 @@ def to_scene_spec(p: PlannerOutput, prompt: str) -> SceneSpec:
         "dialogue": [d.model_dump() for d in p.dialogue],
         "camera": {"preset": p.camera_preset},
         "environment": {"lighting": p.lighting},
+        "background_music": p.background_music,
         "acceptance_criteria": p.acceptance_criteria,
     }
     return SceneSpec.model_validate(data)

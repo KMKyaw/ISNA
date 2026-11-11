@@ -236,3 +236,25 @@ def test_flagged_prompt_stops_before_planner(monkeypatch, tmp_path):
     s = orch.Orchestrator(allow_billable=True).run(prompt="x", run_name="t")
     assert s["aborted"].startswith("blocked by content guardrail at input_prompt")
     assert s["safety_checks"][0]["flagged"] and s["final_mp4"] is None
+
+
+# ---------------------------------------------------------------- background music
+from src.agents.audio import duck_curve, synth_music
+
+
+@pytest.mark.parametrize("mood", ["calm", "playful", "upbeat", "dramatic"])
+def test_music_bed_has_no_sharp_onsets_and_keeps_impact_detectable(mood):
+    mus, info = synth_music(mood, 6.0)
+    assert info["mood"] == mood and len(mus) == 6 * SR
+    bed = mus * 0.22
+    assert detect_onsets(bed) == [], f"{mood}: music alone produced onsets"
+    x = bed.copy()
+    s = synth("impact", np.random.default_rng(3))
+    i = int(2.5 * SR); x[i:i + len(s)] += s[: len(x) - i]
+    on = detect_onsets(x)
+    assert any(abs(t - 2.5) < 0.01 for t in on), on
+
+
+def test_duck_curve_lowers_music_during_speech():
+    g = duck_curve(4 * SR, [(1.0, 2.0)])
+    assert abs(g[int(1.5 * SR)] - 0.35) < 1e-6 and g[int(3.5 * SR)] == 1.0 and g[int(0.2 * SR)] == 1.0

@@ -1,0 +1,10 @@
+{"ts": 1794384483.126, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1794384483.264, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.137}
+{"ts": 1794384483.678, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.078}
+{"ts": 1794384483.743, "agent": "verification", "event": "error", "error": "attempt 1: NameError: name 'srm' is not defined"}
+{"ts": 1794384483.745, "agent": "verification", "event": "traceback", "tb": "Traceback (most recent call last):\n  File \"/Users/kaungmyatkyaw/ISNA/src/utils/agent_base.py\", line 129, in execute\n    output = self.run(payload)\n  File \"/Users/kaungmyatkyaw/ISNA/src/agents/verification.py\", line 385, in run\n    dur = int((b - a) * srm)\n                        ^^^\nNameError: name 'srm' is not defined. Did you mean: 'sm'?\n"}
+{"ts": 1794384483.745, "agent": "verification", "event": "end", "status": "failed", "duration_s": 0.618, "fallbacks": [], "errors": ["attempt 1: NameError: name 'srm' is not defined"]}
+{"ts": 1794384492.371, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1794384492.51, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.138}
+{"ts": 1794384492.925, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.078}
+{"ts": 1794384492.993, "agent": "verification", "event": "end", "status": "success", "duration_s": 0.622, "fallbacks": [], "errors": []}

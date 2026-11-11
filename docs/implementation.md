@@ -142,6 +142,12 @@ Causal consistency rules (logged as `timeline_adjustments`):
   - Physical contacts the planner forgot get *derived* sounds.
   - A bug where a continuous sound "stole" a contact anchor was found in Test 1 and fixed: contact sounds are processed first, and types must be compatible.
 - **Synthesis:** numpy (impact = pitch-dropping sine + noise click; bounce, thud, whoosh, footstep, roll rumble, and an engine hum that revs up over, and lasts for, its linked action). 48 kHz mono, licence: generated in this project. Dialogue uses the local macOS `say` TTS (no network, no cost). It was verified in run `t6_dialogue`: speech energy is present in the final MP4 at both scheduled times (“Watch this kick!” at 0.30 s, “Goal!” at 3.60 s), via the `dialogue_N:speech_present` checks.
+- **Background music** (optional in the proposal):
+  - `background_music` is one of calm, playful, upbeat or dramatic. The planner sets it when the prompt suggests a story, play or drama; a spec can also set it directly.
+  - `synth_music` builds a soft bed per mood: chord pads, bass and, for playful and upbeat, a gentle arpeggio, at 72–120 bpm.
+  - Every note has an attack of at least 60 ms. A unit test confirms the bed alone produces no onsets, and that an impact on top of it is still detected within 10 ms, for all four moods.
+  - The music is ducked to 35 % under dialogue (0.15 s ramps) and written as a separate stem.
+  - Verification projects the decoded MP4 audio onto the stem. Least-squares gain must be 0.8–1.2 (measured 0.97 and 0.99). Speech is then checked on the mix with the stem removed, and the stem's level during speech must be at most 60 % of its level just before (measured 0.31).
 - The WAV length is exactly `n_frames / fps`; FFmpeg muxes with `-t duration`.
 
 ## 10. Verification (`src/agents/verification.py`)

@@ -84,6 +84,13 @@ Run `20261111-144754_t6_dialogue`. All groups pass. The impact sound is at the k
 contact (0.0 ms error). Speech is present in the decoded MP4 audio at 0.30 s for 0.93 s
 (RMS 0.081, against 0.000 before the line) and at 3.60 s for 0.43 s (RMS 0.072). TTS: macOS `say`.
 
+### T7 and T8: background music (cached assets)
+
+| Run | Music | Result |
+|---|---|---|
+| `20261111-150825_t7_dialogue_music` | playful, 104 bpm, under the T6 dialogue | all groups pass; stem gain in mix 0.97; music under speech at 0.31 of its prior level; both lines detected; impact 0.0 ms |
+| `20261111-151051_t8_flying_car_music` | upbeat, 120 bpm, with the engine and whoosh | all groups pass; stem gain in mix 0.99 |
+
 ## 3. Semantic judgement (vision LLM, frames only)
 
 The judge (`gpt-5-mini`) sees 5–8 frames, including frames at interaction events, plus the

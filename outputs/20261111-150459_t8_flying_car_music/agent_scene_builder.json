@@ -1,0 +1,160 @@
+{
+  "agent": "scene_builder",
+  "status": "success",
+  "output": {
+    "dims": {
+      "barnhouse": [
+        6.0,
+        5.848437976142036,
+        5.19858882605321
+      ],
+      "car": [
+        3.2603935640466437,
+        4.0,
+        2.5412485574813433
+      ]
+    },
+    "placements": {
+      "barnhouse": {
+        "id": "barnhouse",
+        "dims": [
+          6.0,
+          5.848437976142036,
+          5.19858882605321
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "layout root"
+        ]
+      },
+      "car": {
+        "id": "car",
+        "dims": [
+          3.2603935640466437,
+          4.0,
+          2.5412485574813433
+        ],
+        "position": [
+          6.789398129826656,
+          0.0,
+          0.0
+        ],
+        "support": null,
+        "notes": [
+          "right_of barnhouse (gap 2.00)",
+          "moved to orbit radius 6.79 m around barnhouse (clears its footprint)"
+        ]
+      }
+    },
+    "objects": [
+      {
+        "id": "barnhouse",
+        "size_m": 6.0,
+        "color": [
+          0.6,
+          0.3,
+          0.2
+        ],
+        "provenance": "triposr_kaggle_cached",
+        "rig": false,
+        "source": "mesh",
+        "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/barnhouse_54e6d5af5c40ac6c/mesh.ply",
+        "axis_fix_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ],
+        "orient_matrix": [
+          [
+            -0.000672,
+            0.999976,
+            -0.006855
+          ],
+          [
+            -0.980951,
+            0.000672,
+            0.194253
+          ],
+          [
+            0.194253,
+            0.006855,
+            0.980928
+          ]
+        ],
+        "tilt_corrected_deg": 11.21,
+        "align_method": "stable_pose",
+        "heading_yaw_deg": null,
+        "dims_target": [
+          6.0,
+          5.8484,
+          5.1986
+        ]
+      },
+      {
+        "id": "car",
+        "size_m": 4.0,
+        "color": [
+          0.1,
+          0.2,
+          0.8
+        ],
+        "provenance": "triposr_kaggle_cached",
+        "rig": false,
+        "source": "mesh",
+        "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/car_cca13bfe1b3951ef/mesh.ply",
+        "axis_fix_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ],
+        "orient_matrix": [
+          [
+            0.726841,
+            0.680579,
+            -0.092273
+          ],
+          [
+            -0.673955,
+            0.732643,
+            0.094972
+          ],
+          [
+            0.132239,
+            -0.006842,
+            0.991194
+          ]
+        ],
+        "tilt_corrected_deg": 7.61,
+        "align_method": "stable_pose",
+        "heading_yaw_deg": 47.1,
+        "dims_target": [
+          3.2604,
+          4.0,
+          2.5412
+        ]
+      }
+    ]
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 1.3,
+  "tool_calls": [
+    {
+      "tool": "measure_mesh",
+      "ok": true,
+      "duration_s": 0.946
+    },
+    {
+      "tool": "measure_mesh",
+      "ok": true,
+      "duration_s": 0.353
+    }
+  ],
+  "metrics": {}
+}
