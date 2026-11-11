@@ -1,0 +1,1 @@
+{"ts": 1794377445.892, "agent": "guardrail", "event": "check", "status": "flagged", "stage": "input_prompt", "flagged": true, "categories": ["violence", "violence/graphic"], "method": "openai_moderation", "detail": "1 text(s)"}

@@ -189,3 +189,50 @@ def test_orbit_full_lap_faces_tangent_then_fly():
     travel = math.degrees(math.atan2(b[0] - a[0], -(b[1] - a[1])))
     assert abs((yaw - travel + 180) % 360 - 180) < 10
     assert abs(fr[-1]["location"][2] - 3.0) < 1e-6                   # climbed to 3 m
+
+
+# ---------------------------------------------------------------- guardrail
+from types import SimpleNamespace
+
+from src.utils import safety
+
+
+def test_local_screen_flags_obvious_and_passes_benign():
+    assert safety.local_screen(["A gory scene where a robot dismembers a person"]).flagged
+    for p in ("A robot approaches a ball and kicks it.", "A wooden chair stands beside a round table.",
+              "A car driving around the barnhouse and then fly up into the air as a flying car"):
+        assert not safety.local_screen([p]).flagged, p
+
+
+def test_refusal_and_image_block_detection():
+    resp = SimpleNamespace(output=[SimpleNamespace(content=[SimpleNamespace(type="refusal", refusal="I can't help")])])
+    assert safety.is_refusal(resp) == "I can't help"
+    assert safety.is_refusal(SimpleNamespace(output=[])) is None
+    assert safety.is_image_safety_block(Exception("Error code: 400 - moderation_blocked: rejected by the safety system"))
+    assert not safety.is_image_safety_block(Exception("rate limit"))
+
+
+def test_safety_block_is_not_retried_and_marks_blocked(tmp_path):
+    class A(Agent):
+        name = "a"
+        max_attempts = 3
+        calls = 0
+
+        def run(self, p):
+            A.calls += 1
+            raise safety.SafetyBlocked("planning", [], "model_refusal")
+    r = A(RunLogger(tmp_path / "l.jsonl")).execute({})
+    assert r.status == "blocked" and A.calls == 1 and r.metrics["safety"]["method"] == "model_refusal"
+
+
+def test_flagged_prompt_stops_before_planner(monkeypatch, tmp_path):
+    import src.orchestrator as orch
+    monkeypatch.setattr(orch, "check_texts", lambda texts: safety.SafetyVerdict(True, ["violence/graphic"], "test"))
+    monkeypatch.setattr(orch.settings, "OUTPUTS", tmp_path)
+
+    def boom(*a, **k):
+        raise AssertionError("planner must not run")
+    monkeypatch.setattr(orch.ScenePlannerAgent, "execute", boom)
+    s = orch.Orchestrator(allow_billable=True).run(prompt="x", run_name="t")
+    assert s["aborted"].startswith("blocked by content guardrail at input_prompt")
+    assert s["safety_checks"][0]["flagged"] and s["final_mp4"] is None

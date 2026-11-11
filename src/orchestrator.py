@@ -23,6 +23,7 @@ from src.cloud.kaggle_runner import KaggleRunner
 from src.schemas.scene import SceneSpec
 from src.utils.agent_base import RunLogger
 from src.utils.openai_client import BillingGate
+from src.utils.safety import check_texts, spec_texts
 
 
 class Orchestrator:
@@ -53,6 +54,26 @@ class Orchestrator:
             timings[res.agent] = res.duration_s
             (out / f"agent_{res.agent}.json").write_text(json.dumps(res.to_dict(), indent=2, default=str))
 
+        safety: list[dict] = []
+
+        def gate(stage: str, texts: list[str]) -> str | None:
+            v = check_texts(texts)
+            rec = {"stage": stage, **v.to_dict()}
+            safety.append(rec)
+            lg.log("guardrail", "check", status="flagged" if v.flagged else "ok", **rec)
+            return None if not v.flagged else (
+                f"blocked by content guardrail at {stage} ({v.method}: {', '.join(v.categories)})")
+
+        def finish(spec_, aborted_):
+            return self._finish(out, prompt or (spec_.prompt if spec_ else None), spec_, status,
+                                timings, t_start, aborted=aborted_, safety=safety)
+
+        # 0. input guardrail ------------------------------------------------------
+        if prompt:
+            blocked = gate("input_prompt", [prompt])
+            if blocked:
+                return finish(None, blocked)
+
         # 1. planning --------------------------------------------------------
         if spec_path:
             spec = SceneSpec.model_validate_json(Path(spec_path).read_text())
@@ -64,16 +85,27 @@ class Orchestrator:
                                              "billing_charge": self.gate.charge})
             res = planner.execute({"prompt": prompt})
             record(res)
+            if res.status == "blocked":
+                safety.append({"stage": "planning", **res.metrics.get("safety", {})})
+                return finish(None, "blocked: the planner model refused the prompt")
             if res.status == "failed":
-                return self._finish(out, prompt, None, status, timings, t_start, aborted="planning failed")
+                return finish(None, "planning failed")
             spec = res.output
         (out / "scene_spec.json").write_text(spec.model_dump_json(indent=2))
+
+        # 1b. output guardrail on every planner-written (or loaded) text field ----
+        blocked = gate("scene_spec_text", spec_texts(spec))
+        if blocked:
+            return finish(spec, blocked)
 
         # 2. asset images ------------------------------------------------------
         ag = AssetGenerationAgent(lg, {"openai_image": openai_image, "billing_charge": self.gate.charge})
         res = ag.execute({"spec": spec, "allow_api": self.allow_billable,
                           "max_new_images": self.gate.max_images})
         record(res)
+        if res.status == "blocked":
+            safety.append({"stage": "image_generation", **res.metrics.get("safety", {})})
+            return finish(spec, "blocked by OpenAI image safety system; no fallback geometry substituted")
         images = res.output or {}
 
         # 3. reconstruction ----------------------------------------------------
@@ -113,7 +145,7 @@ class Orchestrator:
         res = sb.execute({"stage": "layout", "spec": spec, "assets": assets})
         record(res)
         if res.status == "failed":
-            return self._finish(out, prompt, spec, status, timings, t_start, aborted="layout failed")
+            return finish(spec, "layout failed")
         lay = res.output
         (out / "layout.json").write_text(json.dumps(
             {k: {"position": v.position, "dims": v.dims, "notes": v.notes, "support": v.support}
@@ -124,7 +156,7 @@ class Orchestrator:
         res = an.execute({"spec": spec, "placements": lay["placements"], "dims": lay["dims"]})
         record(res)
         if res.status == "failed":
-            return self._finish(out, prompt, spec, status, timings, t_start, aborted="animation failed")
+            return finish(spec, "animation failed")
         tl = res.output
 
         # 6. audio -------------------------------------------------------------
@@ -164,11 +196,12 @@ class Orchestrator:
         verification = res.output
         return self._finish(out, prompt or spec.prompt, spec, status, timings, t_start,
                             verification=verification, assets=assets, mp4=mp4,
-                            fallback_levels=fallback_levels, breport=breport, audio=audio, timeline=tl)
+                            fallback_levels=fallback_levels, breport=breport, audio=audio, timeline=tl,
+                            safety=safety)
 
     def _finish(self, out: Path, prompt, spec, status, timings, t_start, aborted=None,
                 verification=None, assets=None, mp4=None, fallback_levels=None, breport=None,
-                audio=None, timeline=None) -> dict:
+                audio=None, timeline=None, safety=None) -> dict:
         llm_agents = {"scene_planner": True, "asset_generation": False, "reconstruction": False,
                       "scene_builder": False, "scene_builder_render": False, "animation": False,
                       "audio": False, "verification": bool(verification and any(
@@ -178,6 +211,7 @@ class Orchestrator:
         ledger = settings.OUTPUTS / "billing_ledger.json"
         summary = {
             "prompt": prompt, "output_dir": str(out), "aborted": aborted,
+            "safety_checks": safety or [],
             "scene_id": spec.scene_id if spec else None,
             "total_seconds": round(time.time() - t_start, 1),
             "agents": status, "timings_s": timings,

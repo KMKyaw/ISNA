@@ -23,6 +23,7 @@ from src.schemas.scene import (ActionType, AssetType, CameraPreset, LightingPres
                                PrimitiveShape, RelationType, SceneSpec, SoundType)
 from src.utils.agent_base import Agent
 from src.utils.openai_client import EST_COST, pick_model, with_retries
+from src.utils.safety import SafetyBlocked, is_refusal
 
 # ---------------------------------------------------------------- LLM-facing schema
 # Strict structured outputs: every field required, optional values are nullable.
@@ -168,6 +169,10 @@ class ScenePlannerAgent(Agent):
             if u:
                 usage_total["input_tokens"] += u.input_tokens
                 usage_total["output_tokens"] += u.output_tokens
+            refusal = is_refusal(resp)
+            if refusal:
+                self.logger.log(self.name, "refusal", msg=refusal[:300])
+                raise SafetyBlocked("planning", [], "model_refusal")
             parsed = resp.output_parsed
             raw = parsed.model_dump(mode="json") if parsed else None
             self.logger.log(self.name, "llm_output", attempt=attempt, raw=raw)

@@ -150,7 +150,35 @@ Causal consistency rules (logged as `timeline_adjustments`):
 - **Audio-sync** decodes the AAC track back out of the final MP4 and detects onsets: a first-difference (high-pass) RMS envelope at 2 ms hop, with an adaptive threshold of 5× the preceding 60 ms background, so an impact on top of a rolling rumble is still found. The measured onsets are compared with animation event times, with a tolerance of 1 frame + 10 ms (≈ 52 ms).
 - The **semantic** group optionally sends evenly spaced frames, plus frames at interaction events, to `gpt-5-mini` with the planner's acceptance criteria. It returns satisfied / not_satisfied / not_visually_verifiable per criterion, and is reported as a model judgement.
 
-## 11. Development log of defects caught by our own checks
+## 11. Content guardrail (`src/utils/safety.py`)
+
+OpenAI's models and image API apply their own safety systems. This gate covers the paths
+those systems don't, and makes a block stop the run cleanly:
+
+| Gate | When | How |
+|---|---|---|
+| Input | before planning, i.e. before any billable call | OpenAI Moderation API (`omni-moderation-latest`, free) on the prompt |
+| Output | after planning, and after loading a saved `--spec` | moderation on every free-text field: prompt, description, object descriptions, dialogue (which otherwise goes to the local TTS), acceptance criteria |
+| Planner refusal | when the planner model refuses | detected in the Responses output; the run stops (no schema-repair retries) |
+| Image safety | when the image API blocks a request | the request uses `moderation="auto"`; a `moderation_blocked` error stops the run, and no primitive is substituted |
+| Fallback | moderation API unavailable (no key, network) | a narrow local keyword screen (graphic violence, sexual content, minors, self-harm, hate, weapon-making) |
+
+A blocked agent gets status `blocked`. It is never retried, and no fallback geometry is
+used. The run summary and the evaluation report list each check: stage, method,
+categories. The flagged text itself is not repeated in logs beyond the run's own prompt field.
+
+Measured on 2026-11-11 (`docs/evidence/guardrail/`):
+- All 5 project prompts passed moderation, with no false positives.
+- A graphic-violence prompt and a self-harm prompt were flagged (`violence/graphic`; `self-harm`).
+- The graphic-violence prompt run from the CLI with `--allow-billable` stopped in 1.3 s with the cost ledger unchanged.
+- A saved spec whose dialogue described self-harm was blocked at `scene_spec_text`.
+- Offline, the local screen flagged a graphic prompt and passed a benign one.
+
+Limits: this is a small guardrail, not a complete content-safety system. Moderation is a
+classifier with its own error rates. The local screen is a short keyword list. Rendered
+frames are not moderated.
+
+## 12. Development log of defects caught by our own checks
 
 | # | Defect | Caught by | Fix |
 |---|---|---|---|

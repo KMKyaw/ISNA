@@ -25,6 +25,7 @@ from config import settings
 from src.schemas.scene import AssetType, SceneSpec
 from src.utils.agent_base import Agent
 from src.utils.openai_client import EST_COST, pick_model, with_retries
+from src.utils.safety import SafetyBlocked, is_image_safety_block
 
 INDEX = settings.IMAGES_DIR / "index.json"
 VEHICLES = {"car", "truck", "vehicle", "bus", "van", "train", "boat", "plane", "airplane",
@@ -58,14 +59,15 @@ def _save_index(idx: dict) -> None:
 
 def openai_image(model: str, prompt: str, size: str, quality: str) -> tuple[bytes, dict]:
     from src.utils.openai_client import client
-    base = dict(model=model, prompt=prompt, size=size, quality=quality, n=1)
+    base = dict(model=model, prompt=prompt, size=size, quality=quality, n=1,
+                moderation="auto")   # OpenAI's stricter image-moderation level
     info = {"transparent_requested": True}
     try:
         r = with_retries(lambda: client().images.generate(**base, background="transparent",
                                                           output_format="png"))
     except Exception as e:  # noqa: BLE001 - model may not support transparency
         from openai import BadRequestError
-        if not isinstance(e, BadRequestError):
+        if not isinstance(e, BadRequestError) or is_image_safety_block(e):
             raise
         info["transparent_error"] = str(e)[:300]
         info["transparent_requested"] = False
@@ -163,6 +165,9 @@ class AssetGenerationAgent(Agent):
                 t0 = time.time()
                 data, info = self.tool("openai_image", model, prompt, size, quality)
             except Exception as e:  # noqa: BLE001
+                if is_image_safety_block(e):
+                    # stop the run: never substitute a primitive for blocked content
+                    raise SafetyBlocked("image_generation", [o.id], "openai_image_safety") from e
                 self.fallback(f"{o.id}: image generation failed ({type(e).__name__}: {e})")
                 continue
             d = settings.IMAGES_DIR / f"{o.id}_{k}"

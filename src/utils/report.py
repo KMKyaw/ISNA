@@ -15,6 +15,11 @@ def write_markdown_report(s: dict, path: Path) -> None:
          ]
     if s.get("aborted"):
         L.append(f"- **ABORTED:** {s['aborted']}")
+    if s.get("safety_checks"):
+        L += ["", "## Content guardrail", "", "| Stage | Method | Result | Categories |", "|---|---|---|---|"]
+        for c in s["safety_checks"]:
+            L.append(f"| {c.get('stage')} | {c.get('method')} | {'BLOCKED' if c.get('flagged', True) else 'ok'} | "
+                     f"{', '.join(c.get('categories') or []) or '-'} |")
     L += ["", "## Agents", "", "| Agent | LLM? | Status | Time (s) | Fallbacks / errors |", "|---|---|---|---|---|"]
     for k, v in s.get("agents", {}).items():
         fb = "; ".join(v.get("fallbacks", []) + v.get("errors", []))[:200]

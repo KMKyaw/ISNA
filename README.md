@@ -65,6 +65,14 @@ Each run writes `outputs/<timestamp>_<name>/` containing `scene_spec.json`, `ass
 - Images are cached by `(model, quality, size, prompt)`. Meshes are cached by input-image SHA-256, so unchanged inputs never trigger a new Kaggle job.
 - Kaggle: one batched job per run, at most 2 submissions, a 1-hour timeout, and a GPU-quota check before submitting.
 
+## Content guardrail
+
+- The prompt is moderated before planning, and every planner-written text field after planning. This uses OpenAI's free moderation endpoint, with a small local keyword screen if the endpoint is unavailable.
+- A planner refusal or an image-safety block stops the run, with no retry and no primitive fallback.
+- Blocked runs still write `run_summary.json` and `evaluation_report.md`, listing the stage and categories.
+
+See `docs/implementation.md` §11.
+
 ## Honesty conventions
 
 - `assets.json` and the evaluation report state each object's provenance: `triposr_kaggle` (new reconstruction), `triposr_kaggle_cached` (earlier reconstruction of the identical image), `existing_library_mesh`, or `procedural_primitive`.

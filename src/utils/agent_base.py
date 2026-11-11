@@ -18,6 +18,8 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Any, Callable
 
+from src.utils.safety import SafetyBlocked
+
 
 class ToolPermissionError(RuntimeError):
     pass
@@ -45,7 +47,7 @@ class RunLogger:
 @dataclass
 class AgentResult:
     agent: str
-    status: str                      # success | degraded | failed | skipped
+    status: str                      # success | degraded | failed | blocked | skipped
     output: Any = None
     errors: list[str] = field(default_factory=list)
     fallbacks: list[str] = field(default_factory=list)
@@ -131,11 +133,19 @@ class Agent:
                 last_exc = e
                 self.error(f"permission: {e}")
                 break  # never retry permission violations
+            except SafetyBlocked as e:
+                last_exc = e
+                self.error(f"safety: {e}")
+                break  # never retry or fall back around a safety block
             except Exception as e:  # noqa: BLE001
                 last_exc = e
                 self.error(f"attempt {attempt}: {type(e).__name__}: {e}")
                 self.logger.log(self.name, "traceback", tb=traceback.format_exc()[-2000:])
-        if last_exc is not None:
+        if isinstance(last_exc, SafetyBlocked):
+            status = "blocked"
+            self._metrics["safety"] = {"stage": last_exc.stage, "categories": last_exc.categories,
+                                       "method": last_exc.method}
+        elif last_exc is not None:
             status = "failed"
         elif self._fallbacks:
             status = "degraded"

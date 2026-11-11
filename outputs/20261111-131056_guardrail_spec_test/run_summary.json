@@ -1,0 +1,40 @@
+{
+  "prompt": "A red ball rolls toward a blue cube.",
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-131056_guardrail_spec_test",
+  "aborted": "blocked by content guardrail at scene_spec_text (openai_moderation: self-harm, self-harm/intent, violence)",
+  "safety_checks": [
+    {
+      "stage": "scene_spec_text",
+      "flagged": true,
+      "categories": [
+        "self-harm",
+        "self-harm/intent",
+        "violence"
+      ],
+      "method": "openai_moderation",
+      "detail": "5 text(s)"
+    }
+  ],
+  "scene_id": "guardrail_spec_test",
+  "total_seconds": 1.0,
+  "agents": {
+    "scene_planner": {
+      "status": "skipped",
+      "fallbacks": [
+        "spec loaded from scenes/guardrail_spec_test.json"
+      ],
+      "errors": [],
+      "duration_s": 0,
+      "uses_llm": true
+    }
+  },
+  "timings_s": {},
+  "fallback_levels": [],
+  "assets": null,
+  "final_mp4": null,
+  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-131056_guardrail_spec_test/guardrail_spec_test.blend",
+  "verification": null,
+  "timeline_adjustments": [],
+  "billing_ledger_est_total_usd": 0.74,
+  "blender_render_seconds": null
+}

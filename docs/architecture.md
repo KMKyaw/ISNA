@@ -13,7 +13,7 @@ responsibilities. They map onto the code like this:
 | **Specification** | `src/schemas/scene.py`: one validated `SceneSpec` (objects, relations, actions, sounds, dialogue, camera, acceptance criteria) is the single source of truth. Closed vocabularies, cross-reference checks, no executable content. |
 | **Harness** | `src/utils/agent_base.py`: every agent has a role, typed input/output, an explicit tool allow-list (`self.tool()` raises `ToolPermissionError` otherwise), attempt and timeout limits, and JSONL logging. External systems (OpenAI, Kaggle CLI, Blender, FFmpeg) are reached only through registered tools. |
 | **Verification** | `src/agents/verification.py`: nine separate check groups (pipeline, spec, assets, scene, spatial, temporal, audio-sync, video, semantic). Checks run against *measured* data (Blender ground-truth report, decoded MP4 audio), not against the plan. |
-| **Control** | `src/orchestrator.py` and `src/utils/openai_client.py`: billable calls need an explicit `--allow-billable` and pass a persisted budget ledger with an image cap. Kaggle submissions are capped at 2 per job, with job timeouts and bounded retries. A fallback ladder records every substitution. |
+| **Control** | `src/orchestrator.py` and `src/utils/openai_client.py`: billable calls need an explicit `--allow-billable` and pass a persisted budget ledger with an image cap. Kaggle submissions are capped at 2 per job, with job timeouts and bounded retries. A fallback ladder records every substitution. A content guardrail (`src/utils/safety.py`) moderates the prompt and the planned scene text, and stops on refusals or image-safety blocks. |
 
 ## 2. Data flow
 

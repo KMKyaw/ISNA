@@ -1,0 +1,2 @@
+{"ts": 1794377456.675, "agent": "orchestrator", "event": "spec_loaded", "msg": "scenes/guardrail_spec_test.json"}
+{"ts": 1794377457.628, "agent": "guardrail", "event": "check", "status": "flagged", "stage": "scene_spec_text", "flagged": true, "categories": ["self-harm", "self-harm/intent", "violence"], "method": "openai_moderation", "detail": "5 text(s)"}
