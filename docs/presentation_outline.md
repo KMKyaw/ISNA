@@ -69,5 +69,6 @@ Figures referenced are in `docs/evidence/`. Each number here comes from
 | §3 Specification · harnessing · verification · control | 7 Architecture |
 | Figure 1 pipeline stages | 8–9 Workflow diagrams |
 | §5 Structured intermediate specification | 10 Scene planning |
-| §5 Verification levels 1–5 | 16 Verification levels |
+| §5 Scope (d), reference [5]: rigging with an existing model | 14 Learned rigging (UniRig) |
+| §5 Verification levels 1–5 | 18 Verification levels |
 | §6 Expected benefits (a)–(h) | 20 Roadmap speaker notes (b, c, d, f, g, h demonstrated; a, e not established) |
