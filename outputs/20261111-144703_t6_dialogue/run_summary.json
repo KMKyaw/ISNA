@@ -1,0 +1,38 @@
+{
+  "prompt": "A robot approaches a ball and kicks it.",
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-144703_t6_dialogue",
+  "aborted": "blocked by content guardrail at scene_spec_text (openai_moderation: violence)",
+  "safety_checks": [
+    {
+      "stage": "scene_spec_text",
+      "flagged": true,
+      "categories": [
+        "violence"
+      ],
+      "method": "openai_moderation",
+      "detail": "12 text(s)"
+    }
+  ],
+  "scene_id": "robot_kick_dialogue",
+  "total_seconds": 2.1,
+  "agents": {
+    "scene_planner": {
+      "status": "skipped",
+      "fallbacks": [
+        "spec loaded from scenes/robot_kick_dialogue.json"
+      ],
+      "errors": [],
+      "duration_s": 0,
+      "uses_llm": true
+    }
+  },
+  "timings_s": {},
+  "fallback_levels": [],
+  "assets": null,
+  "final_mp4": null,
+  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261111-144703_t6_dialogue/robot_kick_dialogue.blend",
+  "verification": null,
+  "timeline_adjustments": [],
+  "billing_ledger_est_total_usd": 0.74,
+  "blender_render_seconds": null
+}

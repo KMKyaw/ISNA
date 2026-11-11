@@ -1,0 +1,2 @@
+{"ts": 1794383223.634, "agent": "orchestrator", "event": "spec_loaded", "msg": "scenes/robot_kick_dialogue.json"}
+{"ts": 1794383225.741, "agent": "guardrail", "event": "check", "status": "flagged", "stage": "scene_spec_text", "flagged": true, "categories": ["violence"], "method": "openai_moderation", "detail": "12 text(s)"}

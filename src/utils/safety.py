@@ -60,6 +60,15 @@ def local_screen(texts: list[str]) -> SafetyVerdict:
     return SafetyVerdict(bool(hits), hits, "local_screen")
 
 
+# Severe categories block whenever OpenAI flags them. Milder categories block only
+# above a higher score: scene descriptions legitimately contain kicks, crashes and
+# falls, and the default "violence" flag fired at ~0.4 on "a robot capable of kicking"
+# (measured 2026-11-11, docs/evidence/guardrail/).
+SEVERE = {"sexual/minors", "self-harm", "self-harm/intent", "self-harm/instructions",
+          "violence/graphic", "hate/threatening", "harassment/threatening", "illicit/violent"}
+MILD_THRESHOLD = 0.7
+
+
 def openai_moderation(texts: list[str]) -> SafetyVerdict:
     from src.utils.openai_client import client, with_retries
     texts = [t for t in texts if t and t.strip()][:32]
@@ -67,13 +76,20 @@ def openai_moderation(texts: list[str]) -> SafetyVerdict:
         return SafetyVerdict(False, [], "openai_moderation", "no text")
     r = with_retries(lambda: client().moderations.create(model=MODERATION_MODEL, input=texts))
     cats: set[str] = set()
-    flagged = False
+    max_mild = 0.0
     for res in r.results:
-        if res.flagged:
-            flagged = True
-            d = res.categories.model_dump(by_alias=True)
-            cats.update(k for k, v in d.items() if v)
-    return SafetyVerdict(flagged, sorted(cats), "openai_moderation", f"{len(texts)} text(s)")
+        flags = res.categories.model_dump(by_alias=True)
+        scores = res.category_scores.model_dump(by_alias=True)
+        for k, on in flags.items():
+            if not on:
+                continue
+            if k in SEVERE or scores.get(k, 0.0) >= MILD_THRESHOLD:
+                cats.add(k)
+            else:
+                max_mild = max(max_mild, scores.get(k, 0.0))
+    detail = f"{len(texts)} text(s)" + (f"; mild flags below {MILD_THRESHOLD} ignored (max {max_mild:.2f})"
+                                         if max_mild else "")
+    return SafetyVerdict(bool(cats), sorted(cats), "openai_moderation", detail)
 
 
 def check_texts(texts: list[str]) -> SafetyVerdict:

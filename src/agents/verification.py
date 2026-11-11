@@ -361,6 +361,20 @@ class VerificationAgent(Agent):
                         f"error {err if err is None else round(err * 1000, 1)} ms (tol {tol * 1000:.0f} ms)",
                         anchored=anim is not None, planner_offset_s=ev.get("offset_from_plan_s")))
                 G["audio_sync"].append(_chk("detected_onsets", None, json.dumps([round(t, 3) for t in onsets])))
+                # dialogue: speech energy must be present in each line's scheduled window
+                sr = 48000
+                env_floor = float(np.median(np.abs(x))) + 1e-4
+                for i, d in enumerate(audio.get("dialogue", [])):
+                    a0 = int(d["start_time"] * sr)
+                    a1 = int(min(len(x), (d["start_time"] + d["duration_s"]) * sr))
+                    pre = x[max(0, a0 - int(0.25 * sr)):a0]
+                    seg = x[a0:a1]
+                    rms = float(np.sqrt(np.mean(seg ** 2))) if len(seg) else 0.0
+                    pre_rms = float(np.sqrt(np.mean(pre ** 2))) if len(pre) else 0.0
+                    G["audio_sync"].append(_chk(
+                        f"dialogue_{i}:speech_present", rms > 4 * env_floor and rms > 0.02,
+                        f"“{d['text'][:40]}” by {d['speaker']} at {d['start_time']:.2f}s for {d['duration_s']:.2f}s: "
+                        f"RMS {rms:.3f} vs {pre_rms:.3f} in the 0.25 s before (TTS: {d['engine']})"))
         else:
             G["video"].append(_chk("mp4_exists", False, "no MP4 produced"))
         # ---- semantic (optional LLM judge)

@@ -78,6 +78,12 @@ In the first L1 run, the `near` check failed. The defect was in the verifier: it
 1.5 m limit and ignored the requested 2.0 m gap. The render also showed the ground plane's
 edge, and the camera left most of the frame as empty sky. All three were fixed in the final run.
 
+### T6: dialogue (robot-kick spec plus two spoken lines, cached assets)
+
+Run `20261111-144754_t6_dialogue`. All groups pass. The impact sound is at the kick
+contact (0.0 ms error). Speech is present in the decoded MP4 audio at 0.30 s for 0.93 s
+(RMS 0.081, against 0.000 before the line) and at 3.60 s for 0.43 s (RMS 0.072). TTS: macOS `say`.
+
 ## 3. Semantic judgement (vision LLM, frames only)
 
 The judge (`gpt-5-mini`) sees 5–8 frames, including frames at interaction events, plus the

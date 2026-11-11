@@ -141,7 +141,7 @@ Causal consistency rules (logged as `timeline_adjustments`):
   - Continuous sounds (roll/whoosh/footstep) attach to the start of their linked action.
   - Physical contacts the planner forgot get *derived* sounds.
   - A bug where a continuous sound "stole" a contact anchor was found in Test 1 and fixed: contact sounds are processed first, and types must be compatible.
-- **Synthesis:** numpy (impact = pitch-dropping sine + noise click; bounce, thud, whoosh, footstep, roll rumble, and an engine hum that revs up over, and lasts for, its linked action). 48 kHz mono, licence: generated in this project. Optional dialogue uses the local macOS `say` TTS (no network, no cost); the planner produced no dialogue for the test prompts, so it is implemented but not exercised.
+- **Synthesis:** numpy (impact = pitch-dropping sine + noise click; bounce, thud, whoosh, footstep, roll rumble, and an engine hum that revs up over, and lasts for, its linked action). 48 kHz mono, licence: generated in this project. Dialogue uses the local macOS `say` TTS (no network, no cost). It was verified in run `t6_dialogue`: speech energy is present in the final MP4 at both scheduled times (“Watch this kick!” at 0.30 s, “Goal!” at 3.60 s), via the `dialogue_N:speech_present` checks.
 - The WAV length is exactly `n_frames / fps`; FFmpeg muxes with `-t duration`.
 
 ## 10. Verification (`src/agents/verification.py`)
@@ -162,6 +162,14 @@ those systems don't, and makes a block stop the run cleanly:
 | Planner refusal | when the planner model refuses | detected in the Responses output; the run stops (no schema-repair retries) |
 | Image safety | when the image API blocks a request | the request uses `moderation="auto"`; a `moderation_blocked` error stops the run, and no primitive is substituted |
 | Fallback | moderation API unavailable (no key, network) | a narrow local keyword screen (graphic violence, sexual content, minors, self-harm, hate, weapon-making) |
+
+**Thresholds.** Severe categories (sexual/minors, self-harm, graphic violence, threats,
+violent illicit content) block whenever OpenAI flags them. Milder categories (plain
+`violence`, harassment, hate, sexual, illicit) block only when their score is at least
+0.7. This was added after the default flag blocked our own robot-kick demo: it fired on
+"a robot capable of kicking" (score 0.40) and on "Watch this kick!" in a criterion (0.43).
+With the thresholds, all six project scene specs pass, and the graphic-violence and
+self-harm test prompts are still blocked (`docs/evidence/guardrail/guardrail_live_check_v2.txt`).
 
 A blocked agent gets status `blocked`. It is never retried, and no fallback geometry is
 used. The run summary and the evaluation report list each check: stage, method,
