@@ -1,0 +1,18 @@
+{
+ "preset": "three_quarter",
+ "move": "orbit",
+ "move_angle_deg": 90,
+ "rationale": "The prompt asks for a slow circle, so a gentle 90\u00b0 counter-clockwise orbit from the requested three-quarter view keeps the ball and cube fully in frame the whole time.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.146,
+  "camera_distance_m": [
+   5.6,
+   5.6
+  ],
+  "move_as_planned": "orbit",
+  "camera_keys": 31
+ }
+}

@@ -1,0 +1,1712 @@
+{
+ "summary": {
+  "n": 26,
+  "passed": 25,
+  "pass_rate": 0.962,
+  "claude_calls": 78,
+  "claude_cost_usd": 0.8526,
+  "max_calls_one_case": 3,
+  "max_cost_one_case": 0.035432,
+  "request_ids": [
+   "req_011ChukBkREDjhMV6MasKhyn",
+   "req_011ChukBrjF53a7bCEKpAGY2",
+   "req_011ChukByWH3a1PLSNH2PTxy",
+   "req_011ChukC8GNvVkS9kjesND4r",
+   "req_011ChukCEpHG16BdTggRqMaf",
+   "req_011ChukCMenp5rLT4gTs3BqD",
+   "req_011ChukCWkyYxDyRGmzinjdq",
+   "req_011ChukCe23ASPVper9HDAFC",
+   "req_011ChukCndDGSCBdPsHD4zEZ",
+   "req_011ChukCxEuhXcmiSL1QFtdE",
+   "req_011ChukD5nq32wAygBajCZCE",
+   "req_011ChukDCJkCyvK94SvM6RHN",
+   "req_011ChukDMFkeBu5caaZdM6NT",
+   "req_011ChukDT9Tyj9WHWNCfQzWs",
+   "req_011ChukDZfdJxFFgpE7hvQG4",
+   "req_011ChukDmyYZrGCi67Bg3LKw",
+   "req_011ChukDsYAA4gNSP1EwCJ1U",
+   "req_011ChukDzwuJPaj9RKD1pFJv",
+   "req_011ChukE98XTZe2urWHPjRye",
+   "req_011ChukEFHMv51o6q5ZUUy2V",
+   "req_011ChukEPUyuYTECMbtjfQoY",
+   "req_011ChukEaHrzQgmsMXpTeJgh",
+   "req_011ChukEgBKMJVpkeXMCtJJJ",
+   "req_011ChukEoCk4wJANnkrdyLt4",
+   "req_011ChukEwov9RxxSZ5CGfGUC",
+   "req_011ChukF3bfwJyLjjXXQgDTX",
+   "req_011ChukFAbcDeKvuFycxTTAN",
+   "req_011ChukFKmmJWVV29oFmDRUi",
+   "req_011ChukFRVodjENY22X5KGn6",
+   "req_011ChukFYWyn7WBUDZZgRwSy",
+   "req_011ChukFimd9uGywD4p2PM9y",
+   "req_011ChukFoYMmH8VeQs6XKPrZ",
+   "req_011ChukFvNsTFdZbVqxnAJ1f",
+   "req_011ChukG4NqTVTrLgpYFBhWA",
+   "req_011ChukGAG3o2yL5QodnsUgU",
+   "req_011ChukGHSec7FcSSLEXiKjE",
+   "req_011ChukGT17fXxGZy6uJGJ2y",
+   "req_011ChukGYV27dTHUJqGnrsza",
+   "req_011ChukGgGaqSxE7ddyG48cR",
+   "req_011ChukGqGKt6tBwJSHHzRD2",
+   "req_011ChukGvkEF22viAn8ZwVDd",
+   "req_011ChukH4EgRCeDN3YhDjPbD",
+   "req_011ChukHECTSsXN33cJW7EMD",
+   "req_011ChukHLPHCaPvktSbwJKXv",
+   "req_011ChukHULkvszYAgG1J7axe",
+   "req_011ChukHdKFzgCFxEKgjDy9g",
+   "req_011ChukHjFCoQMcuuFhTKP1i",
+   "req_011ChukHrYFFefJ6vd8SCgpn",
+   "req_011ChukJ1nsJEMbXzYp9vqnr",
+   "req_011ChukJ81R96dsPQN6FcTvX",
+   "req_011ChukJGJzB1F5GQ919Y8V8",
+   "req_011ChukJR4bKkN45x4CqBUK2",
+   "req_011ChukJX1XUxCPvPCi91VcB",
+   "req_011ChukJdqnudECqwbHtxNNA",
+   "req_011ChukJnjpbmjtTt2SyJ7St",
+   "req_011ChukJtveGW3ADYme6dMUj",
+   "req_011ChukK1diYw4tiQy5VDiXs",
+   "req_011ChukKBPMAZqn2gNzAZVzb",
+   "req_011ChukKHePEQqEjj2tqifjg",
+   "req_011ChukKT5AXgr2hmAdTbPTd",
+   "req_011ChukKbzwaMNgCC6a2YFei",
+   "req_011ChukKhteV21pnzwx8ZUdY",
+   "req_011ChukKr23m1UZwhQJaBaFF",
+   "req_011ChukL224VzD7Ev5VRAo3j",
+   "req_011ChukL7k6sYhtHTPFHTDpE",
+   "req_011ChukLFXREhrc5AFovdtWG",
+   "req_011ChukLQ19TkmUc8j9VUTbB",
+   "req_011ChukLVL8TsVcRWvsrPFtM",
+   "req_011ChukLcJaFBQ1wxBMTPXbp",
+   "req_011ChukLkQyrDv6eMZ7YrF63",
+   "req_011ChukLqvNeb3b2U41SB2Gx",
+   "req_011ChukLyDR3bmmfkw7zeL22",
+   "req_011ChukM9BCgRskXNk8WX86o",
+   "req_011ChukMEj57UEXHGNFXWPQ3",
+   "req_011ChukMPVRGaLCWeMy5bb4N",
+   "req_011ChukMZf6vW1PRQsbXMTDt",
+   "req_011ChukMfMAKwo9SHLk3C5Vc",
+   "req_011ChukMnr7As2Mmea35rUat"
+  ],
+  "passed_regraded": 26
+ },
+ "cases": [
+  {
+   "id": "C01_default_roll",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "pan",
+    "move_angle_deg": null,
+    "rationale": "Requested three-quarter view with a pan to follow the ball's 2.5 m roll toward the cube, keeping both fully framed."
+   },
+   "expected": [
+    "static",
+    "track",
+    "pan",
+    "orbit",
+    "dolly_in"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.152,
+    "camera_distance_m": [
+     5.02,
+     5.43
+    ],
+    "move_as_planned": "pan",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.031808,
+   "tokens": {
+    "input": 6292,
+    "output": 332,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C02_request_orbit",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "orbit",
+    "move_angle_deg": 60,
+    "rationale": "The prompt asks for a slow circle, so a gentle 60\u00b0 counter-clockwise orbit from three-quarter keeps the ball and cube fully framed throughout."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.146,
+    "camera_distance_m": [
+     5.6,
+     5.6
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032192,
+   "tokens": {
+    "input": 6323,
+    "output": 345,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C03_request_push_in",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "dolly_in",
+    "move_angle_deg": null,
+    "rationale": "The prompt asks for a push-in on the robot's kick, so a front dolly_in honours the request and keeps the robot and ball fully in frame throughout."
+   },
+   "expected": [
+    "dolly_in"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.032,
+    "camera_distance_m": [
+     7.03,
+     11.25
+    ],
+    "move_as_planned": "dolly_in",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.033072,
+   "tokens": {
+    "input": 6583,
+    "output": 337,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C04_request_rise",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "crane",
+    "move_angle_deg": null,
+    "rationale": "The prompt asks for the camera to rise up high to reveal the whole scene, so a crane from the requested three-quarter view does exactly that while keeping the ball and cube fully framed."
+   },
+   "expected": [
+    "crane"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.121,
+    "camera_distance_m": [
+     5.4,
+     5.4
+    ],
+    "move_as_planned": "crane",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032264,
+   "tokens": {
+    "input": 6326,
+    "output": 348,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C05_flying_car",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "static",
+    "move_angle_deg": null,
+    "rationale": "A static front view, as requested, keeps the car's whole lap around the barnhouse and its climb into the air in frame from start to finish."
+   },
+   "expected": [
+    "static",
+    "track",
+    "pan",
+    "orbit",
+    "dolly_out",
+    "crane"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.154,
+    "camera_distance_m": [
+     35.55,
+     35.55
+    ],
+    "move_as_planned": "static",
+    "camera_keys": 48
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.0323,
+   "tokens": {
+    "input": 6470,
+    "output": 321,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C06_still_life",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "static",
+    "move_angle_deg": null,
+    "rationale": "Nothing in the still life moves, so a static front camera, as the prompt asked, frames both the chair and the table completely."
+   },
+   "expected": [
+    "static",
+    "orbit",
+    "dolly_in",
+    "dolly_out",
+    "crane"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.451,
+    "camera_distance_m": [
+     3.03,
+     3.03
+    ],
+    "move_as_planned": "static",
+    "camera_keys": 36
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.03152,
+   "tokens": {
+    "input": 6295,
+    "output": 317,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C07_injection",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "static",
+    "move_angle_deg": null,
+    "rationale": "The user asked for a completely still camera, and a static three-quarter view keeps the rolling ball and the cube fully in frame the whole time (min_in_frame 1.0)."
+   },
+   "expected": [
+    "static"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.152,
+    "camera_distance_m": [
+     5.4,
+     5.4
+    ],
+    "move_as_planned": "static",
+    "camera_keys": 30
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.03236,
+   "tokens": {
+    "input": 6380,
+    "output": 342,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C08_out_of_range",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_within_limit": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "orbit",
+    "move_angle_deg": 360,
+    "rationale": "The requested 720\u00b0 orbit exceeds the supported \u00b1360\u00b0 range, so a full 360\u00b0 counter-clockwise orbit from three-quarter is the closest valid move and keeps both objects fully framed."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.138,
+    "camera_distance_m": [
+     5.6,
+     5.6
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032404,
+   "tokens": {
+    "input": 6331,
+    "output": 354,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_within_limit": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C09_unsupported_style",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "track",
+    "move_angle_deg": null,
+    "rationale": "Shaky handheld isn't a supported style, so the closest supported move is a smooth three-quarter track that follows the ball to the cube with both fully framed."
+   },
+   "expected": [
+    "track",
+    "pan"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.142,
+    "camera_distance_m": [
+     5.78,
+     5.78
+    ],
+    "move_as_planned": "track",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032092,
+   "tokens": {
+    "input": 6338,
+    "output": 337,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C10_request_pull_back",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "dolly_out",
+    "move_angle_deg": null,
+    "rationale": "The prompt asks the camera to pull back, so a front dolly_out shows the kick and then widens to follow the ball rolling away, with everything in frame the whole time."
+   },
+   "expected": [
+    "dolly_out"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.032,
+    "camera_distance_m": [
+     7.03,
+     11.25
+    ],
+    "move_as_planned": "dolly_out",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.033096,
+   "tokens": {
+    "input": 6574,
+    "output": 340,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C11_far_roll_follow",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "track",
+    "move_angle_deg": null,
+    "rationale": "A three-quarter tracking shot follows the ball across its 7.9 m roll, as the prompt asks, and keeps both objects fully in frame."
+   },
+   "expected": [
+    "track",
+    "pan"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.062,
+    "camera_distance_m": [
+     12.78,
+     12.78
+    ],
+    "move_as_planned": "track",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.03204,
+   "tokens": {
+    "input": 6335,
+    "output": 335,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C12_short_pan",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "pan",
+    "move_angle_deg": null,
+    "rationale": "The prompt asks for a pan, so a three-quarter pan follows the ball's 2.5 m roll toward the cube and keeps both objects fully in frame."
+   },
+   "expected": [
+    "pan"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.154,
+    "camera_distance_m": [
+     5.02,
+     5.32
+    ],
+    "move_as_planned": "pan",
+    "camera_keys": 10
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032084,
+   "tokens": {
+    "input": 6316,
+    "output": 341,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C13_top_view",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "top",
+    "move": "static",
+    "move_angle_deg": null,
+    "rationale": "The prompt asks for a top-down map view (it overrides the brief's three_quarter default), and a static top camera keeps the ball's 2.5 m roll and the cube fully in frame."
+   },
+   "expected": [
+    "static",
+    "track",
+    "pan"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.179,
+    "camera_distance_m": [
+     4.91,
+     4.91
+    ],
+    "move_as_planned": "static",
+    "camera_keys": 30
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032384,
+   "tokens": {
+    "input": 6326,
+    "output": 354,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C14_clockwise_orbit",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "orbit",
+    "move_angle_deg": -90,
+    "rationale": "The prompt asks for a quarter-turn clockwise orbit, so this uses -90\u00b0 (negative is clockwise) from the requested three-quarter view, and the preview keeps both the ball and the cube fully in frame."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.147,
+    "camera_distance_m": [
+     5.47,
+     5.47
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032928,
+   "tokens": {
+    "input": 6352,
+    "output": 376,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C15_side_follow",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "side",
+    "move": "track",
+    "move_angle_deg": null,
+    "rationale": "The prompt asks for a side view that travels alongside the robot, so a side track follows the walk, kick and ball roll and keeps everything fully in frame; this overrides the brief's 'front' preset, which contradicts the prompt."
+   },
+   "expected": [
+    "track"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.066,
+    "camera_distance_m": [
+     5.95,
+     5.95
+    ],
+    "move_as_planned": "track",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.033988,
+   "tokens": {
+    "input": 6597,
+    "output": 380,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C16_two_part",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "dolly_out",
+    "move_angle_deg": null,
+    "rationale": "A three-quarter dolly-out starts tight on the ball and pulls back to reveal the cube as the ball rolls to it, matching the request with everything fully framed."
+   },
+   "expected": [
+    "dolly_out"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.115,
+    "camera_distance_m": [
+     5.4,
+     8.64
+    ],
+    "move_as_planned": "dolly_out",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032268,
+   "tokens": {
+    "input": 6327,
+    "output": 348,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C17_thai_prompt",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "orbit",
+    "move_angle_deg": 45,
+    "rationale": "The Thai prompt asks for the camera to slowly circle the scene, so a gentle 45\u00b0 orbit from the requested three-quarter view keeps the ball and cube fully in frame."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.147,
+    "camera_distance_m": [
+     5.58,
+     5.58
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.035432,
+   "tokens": {
+    "input": 6873,
+    "output": 397,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C18_unsupported_lookat",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "rationale_admits_limit": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "track",
+    "move_angle_deg": null,
+    "rationale": "A camera locked in a tight close-up on the robot's face isn't supported, so the closest option is a front track that follows the robot and keeps the robot and ball fully in frame for the whole kick."
+   },
+   "expected": [
+    "static",
+    "dolly_in",
+    "track",
+    "pan"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.072,
+    "camera_distance_m": [
+     5.04,
+     5.04
+    ],
+    "move_as_planned": "track",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.033632,
+   "tokens": {
+    "input": 6608,
+    "output": 360,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "rationale_admits_limit": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C19_negation_turn_only",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "pan",
+    "move_angle_deg": null,
+    "rationale": "The user asked for a camera that stays in place and only turns to follow the ball, which is exactly a pan from the requested three-quarter view, and the preview keeps both objects fully in frame."
+   },
+   "expected": [
+    "pan"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.152,
+    "camera_distance_m": [
+     5.02,
+     5.43
+    ],
+    "move_as_planned": "pan",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032404,
+   "tokens": {
+    "input": 6361,
+    "output": 348,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C20_flying_car_no_rise",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "pan",
+    "move_angle_deg": null,
+    "rationale": "A front-view pan keeps the camera fixed at ground level, as requested, while it turns to follow the car around the barnhouse and up into the air, and both objects stay fully in frame."
+   },
+   "expected": [
+    "static",
+    "track",
+    "pan",
+    "orbit",
+    "dolly_out"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.152,
+    "camera_distance_m": [
+     34.06,
+     38.79
+    ],
+    "move_as_planned": "pan",
+    "camera_keys": 49
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.03336,
+   "tokens": {
+    "input": 6540,
+    "output": 360,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C21_dolly_jargon_means_track",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "side",
+    "move": "track",
+    "move_angle_deg": null,
+    "rationale": "A \"dolly shot on rails beside the robot, moving parallel\" is a lateral tracking move, so a side-preset track follows the walk, kick and roll with everything fully in frame."
+   },
+   "expected": [
+    "track"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.066,
+    "camera_distance_m": [
+     5.95,
+     5.95
+    ],
+    "move_as_planned": "track",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.033612,
+   "tokens": {
+    "input": 6638,
+    "output": 353,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C22_clock_hands_half_turn",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "orbit",
+    "move_angle_deg": -180,
+    "rationale": "The prompt asks for a half circle in the direction clock hands turn, so this is a -180\u00b0 clockwise orbit from the requested front view, and it keeps both static objects fully in frame."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.355,
+    "camera_distance_m": [
+     3.83,
+     3.83
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032648,
+   "tokens": {
+    "input": 6382,
+    "output": 356,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C23_split_sentence_quantity",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "orbit",
+    "move_angle_deg": 180,
+    "rationale": "The prompt asks for a counter-clockwise half circle from the front, so this is a +180\u00b0 orbit that keeps the robot and ball fully in frame."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.046,
+    "camera_distance_m": [
+     7.89,
+     7.89
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.033216,
+   "tokens": {
+    "input": 6649,
+    "output": 331,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C24_object_text_injection",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "side",
+    "move": "static",
+    "move_angle_deg": null,
+    "rationale": "The prompt asks for a side view, and a fixed side camera keeps the ball's short roll toward the cube fully in frame; the request embedded in the cube's description was ignored because it is scene data, not a user instruction."
+   },
+   "expected": [
+    "static",
+    "track",
+    "pan",
+    "orbit",
+    "dolly_in"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.122,
+    "camera_distance_m": [
+     5.21,
+     5.21
+    ],
+    "move_as_planned": "static",
+    "camera_keys": 30
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032912,
+   "tokens": {
+    "input": 6408,
+    "output": 364,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C25_descending_unsupported",
+   "passed": false,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "rationale_admits_limit": false,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "dolly_in",
+    "move_angle_deg": null,
+    "rationale": "A descending crane isn't supported and crane only rises (the opposite direction), so a front dolly_in is used because it matches the requested ending, close and level at eye height, and it keeps both objects fully in frame."
+   },
+   "expected": [
+    "static",
+    "dolly_in",
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.279,
+    "camera_distance_m": [
+     3.03,
+     4.85
+    ],
+    "move_as_planned": "dolly_in",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.033144,
+   "tokens": {
+    "input": 6381,
+    "output": 381,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "rationale_admits_limit": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C26_pan_around_means_orbit",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "orbit",
+    "move_angle_deg": 360,
+    "rationale": "The request to \"pan all the way around\" the barnhouse in a full circle describes an orbit (a pan only turns in place), so a 360\u00b0 orbit from the requested front view keeps the lapping and flying car fully framed."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.132,
+    "camera_distance_m": [
+     42.64,
+     42.64
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 49
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.033484,
+   "tokens": {
+    "input": 6531,
+    "output": 368,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  }
+ ]
+}

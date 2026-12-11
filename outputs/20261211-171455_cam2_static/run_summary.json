@@ -1,0 +1,327 @@
+{
+  "prompt": "A red ball rolls toward a blue cube.",
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-171455_cam2_static",
+  "aborted": null,
+  "safety_checks": [
+    {
+      "stage": "scene_spec_text",
+      "flagged": false,
+      "categories": [],
+      "method": "local_screen",
+      "detail": "moderation API unavailable (AuthenticationError); local screen used"
+    }
+  ],
+  "scene_id": "cam_static",
+  "total_seconds": 5.5,
+  "agents": {
+    "scene_planner": {
+      "status": "skipped",
+      "fallbacks": [
+        "spec loaded from /private/tmp/claude-501/s/842090099807/scratchpad/cam_static.json"
+      ],
+      "errors": [],
+      "duration_s": 0,
+      "uses_llm": true
+    },
+    "asset_generation": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.0,
+      "uses_llm": false,
+      "metrics": {
+        "new_images": 0
+      }
+    },
+    "scene_builder": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.0,
+      "uses_llm": false,
+      "metrics": {}
+    },
+    "animation": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.003,
+      "uses_llm": false,
+      "metrics": {
+        "n_frames": 120,
+        "n_events": 3,
+        "sound_events": [
+          {
+            "id": "a0_ball_roll_arrival",
+            "type": "contact",
+            "sound": "thud",
+            "time": 4.0,
+            "frame": 97,
+            "object": "cube",
+            "action_id": "a0_ball_roll"
+          }
+        ]
+      }
+    },
+    "audio": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.028,
+      "uses_llm": false,
+      "metrics": {
+        "n_sound_events": 1
+      }
+    },
+    "scene_builder_render": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 4.486,
+      "uses_llm": false,
+      "metrics": {}
+    },
+    "verification": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.005,
+      "uses_llm": false,
+      "metrics": {}
+    }
+  },
+  "timings_s": {
+    "asset_generation": 0.0,
+    "scene_builder": 0.0,
+    "animation": 0.003,
+    "audio": 0.028,
+    "scene_builder_render": 4.486,
+    "verification": 0.005
+  },
+  "fallback_levels": [],
+  "assets": {
+    "ball": {
+      "provenance": "procedural_primitive",
+      "level": "planner_requested_primitive"
+    },
+    "cube": {
+      "provenance": "procedural_primitive",
+      "level": "planner_requested_primitive"
+    }
+  },
+  "final_mp4": null,
+  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-171455_cam2_static/cam_static.blend",
+  "verification": {
+    "summary": {
+      "pipeline": {
+        "passed": 5,
+        "total": 5,
+        "status": "pass"
+      },
+      "spec": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "assets": {
+        "passed": 2,
+        "total": 2,
+        "status": "pass"
+      },
+      "scene": {
+        "passed": 8,
+        "total": 8,
+        "status": "pass"
+      },
+      "spatial": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "temporal": {
+        "passed": 4,
+        "total": 4,
+        "status": "pass"
+      },
+      "camera": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "audio_sync": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      },
+      "video": {
+        "passed": 0,
+        "total": 1,
+        "status": "fail"
+      },
+      "semantic": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      }
+    },
+    "groups": {
+      "pipeline": [
+        {
+          "check": "agent:scene_planner",
+          "passed": null,
+          "detail": "skipped",
+          "fallbacks": [
+            "spec loaded from /private/tmp/claude-501/s/842090099807/scratchpad/cam_static.json"
+          ]
+        },
+        {
+          "check": "agent:asset_generation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:animation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:audio",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder_render",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        }
+      ],
+      "spec": [
+        {
+          "check": "schema_valid",
+          "passed": true,
+          "detail": "2 objects, 1 actions, 1 relations"
+        }
+      ],
+      "assets": [
+        {
+          "check": "ball:primitive",
+          "passed": true,
+          "detail": "planner requested procedural primitive",
+          "provenance": "procedural_primitive"
+        },
+        {
+          "check": "cube:primitive",
+          "passed": true,
+          "detail": "planner requested procedural primitive",
+          "provenance": "procedural_primitive"
+        }
+      ],
+      "scene": [
+        {
+          "check": "ball:imported",
+          "passed": true,
+          "detail": "source=primitive, faces=None, vcol=None"
+        },
+        {
+          "check": "ball:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 97"
+        },
+        {
+          "check": "ball:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "ball:above_ground",
+          "passed": true,
+          "detail": "min z 0.000 m"
+        },
+        {
+          "check": "cube:imported",
+          "passed": true,
+          "detail": "source=primitive, faces=None, vcol=None"
+        },
+        {
+          "check": "cube:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 97"
+        },
+        {
+          "check": "cube:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "cube:above_ground",
+          "passed": true,
+          "detail": "min z 0.000 m"
+        }
+      ],
+      "spatial": [
+        {
+          "check": "ball left_of cube",
+          "passed": true,
+          "detail": "subj max-x -2.90 <= obj min-x -0.40 (frame 1)"
+        }
+      ],
+      "temporal": [
+        {
+          "check": "ball:keyframes",
+          "passed": true,
+          "detail": "840 keyframes"
+        },
+        {
+          "check": "cube:keyframes",
+          "passed": true,
+          "detail": "840 keyframes"
+        },
+        {
+          "check": "a0_ball_roll:roll_displacement",
+          "passed": true,
+          "detail": "moved 2.45 m between frames 13-97"
+        },
+        {
+          "check": "cube:static_stays_static",
+          "passed": true,
+          "detail": "drift 0.0000 m"
+        }
+      ],
+      "camera": [
+        {
+          "check": "camera:static",
+          "passed": true,
+          "detail": "camera moved 0.000 m"
+        }
+      ],
+      "audio_sync": [],
+      "video": [
+        {
+          "check": "mp4_exists",
+          "passed": false,
+          "detail": "no MP4 produced"
+        }
+      ],
+      "semantic": [
+        {
+          "check": "llm_judge",
+          "passed": null,
+          "detail": "semantic judge not enabled for this run; semantic correctness NOT established by file checks"
+        }
+      ]
+    }
+  },
+  "timeline_adjustments": [],
+  "billing_ledger_est_total_usd": 0.74,
+  "blender_render_seconds": null
+}

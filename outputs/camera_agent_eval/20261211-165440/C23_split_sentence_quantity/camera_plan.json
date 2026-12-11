@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "orbit",
+ "move_angle_deg": 180,
+ "rationale": "As requested, a counter-clockwise half orbit (+180\u00b0) from the front view keeps the robot's walk, the kick and the ball's roll fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.046,
+  "camera_distance_m": [
+   7.89,
+   7.89
+  ],
+  "move_as_planned": "orbit",
+  "camera_keys": 37
+ }
+}

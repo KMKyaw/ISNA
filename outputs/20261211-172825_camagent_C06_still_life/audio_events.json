@@ -1,0 +1,9 @@
+{
+  "wav": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172825_camagent_C06_still_life/audio.wav",
+  "sample_rate": 48000,
+  "duration_s": 6.0,
+  "events": [],
+  "dialogue": [],
+  "music": null,
+  "license": "procedurally synthesized in this project (numpy); no third-party samples"
+}

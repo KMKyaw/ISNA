@@ -1,0 +1,18 @@
+{
+ "preset": "three_quarter",
+ "move": "static",
+ "move_angle_deg": null,
+ "rationale": "The user asked for a completely still camera at a three-quarter view, and this static framing keeps the ball's full 2.5 m roll and the cube in frame the whole time.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.152,
+  "camera_distance_m": [
+   5.4,
+   5.4
+  ],
+  "move_as_planned": "static",
+  "camera_keys": 30
+ }
+}

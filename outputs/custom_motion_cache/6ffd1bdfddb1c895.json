@@ -1,0 +1,12 @@
+{
+ "code": "def motion(p, ctx):\n    p = max(0.0, min(1.0, p))\n    t0 = 0.25\n    t1 = 0.8\n    h = 0.8\n    up = 0.0\n    pitch = 0.0\n    if p < t0:\n        s = p / t0\n        pitch = -10.0 * math.sin(math.pi * s) * (1.0 - 0.0 * s)\n    elif p < t1:\n        s = (p - t0) / (t1 - t0)\n        up = 4.0 * h * s * (1.0 - s)\n        e = s * s * (3.0 - 2.0 * s)\n        pitch = 360.0 * e\n    else:\n        s = (p - t1) / (1.0 - t1)\n        pitch = 360.0 - 8.0 * math.sin(math.pi * s)\n    return (0.0, 0.0, max(0.0, up), 0.0, pitch, 0.0)",
+ "summary": "Standing backflip in three phases. Crouch (0 to 0.25): the robot dips its nose about 10 degrees, since up can never go below 0. Flight (0.25 to 0.8): a parabolic jump peaking at 0.8 m, with an eased full backward rotation of +360 degrees of pitch. Landing (0.8 to 1.0): a small forward absorb lean, settling back to ground level on the same spot.",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "errors": [],
+   "code": "def motion(p, ctx):\n    p = max(0.0, min(1.0, p))\n    t0 = 0.25\n    t1 = 0.8\n    h = 0.8\n    up = 0.0\n    pitch = 0.0\n    if p < t0:\n        s = p / t0\n        pitch = -10.0 * math.sin(math.pi * s) * (1.0 - 0.0 * s)\n    elif p < t1:\n        s = (p - t0) / (t1 - t0)\n        up = 4.0 * h * s * (1.0 - s)\n        e = s * s * (3.0 - 2.0 * s)\n        pitch = 360.0 * e\n    else:\n        s = (p - t1) / (1.0 - t1)\n        pitch = 360.0 - 8.0 * math.sin(math.pi * s)\n    return (0.0, 0.0, max(0.0, up), 0.0, pitch, 0.0)"
+  }
+ ]
+}

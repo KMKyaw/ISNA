@@ -28,11 +28,15 @@ def main() -> None:
     ap.add_argument("--max-images", type=int, default=8, help="cumulative image generation cap")
     ap.add_argument("--no-kaggle", action="store_true", help="never submit Kaggle jobs (cache/fallback only)")
     ap.add_argument("--judge", action="store_true", help="LLM vision judge for semantic checks (billable)")
+    ap.add_argument("--allow-claude", action="store_true",
+                    help="authorize Claude API calls (motion code, camera agent); capped by CLAUDE_BUDGET_USD")
+    ap.add_argument("--camera-agent", action="store_true", help="let the Claude camera agent choose the camera")
     ap.add_argument("--preview-only", action="store_true", help="render only the preview still")
     a = ap.parse_args()
     orch = Orchestrator(allow_billable=a.allow_billable, allow_kaggle=not a.no_kaggle,
                         budget_usd=a.budget, max_images=a.max_images, semantic_judge=a.judge,
-                        render_animation=not a.preview_only)
+                        render_animation=not a.preview_only, allow_claude=a.allow_claude,
+                        camera_agent=a.camera_agent)
     s = orch.run(prompt=a.prompt, spec_path=a.spec, run_name=a.name)
     print(json.dumps({"output_dir": s["output_dir"], "final_mp4": s["final_mp4"],
                       "verification": (s.get("verification") or {}).get("summary"),

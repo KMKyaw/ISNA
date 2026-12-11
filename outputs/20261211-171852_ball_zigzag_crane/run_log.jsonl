@@ -1,0 +1,28 @@
+{"ts": 1796984333.006, "agent": "orchestrator", "event": "spec_loaded", "msg": "scenes/ball_zigzag_crane.json"}
+{"ts": 1796984333.938, "agent": "guardrail", "event": "check", "status": "ok", "stage": "scene_spec_text", "flagged": false, "categories": [], "method": "local_screen", "detail": "moderation API unavailable (AuthenticationError); local screen used"}
+{"ts": 1796984333.939, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1796984333.94, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 0.001, "fallbacks": [], "errors": []}
+{"ts": 1796984333.941, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1796984333.941, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 0.0, "fallbacks": [], "errors": []}
+{"ts": 1796984333.942, "agent": "motion_coder", "event": "start", "msg": "Write, sandbox and validate motion functions for custom actions", "uses_llm": true, "allowed_tools": ["codegen", "sandbox_run"]}
+{"ts": 1796984333.989, "agent": "motion_coder", "event": "tool_call", "tool": "sandbox_run", "ok": true, "duration_s": 0.046}
+{"ts": 1796984333.99, "agent": "motion_coder", "event": "cache_hit", "msg": "a0: reused cached motion code c8932054c62aea44"}
+{"ts": 1796984333.991, "agent": "motion_coder", "event": "end", "status": "success", "duration_s": 0.049, "fallbacks": [], "errors": []}
+{"ts": 1796984333.993, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1796984333.996, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.003, "fallbacks": [], "errors": []}
+{"ts": 1796984333.999, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_music", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1796984333.999, "agent": "audio", "event": "derived_sound", "msg": "thud at 2.83s for a0_landing2"}
+{"ts": 1796984333.999, "agent": "audio", "event": "derived_sound", "msg": "thud at 4.00s for a0_landing3"}
+{"ts": 1796984334.018, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1796984334.019, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1796984334.02, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1796984334.023, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.003}
+{"ts": 1796984334.023, "agent": "audio", "event": "end", "status": "success", "duration_s": 0.024, "fallbacks": [], "errors": []}
+{"ts": 1796984334.031, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1796984465.964, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 131.932}
+{"ts": 1796984465.981, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 131.948, "fallbacks": [], "errors": []}
+{"ts": 1796984467.406, "agent": "audio", "event": "tool_call", "tool": "ffmpeg_mux", "ok": true, "duration_s": 1.418}
+{"ts": 1796984467.413, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1796984467.656, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.228}
+{"ts": 1796984468.297, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.118}
+{"ts": 1796984468.368, "agent": "verification", "event": "end", "status": "success", "duration_s": 0.954, "fallbacks": [], "errors": []}

@@ -1,0 +1,18 @@
+{
+ "preset": "three_quarter",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "Shaky handheld isn't supported, so a three-quarter track (closest match: camera follows the ball, minus the shake) keeps both ball and cube fully framed.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.142,
+  "camera_distance_m": [
+   5.78,
+   5.78
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 31
+ }
+}

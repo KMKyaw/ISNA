@@ -1,0 +1,66 @@
+{
+  "scene_id": "ball_zigzag_crane",
+  "description": "A red ball hops in a zig-zag towards a blue cube while the camera cranes up.",
+  "prompt": "A red ball hops in a zig-zag towards a blue cube while the camera cranes up.",
+  "duration_seconds": 5,
+  "fps": 24,
+  "objects": [
+    {
+      "id": "ball",
+      "description": "red ball",
+      "category": "ball",
+      "asset_type": "primitive",
+      "primitive_fallback": "sphere",
+      "color": [
+        0.85,
+        0.1,
+        0.1
+      ],
+      "size_m": 0.5
+    },
+    {
+      "id": "cube",
+      "description": "blue cube",
+      "category": "cube",
+      "asset_type": "primitive",
+      "primitive_fallback": "cube",
+      "color": [
+        0.1,
+        0.25,
+        0.85
+      ],
+      "size_m": 0.8
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "ball",
+      "predicate": "left_of",
+      "object": "cube",
+      "distance_m": 3.0
+    }
+  ],
+  "actions": [
+    {
+      "id": "a0",
+      "actor": "ball",
+      "type": "custom",
+      "start_time": 0.5,
+      "end_time": 4.0,
+      "description": "hop towards the cube in a zig-zag: three low hops (about 0.4 m high), alternating about 0.3 m to the left and right, covering most of the gap to the cube and stopping just short of it, ending centred",
+      "target": "cube"
+    }
+  ],
+  "audio_events": [
+    {
+      "type": "bounce",
+      "time": 1.5,
+      "source": "ball",
+      "linked_action": "a0"
+    }
+  ],
+  "camera": {
+    "preset": "three_quarter",
+    "move": "crane"
+  }
+}

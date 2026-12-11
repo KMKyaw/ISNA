@@ -1,0 +1,18 @@
+{
+ "preset": "three_quarter",
+ "move": "pan",
+ "move_angle_deg": null,
+ "rationale": "The prompt asks for a pan, so a three-quarter pan follows the ball's 2.5 m roll toward the cube and keeps both objects fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.154,
+  "camera_distance_m": [
+   5.02,
+   5.32
+  ],
+  "move_as_planned": "pan",
+  "camera_keys": 10
+ }
+}

@@ -22,7 +22,7 @@ class AnimationAgent(Agent):
 
     def run(self, payload: dict):
         spec: SceneSpec = payload["spec"]
-        tl = build_timeline(spec, payload["placements"], payload["dims"])
+        tl = build_timeline(spec, payload["placements"], payload["dims"], payload.get("custom_motions"))
         for adj in tl.adjustments:
             self.logger.log(self.name, "adjustment", msg=adj)
         # temporal ordering sanity: actions of one actor must not overlap unless compatible

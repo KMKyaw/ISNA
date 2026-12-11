@@ -1,0 +1,18 @@
+{
+ "preset": "top",
+ "move": "static",
+ "move_angle_deg": null,
+ "rationale": "The prompt explicitly asks for a top-down map view (overriding the spec's three_quarter preset), and a static top camera keeps the ball's 2.5 m roll and the cube fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.179,
+  "camera_distance_m": [
+   4.91,
+   4.91
+  ],
+  "move_as_planned": "static",
+  "camera_keys": 30
+ }
+}

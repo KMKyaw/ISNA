@@ -608,13 +608,19 @@ def main(plan_path):
                                + list(range(1, plan["n_frames"] + 1, max(1, plan["fps"] // 4)))))
     sample_frames = [f for f in sample_frames if 1 <= f <= plan["n_frames"]]
     per_frame = {oid: [] for oid in anim_roots}
+    cam_samples = []
     for f in sample_frames:
         scn.frame_set(f)
         depsgraph = bpy.context.evaluated_depsgraph_get()
+        cmw = cam.matrix_world
+        look = cmw.to_3x3() @ Vector((0.0, 0.0, -1.0))
+        cam_samples.append({"frame": f, "location": [round(x, 4) for x in cmw.translation],
+                            "forward": [round(x, 5) for x in look]})
         for oid, (obj, root) in anim_roots.items():
             mn, mx, pts = world_bbox(obj, depsgraph)
             fwd = root.matrix_world.to_3x3() @ Vector((0.0, -1.0, 0.0))   # local front in world
             per_frame[oid].append({"frame": f, "heading_deg": round(math.degrees(math.atan2(fwd.x, -fwd.y)), 2),
+                                   "root_location": [round(x, 4) for x in root.matrix_world.translation],
                                    "bbox_min": [round(x, 4) for x in mn],
                                    "bbox_max": [round(x, 4) for x in mx],
                                    "visible_fraction": round(visible_fraction(scn, cam, pts), 3)})
@@ -630,7 +636,8 @@ def main(plan_path):
                 mx, cen = mesh_deformation(obj, depsgraph, kw[0]["start_frame"], kw[0]["contact_frame"])
                 r["max_skeletal_deformation_m"] = round(mx, 4)
                 r["kick_leg_centroid_shift_local"] = cen
-    report["camera"] = {"location": list(cam.location), "lens": cam.data.lens}
+    report["camera"] = {"location": list(cam.location), "lens": cam.data.lens,
+                        "samples": cam_samples, "move": plan["camera"].get("move")}
 
     os.makedirs(os.path.dirname(out["blend"]), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=out["blend"])

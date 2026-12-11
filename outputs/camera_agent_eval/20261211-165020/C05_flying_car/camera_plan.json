@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "crane",
+ "move_angle_deg": null,
+ "rationale": "The requested front view with a rising crane keeps the barnhouse lap fully framed and follows the car as it lifts off and flies upward.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.127,
+  "camera_distance_m": [
+   41.59,
+   41.59
+  ],
+  "move_as_planned": "crane",
+  "camera_keys": 49
+ }
+}

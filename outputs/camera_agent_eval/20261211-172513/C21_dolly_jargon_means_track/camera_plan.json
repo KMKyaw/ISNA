@@ -1,0 +1,18 @@
+{
+ "preset": "side",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "A \"dolly shot on rails beside the robot, moving parallel\" is a lateral tracking move, so I used a side-view track (not dolly_in, which would push toward the subject), and it keeps both robot and ball fully framed.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.064,
+  "camera_distance_m": [
+   6.16,
+   6.16
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 37
+ }
+}

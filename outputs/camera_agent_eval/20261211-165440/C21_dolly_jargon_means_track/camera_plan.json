@@ -1,0 +1,18 @@
+{
+ "preset": "side",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "The prompt describes a camera riding on rails alongside the robot, which is a track move rather than a dolly_in toward the scene, so I used a side-view track (instead of the requested front preset) to keep the walk, kick and roll fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.066,
+  "camera_distance_m": [
+   5.95,
+   5.95
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 37
+ }
+}

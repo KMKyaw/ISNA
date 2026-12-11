@@ -19,7 +19,7 @@ from typing import Optional
 from pydantic import BaseModel, Field, ValidationError
 
 from config import settings
-from src.schemas.scene import (ActionType, AssetType, CameraPreset, LightingPreset, MusicMood,
+from src.schemas.scene import (ActionType, AssetType, CameraMove, CameraPreset, LightingPreset, MusicMood,
                                PrimitiveShape, RelationType, SceneSpec, SoundType)
 from src.utils.agent_base import Agent
 from src.utils.openai_client import EST_COST, pick_model, with_retries
@@ -59,6 +59,8 @@ class LAction(BaseModel):
     angle_deg: Optional[float]
     height_m: Optional[float]
     count: Optional[int]
+    description: Optional[str] = Field(description="custom actions only: the motion in plain words "
+                                                   "(what moves, how, how far/high); null otherwise")
 
 
 class LAudio(BaseModel):
@@ -84,6 +86,9 @@ class PlannerOutput(BaseModel):
     audio_events: list[LAudio]
     dialogue: list[LDialogue]
     camera_preset: CameraPreset
+    camera_move: Optional[CameraMove] = Field(description="camera move if the prompt asks for one "
+                                                          "(e.g. 'the camera circles', 'zoom in'); null = automatic")
+    camera_move_angle_deg: Optional[float] = Field(description="orbit sweep in degrees, or null")
     lighting: LightingPreset
     background_music: Optional[MusicMood] = Field(
         description="mood of a soft background music bed when the prompt suggests a story, play or "
@@ -107,6 +112,12 @@ Supported actions: {', '.join(a.value for a in ActionType)}
     driving around a house; angle_deg = how far around (360 = full lap, negative = clockwise)
   - fly: actor takes off and climbs to height_m (default 3) while moving forward distance_m
   - move is also used for driving or walking in a straight line
+  - custom: ANY other body motion (backflip, cartwheel, dance, wobble, zig-zag, hop on the spot...).
+    Put the motion in plain words in description; a separate agent turns it into keyframes.
+    Prefer a built-in action when one fits exactly.
+Camera moves (camera_move): static, track (follow the action), pan (turn to follow), orbit
+(circle the scene, camera_move_angle_deg), dolly_in / dolly_out (move closer / away), crane (rise up).
+Use null unless the prompt mentions the camera or a cinematic move clearly helps.
 Vehicles and characters automatically face their direction of travel.
 Continuous sounds (engine, roll, whoosh, footstep) start at, and last for, their linked action.
 Supported relationships (subject predicate object): {', '.join(r.value for r in RelationType)}
@@ -143,7 +154,8 @@ def to_scene_spec(p: PlannerOutput, prompt: str) -> SceneSpec:
         "actions": [a.model_dump() for a in p.actions],
         "audio_events": [a.model_dump() for a in p.audio_events],
         "dialogue": [d.model_dump() for d in p.dialogue],
-        "camera": {"preset": p.camera_preset},
+        "camera": {"preset": p.camera_preset, "move": p.camera_move,
+                   "move_angle_deg": p.camera_move_angle_deg},
         "environment": {"lighting": p.lighting},
         "background_music": p.background_music,
         "acceptance_criteria": p.acceptance_criteria,

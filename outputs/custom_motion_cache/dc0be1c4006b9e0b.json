@@ -1,0 +1,12 @@
+{
+ "code": "def motion(p, ctx):\n    t = max(0.0, min(1.0, p)) * 3.0\n    i = int(math.floor(t))\n    if i > 2:\n        i = 2\n    s = t - i\n    e = s * s * (3.0 - 2.0 * s)\n    if i == 0:\n        a = 0.0\n        b = -0.3\n    elif i == 1:\n        a = -0.3\n        b = 0.3\n    else:\n        a = 0.3\n        b = 0.0\n    forward = 0.6 * (i + e)\n    right = a + (b - a) * e\n    up = 4.0 * 0.4 * s * (1.0 - s)\n    if up < 0.0:\n        up = 0.0\n    if p <= 0.0:\n        return (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)\n    return (forward, right, up, 0.0, 0.0, 0.0)",
+ "summary": "Three low parabolic hops (0.4 m apex), each advancing 0.6 m with eased horizontal motion, zig-zagging left 0.3 m, right 0.3 m, then back to centre.",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "errors": [],
+   "code": "def motion(p, ctx):\n    t = max(0.0, min(1.0, p)) * 3.0\n    i = int(math.floor(t))\n    if i > 2:\n        i = 2\n    s = t - i\n    e = s * s * (3.0 - 2.0 * s)\n    if i == 0:\n        a = 0.0\n        b = -0.3\n    elif i == 1:\n        a = -0.3\n        b = 0.3\n    else:\n        a = 0.3\n        b = 0.0\n    forward = 0.6 * (i + e)\n    right = a + (b - a) * e\n    up = 4.0 * 0.4 * s * (1.0 - s)\n    if up < 0.0:\n        up = 0.0\n    if p <= 0.0:\n        return (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)\n    return (forward, right, up, 0.0, 0.0, 0.0)"
+  }
+ ]
+}

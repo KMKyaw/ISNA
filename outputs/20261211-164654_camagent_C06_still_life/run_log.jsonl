@@ -1,0 +1,24 @@
+{"ts": 1796982414.6, "agent": "orchestrator", "event": "spec_loaded", "msg": "outputs/camera_agent_eval/20261211-164456/C06_still_life/scene_spec_with_camera.json"}
+{"ts": 1796982414.95, "agent": "guardrail", "event": "check", "status": "ok", "stage": "scene_spec_text", "flagged": false, "categories": [], "method": "local_screen", "detail": "moderation API unavailable (AuthenticationError); local screen used"}
+{"ts": 1796982414.95, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1796982414.951, "agent": "asset_generation", "event": "cache_hit", "msg": "wooden_chair -> /Users/kaungmyatkyaw/ISNA/assets/images/wooden_chair_006914230d6c3f2a/raw.png"}
+{"ts": 1796982414.951, "agent": "asset_generation", "event": "cache_hit", "msg": "round_table -> /Users/kaungmyatkyaw/ISNA/assets/images/round_table_a8389ec386ca5cb8/raw.png"}
+{"ts": 1796982414.952, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 0.001, "fallbacks": [], "errors": []}
+{"ts": 1796982414.952, "agent": "reconstruction", "event": "start", "msg": "Turn generated object images into 3D meshes (TripoSR) and rig characters (UniRig) on Kaggle GPUs", "uses_llm": false, "allowed_tools": ["kaggle_check", "kaggle_rig_job", "kaggle_run_job"]}
+{"ts": 1796982414.953, "agent": "reconstruction", "event": "cache_hit", "msg": "wooden_chair <- job 20261111-112042-91bdbf"}
+{"ts": 1796982414.954, "agent": "reconstruction", "event": "cache_hit", "msg": "round_table <- job 20261111-112042-91bdbf"}
+{"ts": 1796982414.954, "agent": "reconstruction", "event": "end", "status": "success", "duration_s": 0.002, "fallbacks": [], "errors": []}
+{"ts": 1796982414.956, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1796982415.089, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 0.132}
+{"ts": 1796982415.53, "agent": "scene_builder", "event": "tool_call", "tool": "measure_mesh", "ok": true, "duration_s": 0.441}
+{"ts": 1796982415.53, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 0.574, "fallbacks": [], "errors": []}
+{"ts": 1796982415.531, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1796982415.533, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.003, "fallbacks": [], "errors": []}
+{"ts": 1796982415.536, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_music", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1796982415.538, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.002}
+{"ts": 1796982415.538, "agent": "audio", "event": "end", "status": "success", "duration_s": 0.002, "fallbacks": [], "errors": []}
+{"ts": 1796982415.545, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1796982419.186, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 3.641}
+{"ts": 1796982419.189, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 3.644, "fallbacks": [], "errors": []}
+{"ts": 1796982419.192, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1796982419.198, "agent": "verification", "event": "end", "status": "success", "duration_s": 0.006, "fallbacks": [], "errors": []}

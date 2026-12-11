@@ -1,0 +1,17 @@
+{"ts": 1796982388.782, "agent": "orchestrator", "event": "spec_loaded", "msg": "outputs/camera_agent_eval/20261211-164456/C02_request_orbit/scene_spec_with_camera.json"}
+{"ts": 1796982389.53, "agent": "guardrail", "event": "check", "status": "ok", "stage": "scene_spec_text", "flagged": false, "categories": [], "method": "local_screen", "detail": "moderation API unavailable (AuthenticationError); local screen used"}
+{"ts": 1796982389.531, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1796982389.532, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 0.001, "fallbacks": [], "errors": []}
+{"ts": 1796982389.533, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1796982389.533, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 0.0, "fallbacks": [], "errors": []}
+{"ts": 1796982389.534, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1796982389.54, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.006, "fallbacks": [], "errors": []}
+{"ts": 1796982389.545, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_music", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1796982389.558, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.006}
+{"ts": 1796982389.56, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.002}
+{"ts": 1796982389.561, "agent": "audio", "event": "end", "status": "success", "duration_s": 0.015, "fallbacks": [], "errors": []}
+{"ts": 1796982389.57, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1796982393.825, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 4.256}
+{"ts": 1796982393.834, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 4.264, "fallbacks": [], "errors": []}
+{"ts": 1796982393.838, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1796982393.843, "agent": "verification", "event": "end", "status": "success", "duration_s": 0.005, "fallbacks": [], "errors": []}

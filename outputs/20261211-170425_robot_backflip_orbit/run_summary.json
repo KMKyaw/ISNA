@@ -1,0 +1,546 @@
+{
+  "prompt": "A robot kicks a ball, then does a celebratory backflip; the camera slowly circles around.",
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-170425_robot_backflip_orbit",
+  "aborted": null,
+  "safety_checks": [
+    {
+      "stage": "scene_spec_text",
+      "flagged": false,
+      "categories": [],
+      "method": "local_screen",
+      "detail": "moderation API unavailable (AuthenticationError); local screen used"
+    }
+  ],
+  "scene_id": "robot_kick_backflip_orbit",
+  "total_seconds": 223.8,
+  "agents": {
+    "scene_planner": {
+      "status": "skipped",
+      "fallbacks": [
+        "spec loaded from scenes/robot_backflip_orbit.json"
+      ],
+      "errors": [],
+      "duration_s": 0,
+      "uses_llm": true
+    },
+    "asset_generation": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.001,
+      "uses_llm": false,
+      "metrics": {
+        "new_images": 0
+      }
+    },
+    "reconstruction": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.002,
+      "uses_llm": false,
+      "metrics": {}
+    },
+    "scene_builder": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 1.28,
+      "uses_llm": false,
+      "metrics": {}
+    },
+    "motion_coder": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 10.19,
+      "uses_llm": true,
+      "metrics": {}
+    },
+    "animation": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.006,
+      "uses_llm": false,
+      "metrics": {
+        "n_frames": 180,
+        "n_events": 10,
+        "sound_events": [
+          {
+            "id": "a1_contact",
+            "type": "contact",
+            "sound": "impact",
+            "time": 2.5,
+            "frame": 61,
+            "object": "ball",
+            "action_id": "a1"
+          },
+          {
+            "id": "a3_landing1",
+            "type": "landing",
+            "sound": "thud",
+            "time": 6.48,
+            "frame": 157,
+            "object": "robot",
+            "action_id": "a3"
+          }
+        ]
+      }
+    },
+    "audio": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 5.703,
+      "uses_llm": false,
+      "metrics": {
+        "n_sound_events": 3
+      }
+    },
+    "scene_builder_render": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 202.379,
+      "uses_llm": false,
+      "metrics": {}
+    },
+    "verification": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 1.065,
+      "uses_llm": false,
+      "metrics": {}
+    }
+  },
+  "timings_s": {
+    "asset_generation": 0.001,
+    "reconstruction": 0.002,
+    "scene_builder": 1.28,
+    "motion_coder": 10.19,
+    "animation": 0.006,
+    "audio": 5.703,
+    "scene_builder_render": 202.379,
+    "verification": 1.065
+  },
+  "fallback_levels": [
+    "robot: L2_cached_reconstruction"
+  ],
+  "assets": {
+    "robot": {
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/raw.png",
+      "image_cache": "hit",
+      "asset_id": "robot_1b8e48568efd4dc3",
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.glb",
+      "faces": 71368,
+      "extents": [
+        0.5502,
+        0.5001,
+        0.9473
+      ],
+      "job_id": "20261111-113029-9a1d18",
+      "kaggle_item": {
+        "asset_id": "robot_1b8e48568efd4dc3",
+        "ok": true,
+        "input_sha256": "bce188bf9e00c1c7fc4693bc98731161df0dfc7528464330d759a293b1d15001",
+        "input_sha256_match": true,
+        "inference_s": 4.094,
+        "extract_s": 2.425,
+        "raw_faces": 71372,
+        "components_total": 5,
+        "components_kept": 1,
+        "faces_inverted": true,
+        "volume": 0.03616774797809034,
+        "faces": 71368,
+        "vertices": 35684,
+        "watertight": true,
+        "extents": [
+          0.5501988530158997,
+          0.5000689029693604,
+          0.9473393261432648
+        ],
+        "bounds": [
+          [
+            -0.2894544005393982,
+            -0.23565006256103516,
+            -0.4946320354938507
+          ],
+          [
+            0.26074445247650146,
+            0.2644188404083252,
+            0.45270729064941406
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      },
+      "source_image": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/raw.png",
+      "model": "TripoSR (stabilityai/TripoSR)",
+      "backend": "Kaggle Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+      "registered": "2026-11-11 11:32:59",
+      "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+      "axis_fix_deg": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "provenance": "triposr_kaggle_cached",
+      "level": "L2_cached_reconstruction",
+      "learned_rig": true
+    },
+    "ball": {
+      "provenance": "procedural_primitive",
+      "level": "planner_requested_primitive"
+    }
+  },
+  "final_mp4": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-170425_robot_backflip_orbit/final.mp4",
+  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-170425_robot_backflip_orbit/robot_kick_backflip_orbit.blend",
+  "verification": {
+    "summary": {
+      "pipeline": {
+        "passed": 7,
+        "total": 7,
+        "status": "pass"
+      },
+      "spec": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "assets": {
+        "passed": 3,
+        "total": 3,
+        "status": "pass"
+      },
+      "scene": {
+        "passed": 8,
+        "total": 8,
+        "status": "pass"
+      },
+      "spatial": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "temporal": {
+        "passed": 11,
+        "total": 11,
+        "status": "pass"
+      },
+      "camera": {
+        "passed": 2,
+        "total": 2,
+        "status": "pass"
+      },
+      "audio_sync": {
+        "passed": 6,
+        "total": 6,
+        "status": "pass"
+      },
+      "video": {
+        "passed": 7,
+        "total": 7,
+        "status": "pass"
+      },
+      "semantic": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      }
+    },
+    "groups": {
+      "pipeline": [
+        {
+          "check": "agent:scene_planner",
+          "passed": null,
+          "detail": "skipped",
+          "fallbacks": [
+            "spec loaded from scenes/robot_backflip_orbit.json"
+          ]
+        },
+        {
+          "check": "agent:asset_generation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:reconstruction",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:motion_coder",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:animation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:audio",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder_render",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        }
+      ],
+      "spec": [
+        {
+          "check": "schema_valid",
+          "passed": true,
+          "detail": "2 objects, 4 actions, 1 relations"
+        }
+      ],
+      "assets": [
+        {
+          "check": "robot:image",
+          "passed": true,
+          "detail": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/raw.png"
+        },
+        {
+          "check": "robot:mesh",
+          "passed": true,
+          "detail": "triposr_kaggle_cached: /Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+          "provenance": "triposr_kaggle_cached",
+          "level": "L2_cached_reconstruction"
+        },
+        {
+          "check": "ball:primitive",
+          "passed": true,
+          "detail": "planner requested procedural primitive",
+          "provenance": "procedural_primitive"
+        }
+      ],
+      "scene": [
+        {
+          "check": "robot:imported",
+          "passed": true,
+          "detail": "source=mesh, faces=12000, vcol=Col"
+        },
+        {
+          "check": "robot:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 61"
+        },
+        {
+          "check": "robot:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "robot:above_ground",
+          "passed": true,
+          "detail": "min z -0.019 m"
+        },
+        {
+          "check": "ball:imported",
+          "passed": true,
+          "detail": "source=primitive, faces=None, vcol=None"
+        },
+        {
+          "check": "ball:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 61"
+        },
+        {
+          "check": "ball:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "ball:above_ground",
+          "passed": true,
+          "detail": "min z 0.000 m"
+        }
+      ],
+      "spatial": [
+        {
+          "check": "robot left_of ball",
+          "passed": true,
+          "detail": "subj max-x -2.31 <= obj min-x -0.11 (frame 1)"
+        }
+      ],
+      "temporal": [
+        {
+          "check": "robot:keyframes",
+          "passed": true,
+          "detail": "1276 keyframes"
+        },
+        {
+          "check": "ball:keyframes",
+          "passed": true,
+          "detail": "1260 keyframes"
+        },
+        {
+          "check": "a0:approach_reaches_target",
+          "passed": true,
+          "detail": "moved 2.17 m; end gap 0.10 m (start centre distance 2.62 m)"
+        },
+        {
+          "check": "a1:kick_animated",
+          "passed": true,
+          "detail": "kick keyframed frames 54-63; unirig_learned rig, skeletal deformation 0.494 m"
+        },
+        {
+          "check": "a1:kicking_foot_moves_forward",
+          "passed": true,
+          "detail": "unirig_learned: kicking-leg vertices move 0.270 m forward (local -Y) from wind-up start to contact"
+        },
+        {
+          "check": "a2:roll_displacement",
+          "passed": true,
+          "detail": "moved 3.00 m between frames 59-121"
+        },
+        {
+          "check": "a0:faces_travel_direction",
+          "passed": true,
+          "detail": "median heading error 0.0 deg over 8 moving samples"
+        },
+        {
+          "check": "ball:moves_only_after_contact",
+          "passed": true,
+          "detail": "motion before contact 0.000 m, after 3.00 m (contact frame 61)"
+        },
+        {
+          "check": "a3:custom_motion_generated",
+          "passed": true,
+          "detail": "1 attempt(s); sandbox validation passed: static check + sandbox + output limits"
+        },
+        {
+          "check": "a3:custom_motion_rendered",
+          "passed": true,
+          "detail": "Blender root position vs validated samples: max error 0.1 mm over 9 sampled frames"
+        },
+        {
+          "check": "a3:custom_motion_nontrivial",
+          "passed": true,
+          "detail": "path 0.00 m, max lift 0.80 m, turn 0 deg"
+        }
+      ],
+      "camera": [
+        {
+          "check": "camera:orbit_sweep",
+          "passed": true,
+          "detail": "camera swept 60.0 deg around the scene vs planned 60.0 deg"
+        },
+        {
+          "check": "camera:orbit_radius_constant",
+          "passed": true,
+          "detail": "horizontal radius 9.55-9.55 m"
+        }
+      ],
+      "audio_sync": [
+        {
+          "check": "s0_impact:onset_vs_event",
+          "passed": true,
+          "detail": "expected 2.500s (anim event a1_contact frame 61), measured onset 2.5s, error 0.0 ms (tol 52 ms)",
+          "anchored": true,
+          "planner_offset_s": 0.1
+        },
+        {
+          "check": "s2_land:onset_vs_event",
+          "passed": true,
+          "detail": "expected 6.480s (anim event a3_landing1 frame 157), measured onset 6.484s, error 4.0 ms (tol 52 ms)",
+          "anchored": true,
+          "planner_offset_s": -0.32
+        },
+        {
+          "check": "detected_onsets",
+          "passed": null,
+          "detail": "[0.37, 0.376, 0.496, 0.726, 0.846, 1.132, 2.5, 3.488, 3.496, 3.504, 6.484]"
+        },
+        {
+          "check": "music_bed_present",
+          "passed": true,
+          "detail": "playful bed at 104 bpm: stem RMS 0.057; its gain in the decoded MP4 mix is 1.02 (expected 1.0)"
+        },
+        {
+          "check": "music_ducked_under_dialogue",
+          "passed": true,
+          "detail": "music level during speech vs just before: 0.35"
+        },
+        {
+          "check": "dialogue_0:speech_present",
+          "passed": true,
+          "detail": "\u201cWatch this kick!\u201d by robot at 0.30s for 0.93s: RMS 0.081 vs 0.000 in the 0.25 s before (TTS: macOS say)"
+        },
+        {
+          "check": "dialogue_1:speech_present",
+          "passed": true,
+          "detail": "\u201cGoal!\u201d by robot at 3.40s for 0.43s: RMS 0.072 vs 0.062 in the 0.25 s before (TTS: macOS say)"
+        }
+      ],
+      "video": [
+        {
+          "check": "video_stream",
+          "passed": true,
+          "detail": "h264 640x480"
+        },
+        {
+          "check": "frame_count",
+          "passed": true,
+          "detail": "180 frames (expected 180)"
+        },
+        {
+          "check": "resolution",
+          "passed": true,
+          "detail": "640x480"
+        },
+        {
+          "check": "frame_rate",
+          "passed": true,
+          "detail": "24/1"
+        },
+        {
+          "check": "audio_stream",
+          "passed": true,
+          "detail": "aac"
+        },
+        {
+          "check": "av_duration_match",
+          "passed": true,
+          "detail": "video 7.500s audio 7.500s expected 7.500s"
+        },
+        {
+          "check": "frames_not_blank",
+          "passed": true,
+          "detail": "[{\"t\": 0.0, \"ok\": true, \"std\": 15.74, \"mean\": 169.33}, {\"t\": 3.75, \"ok\": true, \"std\": 15.21, \"mean\": 169.08}, {\"t\": 7.4, \"ok\": true, \"std\": 15.08, \"mean\": 168.5}]"
+        }
+      ],
+      "semantic": [
+        {
+          "check": "llm_judge",
+          "passed": null,
+          "detail": "semantic judge not enabled for this run; semantic correctness NOT established by file checks"
+        }
+      ]
+    }
+  },
+  "timeline_adjustments": [
+    "a1: kick lengthened 0.40s -> 0.60s (min readable kick duration)",
+    "a2: start re-anchored from 2.40s to kick contact 2.50s"
+  ],
+  "billing_ledger_est_total_usd": 0.74,
+  "blender_render_seconds": 187.07
+}

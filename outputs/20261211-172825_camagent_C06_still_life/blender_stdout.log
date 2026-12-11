@@ -1,0 +1,17 @@
+[blender] object wooden_chair: mesh faces=12000
+[blender] object round_table: mesh faces=12000
+Info: Saved as "c06_still_life.blend"
+[blender] saved blend
+00:03.501  render           | Saved: '/Users/kaungmyatkyaw/ISNA/outputs/20261211-172825_camagent_C06_still_life/preview.png'
+[blender] preview rendered (frame 72)
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+PLY import of 'mesh.ply' took 6.13 ms
+PLY import of 'mesh.ply' took 11.36 ms
+
+Blender quit
+
+--- STDERR ---
+/Users/kaungmyatkyaw/ISNA/src/blender/build_scene.py:363: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/Users/kaungmyatkyaw/ISNA/src/blender/build_scene.py:51: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True

@@ -1,0 +1,19 @@
+{
+ "code": "def motion(p, ctx):\n    gap = ctx[\"target_distance_m\"]\n    if gap > 0:\n        D = max(0.0, min(gap - 0.25, 7.5))\n    else:\n        D = 1.5\n    n = 3\n    h = 0.4\n    x = p * n\n    i = int(math.floor(x))\n    if i > n - 1:\n        i = n - 1\n    if i < 0:\n        i = 0\n    s = x - i\n    if s < 0.0:\n        s = 0.0\n    if s > 1.0:\n        s = 1.0\n    e = s * s * (3.0 - 2.0 * s)\n    if i == 0:\n        a = 0.0\n        b = -0.3\n    elif i == 1:\n        a = -0.3\n        b = 0.3\n    else:\n        a = 0.3\n        b = 0.0\n    step = D / n\n    fwd = step * (i + e)\n    right = a + (b - a) * e\n    up = 4.0 * h * s * (1.0 - s)\n    if up < 0.0:\n        up = 0.0\n    r = max(ctx[\"size_m\"] * 0.5, 0.05)\n    pitch = -math.degrees(fwd / r)\n    if pitch < -1080.0:\n        pitch = -1080.0\n    if p <= 0.0:\n        return (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)\n    return (fwd, right, up, 0.0, pitch, 0.0)",
+ "summary": "Same three-hop zig-zag towards the cube, rewritten to pass the checker. The side-to-side offsets (left 0.3 m, right 0.3 m, back to centre) are now chosen with if/else branches instead of a list. Each hop rises 0.4 m on a parabola, the ball rolls forward as it travels, and it lands centred about 0.25 m short of the cube.",
+ "attempts": 2,
+ "history": [
+  {
+   "attempt": 1,
+   "errors": [
+    "static check failed: line 24: only ctx[\"key\"] subscripts with keys ['duration_s', 'height_m', 'size_m', 'target_bearing_deg', 'target_distance_m', 'width_m'] are allowed; line 9: List is not allowed"
+   ],
+   "code": "def motion(p, ctx):\n    gap = ctx[\"target_distance_m\"]\n    if gap > 0:\n        D = max(0.0, min(gap - 0.25, 7.5))\n    else:\n        D = 1.5\n    n = 3\n    h = 0.4\n    lat = [0.0, -0.3, 0.3, 0.0]\n    x = p * n\n    i = int(math.floor(x))\n    if i > n - 1:\n        i = n - 1\n    if i < 0:\n        i = 0\n    s = x - i\n    if s < 0.0:\n        s = 0.0\n    if s > 1.0:\n        s = 1.0\n    e = s * s * (3.0 - 2.0 * s)\n    step = D / n\n    fwd = step * (i + e)\n    right = lat[i] + (lat[i + 1] - lat[i]) * e\n    up = 4.0 * h * s * (1.0 - s)\n    if up < 0.0:\n        up = 0.0\n    r = max(ctx[\"size_m\"] * 0.5, 0.05)\n    pitch = -math.degrees(fwd / r)\n    if pitch < -1080.0:\n        pitch = -1080.0\n    if p <= 0.0:\n        return (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)\n    return (fwd, right, up, 0.0, pitch, 0.0)"
+  },
+  {
+   "attempt": 2,
+   "errors": [],
+   "code": "def motion(p, ctx):\n    gap = ctx[\"target_distance_m\"]\n    if gap > 0:\n        D = max(0.0, min(gap - 0.25, 7.5))\n    else:\n        D = 1.5\n    n = 3\n    h = 0.4\n    x = p * n\n    i = int(math.floor(x))\n    if i > n - 1:\n        i = n - 1\n    if i < 0:\n        i = 0\n    s = x - i\n    if s < 0.0:\n        s = 0.0\n    if s > 1.0:\n        s = 1.0\n    e = s * s * (3.0 - 2.0 * s)\n    if i == 0:\n        a = 0.0\n        b = -0.3\n    elif i == 1:\n        a = -0.3\n        b = 0.3\n    else:\n        a = 0.3\n        b = 0.0\n    step = D / n\n    fwd = step * (i + e)\n    right = a + (b - a) * e\n    up = 4.0 * h * s * (1.0 - s)\n    if up < 0.0:\n        up = 0.0\n    r = max(ctx[\"size_m\"] * 0.5, 0.05)\n    pitch = -math.degrees(fwd / r)\n    if pitch < -1080.0:\n        pitch = -1080.0\n    if p <= 0.0:\n        return (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)\n    return (fwd, right, up, 0.0, pitch, 0.0)"
+  }
+ ]
+}

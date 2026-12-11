@@ -1,0 +1,220 @@
+{
+  "agent": "verification",
+  "status": "success",
+  "output": {
+    "summary": {
+      "pipeline": {
+        "passed": 5,
+        "total": 5,
+        "status": "pass"
+      },
+      "spec": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "assets": {
+        "passed": 2,
+        "total": 2,
+        "status": "pass"
+      },
+      "scene": {
+        "passed": 8,
+        "total": 8,
+        "status": "pass"
+      },
+      "spatial": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "temporal": {
+        "passed": 4,
+        "total": 4,
+        "status": "pass"
+      },
+      "camera": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "audio_sync": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      },
+      "video": {
+        "passed": 0,
+        "total": 1,
+        "status": "fail"
+      },
+      "semantic": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      }
+    },
+    "groups": {
+      "pipeline": [
+        {
+          "check": "agent:scene_planner",
+          "passed": null,
+          "detail": "skipped",
+          "fallbacks": [
+            "spec loaded from /private/tmp/claude-501/s/842090099807/scratchpad/cam_dolly_in.json"
+          ]
+        },
+        {
+          "check": "agent:asset_generation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:animation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:audio",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder_render",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        }
+      ],
+      "spec": [
+        {
+          "check": "schema_valid",
+          "passed": true,
+          "detail": "2 objects, 1 actions, 1 relations"
+        }
+      ],
+      "assets": [
+        {
+          "check": "ball:primitive",
+          "passed": true,
+          "detail": "planner requested procedural primitive",
+          "provenance": "procedural_primitive"
+        },
+        {
+          "check": "cube:primitive",
+          "passed": true,
+          "detail": "planner requested procedural primitive",
+          "provenance": "procedural_primitive"
+        }
+      ],
+      "scene": [
+        {
+          "check": "ball:imported",
+          "passed": true,
+          "detail": "source=primitive, faces=None, vcol=None"
+        },
+        {
+          "check": "ball:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 97"
+        },
+        {
+          "check": "ball:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "ball:above_ground",
+          "passed": true,
+          "detail": "min z 0.000 m"
+        },
+        {
+          "check": "cube:imported",
+          "passed": true,
+          "detail": "source=primitive, faces=None, vcol=None"
+        },
+        {
+          "check": "cube:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 97"
+        },
+        {
+          "check": "cube:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "cube:above_ground",
+          "passed": true,
+          "detail": "min z 0.000 m"
+        }
+      ],
+      "spatial": [
+        {
+          "check": "ball left_of cube",
+          "passed": true,
+          "detail": "subj max-x -2.90 <= obj min-x -0.40 (frame 1)"
+        }
+      ],
+      "temporal": [
+        {
+          "check": "ball:keyframes",
+          "passed": true,
+          "detail": "840 keyframes"
+        },
+        {
+          "check": "cube:keyframes",
+          "passed": true,
+          "detail": "840 keyframes"
+        },
+        {
+          "check": "a0_ball_roll:roll_displacement",
+          "passed": true,
+          "detail": "moved 2.45 m between frames 13-97"
+        },
+        {
+          "check": "cube:static_stays_static",
+          "passed": true,
+          "detail": "drift 0.0000 m"
+        }
+      ],
+      "camera": [
+        {
+          "check": "camera:dolly_in",
+          "passed": true,
+          "detail": "distance to target 8.64 m -> 5.40 m"
+        }
+      ],
+      "audio_sync": [],
+      "video": [
+        {
+          "check": "mp4_exists",
+          "passed": false,
+          "detail": "no MP4 produced"
+        }
+      ],
+      "semantic": [
+        {
+          "check": "llm_judge",
+          "passed": null,
+          "detail": "semantic judge not enabled for this run; semantic correctness NOT established by file checks"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.002,
+  "tool_calls": [],
+  "metrics": {}
+}

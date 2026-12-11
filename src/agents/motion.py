@@ -83,6 +83,7 @@ class Timeline:
     derived_actions: list[dict] = field(default_factory=list)
     adjustments: list[str] = field(default_factory=list)
     kick_windows: list[dict] = field(default_factory=list)       # for skeletal rig
+    custom_motions: list[dict] = field(default_factory=list)     # LLM-written, sandbox-validated
 
 
 @dataclass
@@ -92,6 +93,8 @@ class _ObjState:
     pitch: float = 0.0
     roll_q: tuple = (1.0, 0.0, 0.0, 0.0)
     z_off: float = 0.0
+    bank: float = 0.0               # rotation about the local front axis (custom motions)
+    pivot_center: bool = False      # custom motions rotate about the body centre, not the feet
 
 
 KICK_CONTACT_FRAC = 0.5
@@ -140,11 +143,19 @@ def plan_actions(spec: SceneSpec, tl: Timeline) -> list[Action]:
     return sorted(acts, key=lambda a: a.start_time)
 
 
-def build_timeline(spec: SceneSpec, layout: dict, dims: dict) -> Timeline:
+def build_timeline(spec: SceneSpec, layout: dict, dims: dict, custom: dict | None = None) -> Timeline:
     fps = spec.fps
     n = spec.n_frames
     tl = Timeline(fps=fps, n_frames=n)
+    custom = custom or {}
     acts = plan_actions(spec, tl)
+    for a in acts:
+        if a.type == ActionType.custom:
+            c = custom.get(a.id) or {"status": "missing"}
+            tl.custom_motions.append({k: v for k, v in c.items() if k not in ("samples", "history")}
+                                     | {"action_id": a.id, "status": c.get("status", "missing")})
+            if c.get("status") != "ok":
+                tl.adjustments.append(f"{a.id}: custom motion unavailable ({c.get('status', 'missing')}); actor holds still")
 
     state = {o.id: _ObjState(pos=list(layout[o.id].position),
                              yaw=math.radians(o.rotation_z_deg)) for o in spec.objects}
@@ -174,6 +185,12 @@ def build_timeline(spec: SceneSpec, layout: dict, dims: dict) -> Timeline:
             # rolls until it touches the target: arrival contact at end_time
             tl.events.append(TimedEvent(f"{a.id}_arrival", "contact", SoundType.thud.value,
                                         a.end_time, spec.t2f(a.end_time), a.target, a.id))
+        if a.type == ActionType.custom and (custom.get(a.id) or {}).get("status") == "ok":
+            from src.agents.motion_coder import landings
+            for k, pl in enumerate(landings(custom[a.id]["samples"]), 1):
+                lt = a.start_time + pl * (a.end_time - a.start_time)
+                tl.events.append(TimedEvent(f"{a.id}_landing{k}", "landing", SoundType.thud.value,
+                                            round(lt, 4), spec.t2f(lt), a.actor, a.id))
         if a.type == ActionType.fly:
             tl.events.append(TimedEvent(f"{a.id}_takeoff", "takeoff", None, a.start_time,
                                         spec.t2f(a.start_time), a.actor, a.id))
@@ -192,8 +209,12 @@ def build_timeline(spec: SceneSpec, layout: dict, dims: dict) -> Timeline:
             if t + 1e-9 < a.start_time:
                 continue
             st = state[a.actor]
+            if a.type == ActionType.custom and (custom.get(a.id) or {}).get("status") != "ok":
+                continue
             if a.id not in init:
                 init[a.id] = _init_action(a, st, state, dims, last_kicker_dir, spec)
+                if a.type == ActionType.custom:
+                    init[a.id]["samples"] = custom[a.id]["samples"]
             data = init[a.id]
             p = min(1.0, (t - a.start_time) / (a.end_time - a.start_time))
             prev = applied[a.id]["p"]
@@ -204,11 +225,13 @@ def build_timeline(spec: SceneSpec, layout: dict, dims: dict) -> Timeline:
         for oid, st in state.items():
             q = q_axis_angle((0, 0, 1), st.yaw)
             q = q_mul(q, q_axis_angle((1, 0, 0), st.pitch))
+            if st.bank:
+                q = q_mul(q, q_axis_angle((0, 1, 0), st.bank))
             q = q_norm(q_mul(st.roll_q, q))
             # rolling rotates about the object's centre, but the origin is at
             # bottom-centre: compensate so the centre stays at height h/2
             hc = dims[oid][2] / 2
-            rc = q_rotate(st.roll_q, (0.0, 0.0, hc))
+            rc = q_rotate(q if st.pivot_center else st.roll_q, (0.0, 0.0, hc))
             comp = (-rc[0], -rc[1], hc - rc[2])
             prevq = tl.frames[oid][-1]["quat"] if tl.frames[oid] else None
             if prevq and sum(x * y for x, y in zip(prevq, q)) < 0:
@@ -283,6 +306,15 @@ def _init_action(a: Action, st: _ObjState, state, dims, last_kicker_dir, spec) -
         d["r"] = math.hypot(dx, dy) or 1.0
         d["theta0"] = math.atan2(dy, dx)
         d["sweep"] = math.radians(a.angle_deg if a.angle_deg is not None else 360.0)
+    elif a.type == ActionType.custom:
+        if a.target:                              # with a target, "forward" points at it
+            tp = state[a.target].pos
+            yaw_t = yaw_facing(tp[0] - st.pos[0], tp[1] - st.pos[1])
+            st.yaw = _unwrap(st.yaw, yaw_t)
+            d["yaw0"] = st.yaw
+        d["front"] = (math.sin(st.yaw), -math.cos(st.yaw))
+        d["right"] = (-math.cos(st.yaw), -math.sin(st.yaw))
+        d["pitch0"] = st.pitch
     elif a.type == ActionType.fly:
         d["h"] = a.height_m if a.height_m is not None else 3.0
         d["dist"] = a.distance_m if a.distance_m is not None else 2.0
@@ -350,6 +382,21 @@ def _apply(a: Action, d: dict, st: _ObjState, p0: float, p1: float) -> None:
         st.pos[1] = d["start"][1] + fy * d["dist"] * e
         st.pos[2] = d["start"][2] + d["h"] * e
         st.pitch = -math.radians(12) * math.sin(math.pi * p1)   # nose up during the climb, then level
+    elif a.type == ActionType.custom:
+        S = d["samples"]
+        x = min(max(p1, 0.0), 1.0) * (len(S) - 1)
+        k = min(int(x), len(S) - 2)
+        fr = x - k
+        fwd, rgt, up, turn, pitch, roll = [S[k][i] + (S[k + 1][i] - S[k][i]) * fr for i in range(6)]
+        fx, fy = d["front"]
+        rx, ry = d["right"]
+        st.pos[0] = d["start"][0] + fwd * fx + rgt * rx
+        st.pos[1] = d["start"][1] + fwd * fy + rgt * ry
+        st.pos[2] = d["start"][2] + up
+        st.yaw = d["yaw0"] + math.radians(turn)
+        st.pitch = d["pitch0"] - math.radians(pitch)       # nose-up positive -> negative X rotation
+        st.bank = -math.radians(roll)                       # right-lean positive (local front is -Y)
+        st.pivot_center = True
     elif a.type == ActionType.kick:
         if "yaw_target" in d:
             st.yaw = d["yaw0"] + (d["yaw_target"] - d["yaw0"]) * ease_in_out(min(1.0, p1 / 0.3))
@@ -379,4 +426,5 @@ def timeline_to_json(tl: Timeline) -> dict:
         "derived_actions": tl.derived_actions,
         "adjustments": tl.adjustments,
         "kick_windows": tl.kick_windows,
+        "custom_motions": tl.custom_motions,
     }

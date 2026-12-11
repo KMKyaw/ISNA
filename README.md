@@ -16,6 +16,33 @@ prompt → Scene Planner (LLM, structured outputs) → validated scene graph
 See `docs/architecture.md` (design), `docs/implementation.md` (details and shims),
 `docs/evaluation.md` (measured results), `docs/progress_report.md`, `docs/presentation_outline.md`.
 
+## New in December 2026: LLM-written actions, camera moves, Claude camera agent
+
+- **Custom actions written by an LLM, sandboxed.** An action of type `custom` (for example "a
+  standing backflip" or "hop in a zig-zag") is turned into a pure `motion(p, ctx)` function by
+  Claude (`src/agents/motion_coder.py`). The function goes through an AST allow-list, then runs in
+  an isolated `python -I` subprocess with CPU, memory and file limits. Its samples are checked:
+  finite, smooth (no teleporting), bounded, above the ground. Only the numbers reach Blender, as
+  keyframes, and verification checks that Blender follows them.
+- **Camera moves.** `static`, `track`, `pan`, `orbit`, `dolly_in`, `dolly_out`, `crane`
+  (`CameraSpec.move`). Each move is measured in Blender by the `camera` verification group.
+- **Claude camera agent** (`src/agents/camera_agent.py`). Chooses preset + move through four
+  least-privilege tools (3 read, 1 write, no send). Has a step limit, a per-run and global USD
+  cap, and a kill switch (`src/utils/claude_client.py`). Spec, harness, a 26-case evaluation,
+  failure analysis and audited usage are in `docs/camera_agent/`.
+
+```bash
+ant auth login                       # Claude API sign-in (or set ANTHROPIC_API_KEY)
+.venv/bin/python -m src.main --spec scenes/robot_backflip_orbit.json --no-kaggle --allow-claude
+.venv/bin/python -m src.main --spec scenes/robot_kick_unirig.json --no-kaggle --allow-claude --camera-agent
+.venv/bin/python scripts/eval_camera_agent.py            # 26-case evaluation (billed, capped)
+.venv/bin/python scripts/eval_camera_agent.py --blender outputs/camera_agent_eval/<run>   # Blender re-check, free
+```
+
+Claude spend is capped by `CLAUDE_BUDGET_USD` (default 50) and logged with request ids in
+`outputs/claude_ledger.json` and `outputs/claude_usage.jsonl`. Create `outputs/CLAUDE_KILL` (or set
+`CLAUDE_KILL=1`) to stop all Claude calls.
+
 ## Requirements (as verified on the development machine)
 
 | Component | Version used |
@@ -26,6 +53,7 @@ See `docs/architecture.md` (design), `docs/implementation.md` (details and shims
 | FFmpeg / ffprobe | 7.1.1 |
 | Kaggle CLI | 2.2.4 (OAuth login) |
 | OpenAI Python SDK | 3.49.0 |
+| Anthropic Python SDK / `ant` CLI | 2.20.0 / 2.19.0 |
 
 Kaggle side (recorded by the job report): Tesla T4, torch 2.11 + CUDA 13, transformers 5.20.
 

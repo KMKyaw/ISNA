@@ -1,0 +1,18 @@
+[blender] object robot: mesh faces=12000
+[blender] object ball: primitive faces=512
+Info: Saved as "c23_split_sentence_quantity.blend"
+[blender] saved blend
+00:02.311  render           | Saved: '/Users/kaungmyatkyaw/ISNA/outputs/20261211-172940_camagent_C23_split_sentence_quantity/preview.png'
+[blender] preview rendered (frame 61)
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+PLY import of 'mesh.ply' took 11.45 ms
+
+Blender quit
+
+--- STDERR ---
+/Users/kaungmyatkyaw/ISNA/src/blender/build_scene.py:363: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/Users/kaungmyatkyaw/ISNA/src/blender/build_scene.py:51: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+/Users/kaungmyatkyaw/ISNA/src/blender/build_scene.py:51: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True

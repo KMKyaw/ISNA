@@ -1,0 +1,252 @@
+{
+  "agent": "verification",
+  "status": "success",
+  "output": {
+    "summary": {
+      "pipeline": {
+        "passed": 6,
+        "total": 6,
+        "status": "pass"
+      },
+      "spec": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "assets": {
+        "passed": 3,
+        "total": 3,
+        "status": "pass"
+      },
+      "scene": {
+        "passed": 8,
+        "total": 8,
+        "status": "pass"
+      },
+      "spatial": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "temporal": {
+        "passed": 8,
+        "total": 8,
+        "status": "pass"
+      },
+      "camera": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "audio_sync": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      },
+      "video": {
+        "passed": 0,
+        "total": 1,
+        "status": "fail"
+      },
+      "semantic": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      }
+    },
+    "groups": {
+      "pipeline": [
+        {
+          "check": "agent:scene_planner",
+          "passed": null,
+          "detail": "skipped",
+          "fallbacks": [
+            "spec loaded from outputs/camera_agent_eval/20261211-172513/C10_request_pull_back/scene_spec_with_camera.json"
+          ]
+        },
+        {
+          "check": "agent:asset_generation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:reconstruction",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:animation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:audio",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder_render",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        }
+      ],
+      "spec": [
+        {
+          "check": "schema_valid",
+          "passed": true,
+          "detail": "2 objects, 3 actions, 1 relations"
+        }
+      ],
+      "assets": [
+        {
+          "check": "robot:image",
+          "passed": true,
+          "detail": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/raw.png"
+        },
+        {
+          "check": "robot:mesh",
+          "passed": true,
+          "detail": "triposr_kaggle_cached: /Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+          "provenance": "triposr_kaggle_cached",
+          "level": "L2_cached_reconstruction"
+        },
+        {
+          "check": "ball:primitive",
+          "passed": true,
+          "detail": "planner requested procedural primitive",
+          "provenance": "procedural_primitive"
+        }
+      ],
+      "scene": [
+        {
+          "check": "robot:imported",
+          "passed": true,
+          "detail": "source=mesh, faces=12000, vcol=Col"
+        },
+        {
+          "check": "robot:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 61"
+        },
+        {
+          "check": "robot:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "robot:above_ground",
+          "passed": true,
+          "detail": "min z -0.019 m"
+        },
+        {
+          "check": "ball:imported",
+          "passed": true,
+          "detail": "source=primitive, faces=None, vcol=None"
+        },
+        {
+          "check": "ball:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 61"
+        },
+        {
+          "check": "ball:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "ball:above_ground",
+          "passed": true,
+          "detail": "min z 0.000 m"
+        }
+      ],
+      "spatial": [
+        {
+          "check": "robot left_of ball",
+          "passed": true,
+          "detail": "subj max-x -2.31 <= obj min-x -0.11 (frame 1)"
+        }
+      ],
+      "temporal": [
+        {
+          "check": "robot:keyframes",
+          "passed": true,
+          "detail": "1024 keyframes"
+        },
+        {
+          "check": "ball:keyframes",
+          "passed": true,
+          "detail": "1008 keyframes"
+        },
+        {
+          "check": "a0:approach_reaches_target",
+          "passed": true,
+          "detail": "moved 2.17 m; end gap 0.10 m (start centre distance 2.62 m)"
+        },
+        {
+          "check": "a1:kick_animated",
+          "passed": true,
+          "detail": "kick keyframed frames 54-63; unirig_learned rig, skeletal deformation 0.494 m"
+        },
+        {
+          "check": "a1:kicking_foot_moves_forward",
+          "passed": true,
+          "detail": "unirig_learned: kicking-leg vertices move 0.270 m forward (local -Y) from wind-up start to contact"
+        },
+        {
+          "check": "a2:roll_displacement",
+          "passed": true,
+          "detail": "moved 3.00 m between frames 59-121"
+        },
+        {
+          "check": "a0:faces_travel_direction",
+          "passed": true,
+          "detail": "median heading error 0.0 deg over 8 moving samples"
+        },
+        {
+          "check": "ball:moves_only_after_contact",
+          "passed": true,
+          "detail": "motion before contact 0.000 m, after 3.00 m (contact frame 61)"
+        }
+      ],
+      "camera": [
+        {
+          "check": "camera:dolly_out",
+          "passed": true,
+          "detail": "distance to target 7.14 m -> 11.42 m"
+        }
+      ],
+      "audio_sync": [],
+      "video": [
+        {
+          "check": "mp4_exists",
+          "passed": false,
+          "detail": "no MP4 produced"
+        }
+      ],
+      "semantic": [
+        {
+          "check": "llm_judge",
+          "passed": null,
+          "detail": "semantic judge not enabled for this run; semantic correctness NOT established by file checks"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.001,
+  "tool_calls": [],
+  "metrics": {}
+}

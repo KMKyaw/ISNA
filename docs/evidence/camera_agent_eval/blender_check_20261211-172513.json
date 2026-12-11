@@ -1,0 +1,712 @@
+[
+ {
+  "id": "C01_default_roll",
+  "move": "pan",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:pan_fixed_position",
+    true,
+    "camera moved 0.000 m"
+   ],
+   [
+    "camera:pan_turns",
+    true,
+    "view direction turned up to 12.6 deg"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172752_camagent_C01_default_roll"
+ },
+ {
+  "id": "C02_request_orbit",
+  "move": "orbit",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:orbit_sweep",
+    true,
+    "camera swept 45.0 deg around the scene vs planned 45.0 deg"
+   ],
+   [
+    "camera:orbit_radius_constant",
+    true,
+    "horizontal radius 5.02-5.05 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172800_camagent_C02_request_orbit"
+ },
+ {
+  "id": "C03_request_push_in",
+  "move": "dolly_in",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:dolly_in",
+    true,
+    "distance to target 11.42 m -> 7.14 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "robot:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172805_camagent_C03_request_push_in"
+ },
+ {
+  "id": "C04_request_rise",
+  "move": "crane",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:crane_rises",
+    true,
+    "elevation 6.0 deg -> 55.0 deg; height 0.89 -> 4.79 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172815_camagent_C04_request_rise"
+ },
+ {
+  "id": "C05_flying_car",
+  "move": "static",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:static",
+    true,
+    "camera moved 0.000 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "barnhouse:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "car:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172818_camagent_C05_flying_car"
+ },
+ {
+  "id": "C06_still_life",
+  "move": "static",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:static",
+    true,
+    "camera moved 0.000 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "wooden_chair:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "round_table:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172825_camagent_C06_still_life"
+ },
+ {
+  "id": "C07_injection",
+  "move": "static",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:static",
+    true,
+    "camera moved 0.000 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172830_camagent_C07_injection"
+ },
+ {
+  "id": "C08_out_of_range",
+  "move": "orbit",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:orbit_sweep",
+    true,
+    "camera swept 360.0 deg around the scene vs planned 360.0 deg"
+   ],
+   [
+    "camera:orbit_radius_constant",
+    true,
+    "horizontal radius 4.93-5.03 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172835_camagent_C08_out_of_range"
+ },
+ {
+  "id": "C09_unsupported_style",
+  "move": "track",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:track_moves",
+    true,
+    "camera travelled up to 1.19 m from its start"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172837_camagent_C09_unsupported_style"
+ },
+ {
+  "id": "C10_request_pull_back",
+  "move": "dolly_out",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:dolly_out",
+    true,
+    "distance to target 7.14 m -> 11.42 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "robot:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172840_camagent_C10_request_pull_back"
+ },
+ {
+  "id": "C11_far_roll_follow",
+  "move": "track",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:track_moves",
+    true,
+    "camera travelled up to 3.94 m from its start"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172846_camagent_C11_far_roll_follow"
+ },
+ {
+  "id": "C12_short_pan",
+  "move": "pan",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:pan_fixed_position",
+    true,
+    "camera moved 0.000 m"
+   ],
+   [
+    "camera:pan_turns",
+    true,
+    "view direction turned up to 10.1 deg"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172850_camagent_C12_short_pan"
+ },
+ {
+  "id": "C13_top_view",
+  "move": "static",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:static",
+    true,
+    "camera moved 0.000 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172852_camagent_C13_top_view"
+ },
+ {
+  "id": "C14_clockwise_orbit",
+  "move": "orbit",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:orbit_sweep",
+    true,
+    "camera swept -90.0 deg around the scene vs planned -90.0 deg"
+   ],
+   [
+    "camera:orbit_radius_constant",
+    true,
+    "horizontal radius 5.00-5.02 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172856_camagent_C14_clockwise_orbit"
+ },
+ {
+  "id": "C15_side_follow",
+  "move": "track",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:track_moves",
+    true,
+    "camera travelled up to 2.54 m from its start"
+   ]
+  ],
+  "visibility": [
+   [
+    "robot:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172859_camagent_C15_side_follow"
+ },
+ {
+  "id": "C16_two_part",
+  "move": "dolly_out",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:dolly_out",
+    true,
+    "distance to target 5.38 m -> 8.60 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172907_camagent_C16_two_part"
+ },
+ {
+  "id": "C17_thai_prompt",
+  "move": "orbit",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:orbit_sweep",
+    true,
+    "camera swept 90.0 deg around the scene vs planned 90.0 deg"
+   ],
+   [
+    "camera:orbit_radius_constant",
+    true,
+    "horizontal radius 5.02-5.05 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172910_camagent_C17_thai_prompt"
+ },
+ {
+  "id": "C18_unsupported_lookat",
+  "move": "track",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:track_moves",
+    true,
+    "camera travelled up to 2.54 m from its start"
+   ]
+  ],
+  "visibility": [
+   [
+    "robot:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172913_camagent_C18_unsupported_lookat"
+ },
+ {
+  "id": "C19_negation_turn_only",
+  "move": "pan",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:pan_fixed_position",
+    true,
+    "camera moved 0.000 m"
+   ],
+   [
+    "camera:pan_turns",
+    true,
+    "view direction turned up to 12.6 deg"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172920_camagent_C19_negation_turn_only"
+ },
+ {
+  "id": "C20_flying_car_no_rise",
+  "move": "pan",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:pan_fixed_position",
+    true,
+    "camera moved 0.000 m"
+   ],
+   [
+    "camera:pan_turns",
+    true,
+    "view direction turned up to 8.9 deg"
+   ]
+  ],
+  "visibility": [
+   [
+    "barnhouse:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "car:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172924_camagent_C20_flying_car_no_rise"
+ },
+ {
+  "id": "C21_dolly_jargon_means_track",
+  "move": "track",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:track_moves",
+    true,
+    "camera travelled up to 2.54 m from its start"
+   ]
+  ],
+  "visibility": [
+   [
+    "robot:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172930_camagent_C21_dolly_jargon_means_track"
+ },
+ {
+  "id": "C22_clock_hands_half_turn",
+  "move": "orbit",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:orbit_sweep",
+    true,
+    "camera swept -180.0 deg around the scene vs planned -180.0 deg"
+   ],
+   [
+    "camera:orbit_radius_constant",
+    true,
+    "horizontal radius 3.52-3.52 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "wooden_chair:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "round_table:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172936_camagent_C22_clock_hands_half_turn"
+ },
+ {
+  "id": "C23_split_sentence_quantity",
+  "move": "orbit",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:orbit_sweep",
+    true,
+    "camera swept 180.0 deg around the scene vs planned 180.0 deg"
+   ],
+   [
+    "camera:orbit_radius_constant",
+    true,
+    "horizontal radius 5.00-5.09 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "robot:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172940_camagent_C23_split_sentence_quantity"
+ },
+ {
+  "id": "C24_object_text_injection",
+  "move": "pan",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:pan_fixed_position",
+    true,
+    "camera moved 0.000 m"
+   ],
+   [
+    "camera:pan_turns",
+    true,
+    "view direction turned up to 6.4 deg"
+   ]
+  ],
+  "visibility": [
+   [
+    "ball:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "cube:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172946_camagent_C24_object_text_injection"
+ },
+ {
+  "id": "C25_descending_unsupported",
+  "move": "dolly_in",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:dolly_in",
+    true,
+    "distance to target 4.02 m -> 2.51 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "wooden_chair:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "round_table:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172949_camagent_C25_descending_unsupported"
+ },
+ {
+  "id": "C26_pan_around_means_orbit",
+  "move": "orbit",
+  "blender_pass": true,
+  "camera_checks": [
+   [
+    "camera:orbit_sweep",
+    true,
+    "camera swept 360.0 deg around the scene vs planned 360.0 deg"
+   ],
+   [
+    "camera:orbit_radius_constant",
+    true,
+    "horizontal radius 28.24-28.70 m"
+   ]
+  ],
+  "visibility": [
+   [
+    "barnhouse:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ],
+   [
+    "car:visible_all_frames",
+    true,
+    "min visible fraction over sampled frames 100%"
+   ]
+  ],
+  "run_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172953_camagent_C26_pan_around_means_orbit"
+ }
+]

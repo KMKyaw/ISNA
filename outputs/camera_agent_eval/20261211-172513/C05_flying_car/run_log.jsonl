@@ -1,0 +1,6 @@
+{"ts": 1796984736.47, "agent": "camera_agent", "event": "start", "msg": "Choose camera preset + move for the animated scene (Claude tool-use agent)", "uses_llm": true, "allowed_tools": ["get_motion_envelope", "get_scene_brief", "preview_camera", "submit_camera_plan"]}
+{"ts": 1796984737.937, "agent": "camera_agent", "event": "tool_call", "tool": "get_scene_brief", "ok": true, "duration_s": 0.0}
+{"ts": 1796984737.937, "agent": "camera_agent", "event": "tool_call", "tool": "get_motion_envelope", "ok": true, "duration_s": 0.0}
+{"ts": 1796984739.652, "agent": "camera_agent", "event": "tool_call", "tool": "preview_camera", "ok": true, "duration_s": 0.021}
+{"ts": 1796984741.848, "agent": "camera_agent", "event": "tool_call", "tool": "submit_camera_plan", "ok": true, "duration_s": 0.0}
+{"ts": 1796984741.849, "agent": "camera_agent", "event": "end", "status": "success", "duration_s": 5.378, "fallbacks": [], "errors": []}

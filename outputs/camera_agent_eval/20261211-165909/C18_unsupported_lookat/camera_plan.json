@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "A camera locked on the robot's face in tight close-up isn't supported, so a front tracking shot is the closest match: it follows the robot's approach and kick and keeps both the robot and the rolling ball fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.072,
+  "camera_distance_m": [
+   5.04,
+   5.04
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 37
+ }
+}

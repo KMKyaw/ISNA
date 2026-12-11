@@ -1,6 +1,7 @@
 networkx==3.7
 numpy==2.5.4
 openai==3.49.0
+anthropic==2.20.0
 pillow==13.0.0
 pydantic==2.14.3
 pytest==9.2.0

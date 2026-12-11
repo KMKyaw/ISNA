@@ -1,0 +1,98 @@
+{
+ "stop": "submitted",
+ "steps": 3,
+ "max_steps": 6,
+ "calls": 3,
+ "cost_usd": 0.03082,
+ "run_cap_usd": 0.2,
+ "tokens": {
+  "input": 5990,
+  "output": 343,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "previews": [
+  {
+   "plan": {
+    "preset": "three_quarter",
+    "move": "crane",
+    "move_angle_deg": null
+   },
+   "result": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.121,
+    "camera_distance_m": [
+     5.4,
+     5.4
+    ],
+    "move_as_planned": "crane",
+    "camera_keys": 31
+   }
+  }
+ ],
+ "trace": [
+  {
+   "step": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_scene_brief",
+     "input": {}
+    },
+    {
+     "name": "get_motion_envelope",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "preview_camera",
+     "input": {
+      "preset": "three_quarter",
+      "move": "crane",
+      "move_angle_deg": null
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "submit_camera_plan",
+     "input": {
+      "preset": "three_quarter",
+      "move": "crane",
+      "move_angle_deg": null,
+      "rationale": "The prompt asks for the camera to rise high to reveal the scene, so a crane from the requested three-quarter view does that while keeping the ball and cube fully in frame."
+     }
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "preset": "three_quarter",
+  "move": "crane",
+  "move_angle_deg": null,
+  "rationale": "The prompt asks for the camera to rise high to reveal the scene, so a crane from the requested three-quarter view does that while keeping the ball and cube fully in frame.",
+  "preview": {
+   "min_in_frame": 1.0,
+   "worst_object": null,
+   "worst_frame": null,
+   "min_subject_screen_height": 0.121,
+   "camera_distance_m": [
+    5.4,
+    5.4
+   ],
+   "move_as_planned": "crane",
+   "camera_keys": 31
+  }
+ }
+}

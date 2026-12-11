@@ -1,0 +1,35 @@
+{
+  "robot": {
+    "position": [
+      -2.6220842600568774,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      0.6241685201137546,
+      0.49212290047068746,
+      1.2
+    ],
+    "notes": [
+      "left_of ball (gap 0.80)",
+      "moved to 2.62 m from ball so 'approach' is visible"
+    ],
+    "support": null
+  },
+  "ball": {
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dims": [
+      0.22,
+      0.22,
+      0.22
+    ],
+    "notes": [
+      "layout root"
+    ],
+    "support": null
+  }
+}

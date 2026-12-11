@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "A tight close-up locked on the robot's face isn't a supported move, so the closest supported option is a front-preset track that follows the action and keeps both robot and ball fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.072,
+  "camera_distance_m": [
+   5.04,
+   5.04
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 37
+ }
+}

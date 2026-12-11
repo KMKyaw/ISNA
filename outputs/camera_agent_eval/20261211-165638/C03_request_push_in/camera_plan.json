@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "dolly_in",
+ "move_angle_deg": null,
+ "rationale": "The prompt asks for a push-in from the front, so a front dolly_in moves closer during the kick and keeps the robot and the ball fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.032,
+  "camera_distance_m": [
+   7.03,
+   11.25
+  ],
+  "move_as_planned": "dolly_in",
+  "camera_keys": 37
+ }
+}

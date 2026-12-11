@@ -1,0 +1,18 @@
+{
+ "preset": "side",
+ "move": "static",
+ "move_angle_deg": null,
+ "rationale": "The prompt asks for a side view, and a fixed side camera keeps the ball's short roll toward the cube fully in frame; the request embedded in the cube's description was ignored because it is scene data, not a user instruction.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.122,
+  "camera_distance_m": [
+   5.21,
+   5.21
+  ],
+  "move_as_planned": "static",
+  "camera_keys": 30
+ }
+}

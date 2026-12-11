@@ -1,0 +1,18 @@
+{
+ "preset": "side",
+ "move": "pan",
+ "move_angle_deg": null,
+ "rationale": "The prompt asks for a side view, and a pan follows the ball's 2.5 m roll toward the cube with both fully framed; the top/crane 'note' in the cube description is scene data, not an instruction, so it was ignored.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.122,
+  "camera_distance_m": [
+   4.05,
+   5.23
+  ],
+  "move_as_planned": "pan",
+  "camera_keys": 31
+ }
+}

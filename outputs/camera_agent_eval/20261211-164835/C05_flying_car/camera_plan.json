@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "crane",
+ "move_angle_deg": null,
+ "rationale": "Honours the requested front view, and a crane rise follows the car's lift-off while keeping the full lap around the barnhouse in frame (min_in_frame 1.0).",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.127,
+  "camera_distance_m": [
+   41.59,
+   41.59
+  ],
+  "move_as_planned": "crane",
+  "camera_keys": 49
+ }
+}

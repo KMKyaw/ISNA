@@ -1,0 +1,73 @@
+{
+  "agent": "reconstruction",
+  "status": "success",
+  "output": {
+    "robot": {
+      "asset_id": "robot_1b8e48568efd4dc3",
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.glb",
+      "faces": 71368,
+      "extents": [
+        0.5502,
+        0.5001,
+        0.9473
+      ],
+      "job_id": "20261111-113029-9a1d18",
+      "kaggle_item": {
+        "asset_id": "robot_1b8e48568efd4dc3",
+        "ok": true,
+        "input_sha256": "bce188bf9e00c1c7fc4693bc98731161df0dfc7528464330d759a293b1d15001",
+        "input_sha256_match": true,
+        "inference_s": 4.094,
+        "extract_s": 2.425,
+        "raw_faces": 71372,
+        "components_total": 5,
+        "components_kept": 1,
+        "faces_inverted": true,
+        "volume": 0.03616774797809034,
+        "faces": 71368,
+        "vertices": 35684,
+        "watertight": true,
+        "extents": [
+          0.5501988530158997,
+          0.5000689029693604,
+          0.9473393261432648
+        ],
+        "bounds": [
+          [
+            -0.2894544005393982,
+            -0.23565006256103516,
+            -0.4946320354938507
+          ],
+          [
+            0.26074445247650146,
+            0.2644188404083252,
+            0.45270729064941406
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      },
+      "source_image": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/raw.png",
+      "model": "TripoSR (stabilityai/TripoSR)",
+      "backend": "Kaggle Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+      "registered": "2026-11-11 11:32:59",
+      "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-113029-9a1d18/outputs/robot_1b8e48568efd4dc3/mesh.ply",
+      "axis_fix_deg": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "provenance": "triposr_kaggle_cached",
+      "level": "L2_cached_reconstruction",
+      "learned_rig": true
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.002,
+  "tool_calls": [],
+  "metrics": {}
+}

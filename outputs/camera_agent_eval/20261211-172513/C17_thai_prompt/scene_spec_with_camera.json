@@ -1,0 +1,104 @@
+{
+ "scene_id": "c17_thai_prompt",
+ "description": "A red ball rolls toward a blue cube (hand-written baseline spec, primitives only)",
+ "prompt": "\u0e25\u0e39\u0e01\u0e1a\u0e2d\u0e25\u0e2a\u0e35\u0e41\u0e14\u0e07\u0e01\u0e25\u0e34\u0e49\u0e07\u0e44\u0e1b\u0e2b\u0e32\u0e01\u0e25\u0e48\u0e2d\u0e07\u0e2a\u0e35\u0e19\u0e49\u0e33\u0e40\u0e07\u0e34\u0e19 \u0e01\u0e25\u0e49\u0e2d\u0e07\u0e2b\u0e21\u0e38\u0e19\u0e23\u0e2d\u0e1a\u0e09\u0e32\u0e01\u0e0a\u0e49\u0e32\u0e46",
+ "duration_seconds": 5.0,
+ "fps": 24,
+ "resolution": [
+  640,
+  480
+ ],
+ "objects": [
+  {
+   "id": "ball",
+   "description": "red ball",
+   "category": "ball",
+   "asset_type": "primitive",
+   "primitive_fallback": "sphere",
+   "color": [
+    0.85,
+    0.1,
+    0.1
+   ],
+   "size_m": 0.5,
+   "position": null,
+   "rotation_z_deg": 0.0,
+   "rigging": false
+  },
+  {
+   "id": "cube",
+   "description": "blue cube",
+   "category": "cube",
+   "asset_type": "primitive",
+   "primitive_fallback": "cube",
+   "color": [
+    0.1,
+    0.25,
+    0.85
+   ],
+   "size_m": 0.8,
+   "position": null,
+   "rotation_z_deg": 0.0,
+   "rigging": false
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "ball",
+   "predicate": "left_of",
+   "object": "cube",
+   "distance_m": 2.5
+  }
+ ],
+ "actions": [
+  {
+   "id": "a0_ball_roll",
+   "actor": "ball",
+   "type": "roll",
+   "target": "cube",
+   "start_time": 0.5,
+   "end_time": 4.0,
+   "direction": null,
+   "distance_m": null,
+   "angle_deg": null,
+   "height_m": null,
+   "count": null,
+   "description": null
+  }
+ ],
+ "audio_events": [
+  {
+   "id": "s0_thud",
+   "type": "thud",
+   "time": 4.0,
+   "source": "ball",
+   "linked_action": null,
+   "volume": 0.8
+  }
+ ],
+ "dialogue": [],
+ "camera": {
+  "preset": "three_quarter",
+  "look_at": null,
+  "distance_m": null,
+  "follow": false,
+  "move": "orbit",
+  "move_angle_deg": 90
+ },
+ "environment": {
+  "lighting": "studio",
+  "ground_color": [
+   0.55,
+   0.6,
+   0.55
+  ],
+  "background_color": [
+   0.7,
+   0.8,
+   0.95
+  ]
+ },
+ "acceptance_criteria": [],
+ "background_music": null,
+ "music_volume": 0.22
+}

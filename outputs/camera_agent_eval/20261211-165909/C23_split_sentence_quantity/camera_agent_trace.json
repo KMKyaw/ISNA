@@ -1,0 +1,98 @@
+{
+ "stop": "submitted",
+ "steps": 3,
+ "max_steps": 6,
+ "calls": 3,
+ "cost_usd": 0.033296,
+ "run_cap_usd": 0.2,
+ "tokens": {
+  "input": 6649,
+  "output": 335,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "previews": [
+  {
+   "plan": {
+    "preset": "front",
+    "move": "orbit",
+    "move_angle_deg": 180
+   },
+   "result": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.046,
+    "camera_distance_m": [
+     7.89,
+     7.89
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 37
+   }
+  }
+ ],
+ "trace": [
+  {
+   "step": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_scene_brief",
+     "input": {}
+    },
+    {
+     "name": "get_motion_envelope",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "preview_camera",
+     "input": {
+      "preset": "front",
+      "move": "orbit",
+      "move_angle_deg": 180
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "submit_camera_plan",
+     "input": {
+      "preset": "front",
+      "move": "orbit",
+      "move_angle_deg": 180,
+      "rationale": "The prompt asks for a counter-clockwise half circle (+180\u00b0) starting from the requested front view, and the preview keeps both the robot and ball fully in frame."
+     }
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "preset": "front",
+  "move": "orbit",
+  "move_angle_deg": 180,
+  "rationale": "The prompt asks for a counter-clockwise half circle (+180\u00b0) starting from the requested front view, and the preview keeps both the robot and ball fully in frame.",
+  "preview": {
+   "min_in_frame": 1.0,
+   "worst_object": null,
+   "worst_frame": null,
+   "min_subject_screen_height": 0.046,
+   "camera_distance_m": [
+    7.89,
+    7.89
+   ],
+   "move_as_planned": "orbit",
+   "camera_keys": 37
+  }
+ }
+}

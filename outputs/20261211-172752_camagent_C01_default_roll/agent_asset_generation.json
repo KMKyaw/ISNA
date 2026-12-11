@@ -1,0 +1,13 @@
+{
+  "agent": "asset_generation",
+  "status": "success",
+  "output": {},
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.001,
+  "tool_calls": [],
+  "metrics": {
+    "new_images": 0
+  }
+}

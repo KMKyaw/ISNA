@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "static",
+ "move_angle_deg": null,
+ "rationale": "The requested front view with a static camera keeps the car's full lap around the barnhouse and its rise to 8 m fully in frame, with larger subjects than a crane move.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.154,
+  "camera_distance_m": [
+   35.55,
+   35.55
+  ],
+  "move_as_planned": "static",
+  "camera_keys": 48
+ }
+}

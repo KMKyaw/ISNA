@@ -1,0 +1,46 @@
+{
+  "agent": "audio",
+  "status": "success",
+  "output": {
+    "wav": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172907_camagent_C16_two_part/audio.wav",
+    "sample_rate": 48000,
+    "duration_s": 5.0,
+    "events": [
+      {
+        "id": "s0_thud",
+        "type": "thud",
+        "planned_time": 4.0,
+        "time": 4.0,
+        "frame": 97,
+        "anchored_to": "a0_ball_roll_arrival",
+        "anchor_method": "nearest_contact_same_type",
+        "offset_from_plan_s": 0.0,
+        "volume": 0.8,
+        "derived": false,
+        "duration": null
+      }
+    ],
+    "dialogue": [],
+    "music": null,
+    "license": "procedurally synthesized in this project (numpy); no third-party samples"
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.013,
+  "tool_calls": [
+    {
+      "tool": "synth_sfx",
+      "ok": true,
+      "duration_s": 0.004
+    },
+    {
+      "tool": "write_wav",
+      "ok": true,
+      "duration_s": 0.002
+    }
+  ],
+  "metrics": {
+    "n_sound_events": 1
+  }
+}

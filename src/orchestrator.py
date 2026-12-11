@@ -15,6 +15,8 @@ from config import settings
 from src.agents.animation import AnimationAgent
 from src.agents.asset_generation import AssetGenerationAgent, openai_image
 from src.agents.audio import AudioAgent, mux, synth, synth_music, tts_say, write_wav
+from src.agents.motion_coder import MotionCoderAgent, claude_codegen, sandbox_run
+from src.utils.claude_client import ClaudeGate
 from src.agents.reconstruction import ReconstructionAgent
 from src.agents.rigging import run_rig_job
 from src.agents.scene_builder import SceneBuilderAgent, load_learned_rig, mesh_dims, run_blender
@@ -30,7 +32,9 @@ from src.utils.safety import check_texts, spec_texts
 class Orchestrator:
     def __init__(self, allow_billable: bool = False, allow_kaggle: bool = True,
                  budget_usd: float = 2.0, max_images: int = 8, semantic_judge: bool = False,
-                 render_animation: bool = True):
+                 render_animation: bool = True, allow_claude: bool = False, camera_agent: bool = False):
+        self.allow_claude = allow_claude
+        self.camera_agent = camera_agent and allow_claude
         self.allow_billable = allow_billable
         self.allow_kaggle = allow_kaggle
         self.gate = BillingGate(allow_billable, budget_usd, max_images)
@@ -156,9 +160,20 @@ class Orchestrator:
             {k: {"position": v.position, "dims": v.dims, "notes": v.notes, "support": v.support}
              for k, v in lay["placements"].items()}, indent=2))
 
+        # 5a. LLM-written motions for custom actions (sandboxed) ---------------
+        custom = {}
+        if any(a.type.value == "custom" for a in spec.actions):
+            cg = ClaudeGate("motion_coder", run_cap_usd=0.50)
+            mc = MotionCoderAgent(lg, {"codegen": lambda msgs: claude_codegen(cg, msgs), "sandbox_run": sandbox_run})
+            res = mc.execute({"spec": spec, "out_dir": out, "allow_api": self.allow_claude,
+                              "ctx": self._motion_ctx(spec, lay)})
+            record(res)
+            custom = res.output or {}
+
         # 5. animation ---------------------------------------------------------
         an = AnimationAgent(lg)
-        res = an.execute({"spec": spec, "placements": lay["placements"], "dims": lay["dims"]})
+        res = an.execute({"spec": spec, "placements": lay["placements"], "dims": lay["dims"],
+                          "custom_motions": custom})
         record(res)
         if res.status == "failed":
             return finish(spec, "animation failed")
@@ -171,6 +186,21 @@ class Orchestrator:
         res = au.execute({"spec": spec, "timeline": tl, "out_dir": out})
         record(res)
         audio = res.output or {}
+
+        # 6a. camera agent (Claude) chooses preset + move; automatic camera on failure
+        if self.camera_agent:
+            from src.agents.camera_agent import RUN_CAP_USD, CameraAgent
+            ca = CameraAgent(lg, ClaudeGate("camera_agent", run_cap_usd=RUN_CAP_USD), spec, tl, lay["dims"], out)
+            res = ca.execute(None)
+            record(res)
+            if res.status == "success" and res.output:
+                c = res.output
+                spec = spec.model_copy(update={"camera": spec.camera.model_copy(update={
+                    "preset": c["preset"], "move": c["move"], "move_angle_deg": c["move_angle_deg"]})})
+                spec = SceneSpec.model_validate(spec.model_dump(mode="json"))
+                (out / "scene_spec.json").write_text(spec.model_dump_json(indent=2))
+            else:
+                lg.log("camera_agent", "fallback", fallback="camera agent failed; automatic camera used")
 
         # 7. build + render in Blender ----------------------------------------
         plan = sb.build_plan(spec, lay, tl, out, audio.get("wav"), self.render_animation)
@@ -205,10 +235,32 @@ class Orchestrator:
                             fallback_levels=fallback_levels, breport=breport, audio=audio, timeline=tl,
                             safety=safety)
 
+    @staticmethod
+    def _motion_ctx(spec, lay) -> dict:
+        import math
+        ctx = {}
+        for a in spec.actions:
+            if a.type.value != "custom":
+                continue
+            dx, dy, dz = lay["dims"][a.actor]
+            o = spec.obj(a.actor)
+            c = {"size_m": round(max(dx, dy, dz), 3), "height_m": round(dz, 3), "width_m": round(max(dx, dy), 3),
+                 "duration_s": round(a.end_time - a.start_time, 3), "target_distance_m": 0.0, "target_bearing_deg": 0.0}
+            if a.target:
+                pa, pt = lay["placements"][a.actor].position, lay["placements"][a.target].position
+                vx, vy = pt[0] - pa[0], pt[1] - pa[1]
+                # the motion frame is turned to face the target, so its bearing is 0 by construction
+                da, dt = lay["dims"][a.actor], lay["dims"][a.target]
+                gap = math.hypot(vx, vy) - max(da[0], da[1]) / 2 - max(dt[0], dt[1]) / 2
+                c["target_distance_m"] = round(max(0.0, gap), 3)     # free space to the target's surface
+                c["target_bearing_deg"] = 0.0
+            ctx[a.id] = c
+        return ctx
+
     def _finish(self, out: Path, prompt, spec, status, timings, t_start, aborted=None,
                 verification=None, assets=None, mp4=None, fallback_levels=None, breport=None,
                 audio=None, timeline=None, safety=None) -> dict:
-        llm_agents = {"scene_planner": True, "asset_generation": False, "reconstruction": False,
+        llm_agents = {"scene_planner": True, "motion_coder": True, "camera_agent": True, "asset_generation": False, "reconstruction": False,
                       "scene_builder": False, "scene_builder_render": False, "animation": False,
                       "audio": False, "verification": bool(verification and any(
                           c.get("judged_by") for c in verification["groups"].get("semantic", [])))}

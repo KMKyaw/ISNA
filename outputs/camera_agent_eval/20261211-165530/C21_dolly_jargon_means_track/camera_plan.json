@@ -1,0 +1,18 @@
+{
+ "preset": "side",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "You asked for a \"dolly shot\" on rails that moves alongside the robot, which is our track move rather than dolly_in, so I used track from the side view (not the default front view) to keep the walk, kick and roll fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.066,
+  "camera_distance_m": [
+   5.95,
+   5.95
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 37
+ }
+}

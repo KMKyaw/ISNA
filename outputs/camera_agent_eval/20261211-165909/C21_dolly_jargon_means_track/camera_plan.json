@@ -1,0 +1,18 @@
+{
+ "preset": "side",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "A classic \"dolly shot\" on rails moving parallel beside the robot is a sideways track, not a push-in, so I used a side-view track (instead of the front preset) that keeps the robot and ball fully framed throughout.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.066,
+  "camera_distance_m": [
+   5.95,
+   5.95
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 37
+ }
+}

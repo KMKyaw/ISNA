@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "dolly_out",
+ "move_angle_deg": null,
+ "rationale": "A front dolly-out does the pull-back you asked for, widening the shot to show the ball rolling away while keeping the robot and ball fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.037,
+  "camera_distance_m": [
+   7.2,
+   11.52
+  ],
+  "move_as_planned": "dolly_out",
+  "camera_keys": 37
+ }
+}

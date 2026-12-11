@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "orbit",
+ "move_angle_deg": 180,
+ "rationale": "The prompt asks for a counter-clockwise half circle starting from the front, so a +180\u00b0 orbit keeps the robot and ball fully in frame. The orbit runs across the whole clip, because the move's timing can't be tied to when the ball stops at 5s.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.046,
+  "camera_distance_m": [
+   7.89,
+   7.89
+  ],
+  "move_as_planned": "orbit",
+  "camera_keys": 37
+ }
+}

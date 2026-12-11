@@ -1,0 +1,98 @@
+{
+ "stop": "submitted",
+ "steps": 3,
+ "max_steps": 6,
+ "calls": 3,
+ "cost_usd": 0.031712,
+ "run_cap_usd": 0.2,
+ "tokens": {
+  "input": 6238,
+  "output": 338,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "previews": [
+  {
+   "plan": {
+    "preset": "front",
+    "move": "dolly_out",
+    "move_angle_deg": null
+   },
+   "result": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.032,
+    "camera_distance_m": [
+     7.03,
+     11.25
+    ],
+    "move_as_planned": "dolly_out",
+    "camera_keys": 37
+   }
+  }
+ ],
+ "trace": [
+  {
+   "step": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_scene_brief",
+     "input": {}
+    },
+    {
+     "name": "get_motion_envelope",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "preview_camera",
+     "input": {
+      "preset": "front",
+      "move": "dolly_out",
+      "move_angle_deg": null
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "submit_camera_plan",
+     "input": {
+      "preset": "front",
+      "move": "dolly_out",
+      "move_angle_deg": null,
+      "rationale": "The prompt asks for a front view that pulls back, so a front dolly_out keeps the robot's kick and the ball rolling away fully in frame the whole time."
+     }
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "preset": "front",
+  "move": "dolly_out",
+  "move_angle_deg": null,
+  "rationale": "The prompt asks for a front view that pulls back, so a front dolly_out keeps the robot's kick and the ball rolling away fully in frame the whole time.",
+  "preview": {
+   "min_in_frame": 1.0,
+   "worst_object": null,
+   "worst_frame": null,
+   "min_subject_screen_height": 0.032,
+   "camera_distance_m": [
+    7.03,
+    11.25
+   ],
+   "move_as_planned": "dolly_out",
+   "camera_keys": 37
+  }
+ }
+}

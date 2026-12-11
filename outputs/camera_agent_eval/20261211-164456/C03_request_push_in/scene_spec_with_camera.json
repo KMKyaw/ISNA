@@ -1,0 +1,158 @@
+{
+ "scene_id": "c03_request_push_in",
+ "description": "A humanoid robot walks up to a soccer ball and kicks it; the ball rolls away.",
+ "prompt": "A robot walks up to a ball and kicks it; the camera pushes in on the robot as it kicks.",
+ "duration_seconds": 6.0,
+ "fps": 24,
+ "resolution": [
+  640,
+  480
+ ],
+ "objects": [
+  {
+   "id": "robot",
+   "description": "a small humanoid robot with visible joints and feet, capable of kicking",
+   "category": "robot",
+   "asset_type": "generated_3d",
+   "primitive_fallback": "capsule",
+   "color": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "size_m": 1.2,
+   "position": null,
+   "rotation_z_deg": 0.0,
+   "rigging": true
+  },
+  {
+   "id": "ball",
+   "description": "a standard soccer-style ball (black and white), medium size",
+   "category": "ball",
+   "asset_type": "primitive",
+   "primitive_fallback": "sphere",
+   "color": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "size_m": 0.22,
+   "position": null,
+   "rotation_z_deg": 0.0,
+   "rigging": false
+  }
+ ],
+ "relationships": [
+  {
+   "subject": "robot",
+   "predicate": "left_of",
+   "object": "ball",
+   "distance_m": 0.8
+  }
+ ],
+ "actions": [
+  {
+   "id": "a0",
+   "actor": "robot",
+   "type": "approach",
+   "target": "ball",
+   "start_time": 0.0,
+   "end_time": 2.0,
+   "direction": null,
+   "distance_m": null,
+   "angle_deg": null,
+   "height_m": null,
+   "count": null,
+   "description": null
+  },
+  {
+   "id": "a1",
+   "actor": "robot",
+   "type": "kick",
+   "target": "ball",
+   "start_time": 2.2,
+   "end_time": 2.6,
+   "direction": null,
+   "distance_m": null,
+   "angle_deg": null,
+   "height_m": null,
+   "count": null,
+   "description": null
+  },
+  {
+   "id": "a2",
+   "actor": "ball",
+   "type": "roll",
+   "target": null,
+   "start_time": 2.4,
+   "end_time": 5.0,
+   "direction": null,
+   "distance_m": 3.0,
+   "angle_deg": null,
+   "height_m": null,
+   "count": null,
+   "description": null
+  }
+ ],
+ "audio_events": [
+  {
+   "id": "s0_impact",
+   "type": "impact",
+   "time": 2.4,
+   "source": "ball",
+   "linked_action": "a1",
+   "volume": 0.8
+  },
+  {
+   "id": "s1_roll",
+   "type": "roll",
+   "time": 2.4,
+   "source": "ball",
+   "linked_action": "a2",
+   "volume": 0.8
+  }
+ ],
+ "dialogue": [
+  {
+   "speaker": "robot",
+   "text": "Watch this kick!",
+   "start_time": 0.3
+  },
+  {
+   "speaker": "robot",
+   "text": "Goal!",
+   "start_time": 3.6
+  }
+ ],
+ "camera": {
+  "preset": "front",
+  "look_at": null,
+  "distance_m": null,
+  "follow": false,
+  "move": "dolly_in",
+  "move_angle_deg": null
+ },
+ "environment": {
+  "lighting": "studio",
+  "ground_color": [
+   0.55,
+   0.6,
+   0.55
+  ],
+  "background_color": [
+   0.7,
+   0.8,
+   0.95
+  ]
+ },
+ "acceptance_criteria": [
+  "Robot moves from its starting position and approaches until touching the ball (approach action completes).",
+  "Robot performs a kick action that contacts the ball at time 2.4s (kick midpoint).",
+  "An impact sound is played at 2.4s linked to the kick action.",
+  "After contact (>=2.4s) the ball rolls away for ~3 meters and produces rolling sound.",
+  "Final positions: the ball ends up to the right_of the robot (as seen by the camera).",
+  "The robot says 'Watch this kick!' before the kick and 'Goal!' after the ball rolls away."
+ ],
+ "background_music": "playful",
+ "music_volume": 0.22
+}

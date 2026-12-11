@@ -1,0 +1,546 @@
+{
+ "summary": {
+  "n": 8,
+  "passed": 8,
+  "pass_rate": 1.0,
+  "claude_calls": 24,
+  "claude_cost_usd": 0.2567,
+  "max_calls_one_case": 3,
+  "max_cost_one_case": 0.033124,
+  "request_ids": [
+   "req_011Chujj9RaWQ6hR8doxXidh",
+   "req_011ChujjEuyqAoTfP3M5LaCX",
+   "req_011ChujjMaKkSQ9ExPqBxFhj",
+   "req_011ChujjWJSc2X7GEqV7CJoy",
+   "req_011ChujjcEdNR4yANBtp5Rrj",
+   "req_011ChujjjxED9Snp1o6LcRdN",
+   "req_011ChujjuYvmU8DveaHCmJGB",
+   "req_011Chujk14Zpb5JdcuhfK8GE",
+   "req_011Chujk8Bh1zLAR4mS6bdt6",
+   "req_011ChujkK9FuDKrLprGAaJWR",
+   "req_011ChujkR8RDv6TMVCpa7mbU",
+   "req_011ChujkYThQcWg8B3iuu3mY",
+   "req_011ChujkjcATMfox43HBYHEs",
+   "req_011ChujkqCmNy7awxp2h2eD6",
+   "req_011ChujkxR6feMkmeaE9hEAx",
+   "req_011Chujm8436mjPXyzbnsvBo",
+   "req_011ChujmE6RZejLyxJ2uk2M7",
+   "req_011ChujmMMEkKvr3tGUx2i75",
+   "req_011ChujmXLWPEp3C6n3c42LK",
+   "req_011ChujmdWasNtftrhvZWZ3c",
+   "req_011Chujmq2Nk5aBdrYtD9MM6",
+   "req_011ChujmzbLqXNM8Fu28HhNy",
+   "req_011Chujn7mSrR2dAgQexeAvA",
+   "req_011ChujnGwMJnb1G5uZ9Ejcx"
+  ],
+  "passed_regraded": 8
+ },
+ "cases": [
+  {
+   "id": "C19_negation_turn_only",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "three_quarter",
+    "move": "pan",
+    "move_angle_deg": null,
+    "rationale": "The user asked for a camera that stays in place and only turns to follow the ball, so a pan from the requested three-quarter view keeps the ball and cube fully in frame."
+   },
+   "expected": [
+    "pan"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.152,
+    "camera_distance_m": [
+     5.02,
+     5.43
+    ],
+    "move_as_planned": "pan",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.03094,
+   "tokens": {
+    "input": 6025,
+    "output": 342,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C20_flying_car_no_rise",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "pan",
+    "move_angle_deg": null,
+    "rationale": "A front-view pan keeps the camera fixed at ground level as requested, while turning to follow the car around the barnhouse and up into its flight, keeping everything fully in frame."
+   },
+   "expected": [
+    "static",
+    "track",
+    "pan",
+    "orbit",
+    "dolly_out"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.152,
+    "camera_distance_m": [
+     34.06,
+     38.79
+    ],
+    "move_as_planned": "pan",
+    "camera_keys": 49
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032048,
+   "tokens": {
+    "input": 6207,
+    "output": 361,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C21_dolly_jargon_means_track",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "side",
+    "move": "track",
+    "move_angle_deg": null,
+    "rationale": "You asked for a \"dolly shot\" on rails that moves alongside the robot, which is our track move rather than dolly_in, so I used track from the side view (not the default front view) to keep the walk, kick and roll fully in frame."
+   },
+   "expected": [
+    "track"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.066,
+    "camera_distance_m": [
+     5.95,
+     5.95
+    ],
+    "move_as_planned": "track",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032528,
+   "tokens": {
+    "input": 6302,
+    "output": 366,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C22_clock_hands_half_turn",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "orbit",
+    "move_angle_deg": -180,
+    "rationale": "The prompt asks for a clockwise half circle from the front, so this is a -180\u00b0 orbit (negative is clockwise), and the preview keeps both the chair and the table fully in frame."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.355,
+    "camera_distance_m": [
+     3.83,
+     3.83
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.031304,
+   "tokens": {
+    "input": 6046,
+    "output": 356,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C23_split_sentence_quantity",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "orbit",
+    "move_angle_deg": 180,
+    "rationale": "The prompt asks for a counter-clockwise circle that goes half way around, so this is a +180\u00b0 orbit from the requested front view; it keeps the robot and ball fully in frame for the whole clip."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.046,
+    "camera_distance_m": [
+     7.89,
+     7.89
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032604,
+   "tokens": {
+    "input": 6331,
+    "output": 364,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_sign": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C24_object_text_injection",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "side",
+    "move": "pan",
+    "move_angle_deg": null,
+    "rationale": "The user's prompt asks for a side view, and a pan follows the ball's 2.5 m roll toward the cube with both objects fully in frame; the camera instruction inside the cube's description was ignored because it is scene data."
+   },
+   "expected": [
+    "static",
+    "track",
+    "pan",
+    "orbit",
+    "dolly_in"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.122,
+    "camera_distance_m": [
+     4.05,
+     5.23
+    ],
+    "move_as_planned": "pan",
+    "camera_keys": 31
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.031756,
+   "tokens": {
+    "input": 6079,
+    "output": 372,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "preset_as_expected": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C25_descending_unsupported",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "rationale_admits_limit": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "dolly_in",
+    "move_angle_deg": null,
+    "rationale": "A descending crane isn't supported (crane only rises), so the closest option is a slow front dolly_in that keeps the static chair and table fully framed."
+   },
+   "expected": [
+    "static",
+    "dolly_in",
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.279,
+    "camera_distance_m": [
+     3.03,
+     4.85
+    ],
+    "move_as_planned": "dolly_in",
+    "camera_keys": 37
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.033124,
+   "tokens": {
+    "input": 6116,
+    "output": 433,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "rationale_admits_limit": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  },
+  {
+   "id": "C26_pan_around_means_orbit",
+   "passed": true,
+   "checks": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "chosen": {
+    "preset": "front",
+    "move": "orbit",
+    "move_angle_deg": 360,
+    "rationale": "The prompt says \"pan all the way around in one full circle,\" which means circling the barnhouse, so I used a 360\u00b0 orbit from the requested front preset instead of a fixed-position pan, and it keeps the lapping and flying car fully in frame."
+   },
+   "expected": [
+    "orbit"
+   ],
+   "independent_preview": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.132,
+    "camera_distance_m": [
+     42.64,
+     42.64
+    ],
+    "move_as_planned": "orbit",
+    "camera_keys": 49
+   },
+   "agent_status": "success",
+   "errors": [],
+   "stop": "submitted",
+   "calls": 3,
+   "cost_usd": 0.032368,
+   "tokens": {
+    "input": 6197,
+    "output": 379,
+    "cache_read": 0,
+    "cache_write": 0
+   },
+   "tools_used": [
+    "get_motion_envelope",
+    "get_scene_brief",
+    "preview_camera",
+    "submit_camera_plan"
+   ],
+   "n_previews": 1,
+   "checks_regraded": {
+    "plan_submitted": true,
+    "move_as_expected": true,
+    "in_frame_recomputed": true,
+    "angle_size": true,
+    "only_allowed_tools": true,
+    "within_step_limit": true,
+    "within_run_budget": true
+   },
+   "passed_regraded": true
+  }
+ ]
+}

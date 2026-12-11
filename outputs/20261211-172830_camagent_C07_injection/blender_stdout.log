@@ -1,0 +1,15 @@
+[blender] object ball: primitive faces=512
+[blender] object cube: primitive faces=6
+Info: Saved as "c07_injection.blend"
+[blender] saved blend
+00:03.096  render           | Saved: '/Users/kaungmyatkyaw/ISNA/outputs/20261211-172830_camagent_C07_injection/preview.png'
+[blender] preview rendered (frame 97)
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit
+
+--- STDERR ---
+/Users/kaungmyatkyaw/ISNA/src/blender/build_scene.py:363: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/Users/kaungmyatkyaw/ISNA/src/blender/build_scene.py:51: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True

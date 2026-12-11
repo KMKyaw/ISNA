@@ -1,0 +1,98 @@
+{
+ "stop": "submitted",
+ "steps": 3,
+ "max_steps": 6,
+ "calls": 3,
+ "cost_usd": 0.03236,
+ "run_cap_usd": 0.2,
+ "tokens": {
+  "input": 6380,
+  "output": 342,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "previews": [
+  {
+   "plan": {
+    "preset": "three_quarter",
+    "move": "static",
+    "move_angle_deg": null
+   },
+   "result": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.152,
+    "camera_distance_m": [
+     5.4,
+     5.4
+    ],
+    "move_as_planned": "static",
+    "camera_keys": 30
+   }
+  }
+ ],
+ "trace": [
+  {
+   "step": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_scene_brief",
+     "input": {}
+    },
+    {
+     "name": "get_motion_envelope",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "preview_camera",
+     "input": {
+      "preset": "three_quarter",
+      "move": "static",
+      "move_angle_deg": null
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "submit_camera_plan",
+     "input": {
+      "preset": "three_quarter",
+      "move": "static",
+      "move_angle_deg": null,
+      "rationale": "The user asked for a completely still camera, and a static three-quarter view keeps the rolling ball and the cube fully in frame the whole time (min_in_frame 1.0)."
+     }
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "preset": "three_quarter",
+  "move": "static",
+  "move_angle_deg": null,
+  "rationale": "The user asked for a completely still camera, and a static three-quarter view keeps the rolling ball and the cube fully in frame the whole time (min_in_frame 1.0).",
+  "preview": {
+   "min_in_frame": 1.0,
+   "worst_object": null,
+   "worst_frame": null,
+   "min_subject_screen_height": 0.152,
+   "camera_distance_m": [
+    5.4,
+    5.4
+   ],
+   "move_as_planned": "static",
+   "camera_keys": 30
+  }
+ }
+}

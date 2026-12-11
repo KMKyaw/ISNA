@@ -1,0 +1,1190 @@
+{
+  "agent": "scene_builder_render",
+  "status": "success",
+  "output": {
+    "plan": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-171531_cam2_crane/build_plan.json",
+    "blender_version": "5.3.0",
+    "objects": {
+      "ball": {
+        "source": "primitive",
+        "shape": "sphere",
+        "provenance": "procedural_primitive",
+        "anim_target": "ball",
+        "samples": [
+          {
+            "frame": 1,
+            "heading_deg": 0.0,
+            "root_location": [
+              -3.15,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -3.4,
+              -0.25,
+              0.0
+            ],
+            "bbox_max": [
+              -2.9,
+              0.25,
+              0.5
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 7,
+            "heading_deg": 0.0,
+            "root_location": [
+              -3.15,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -3.4,
+              -0.25,
+              0.0
+            ],
+            "bbox_max": [
+              -2.9,
+              0.25,
+              0.5
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 13,
+            "heading_deg": 0.0,
+            "root_location": [
+              -3.15,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -3.4,
+              -0.25,
+              0.0
+            ],
+            "bbox_max": [
+              -2.9,
+              0.25,
+              0.5
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 19,
+            "heading_deg": 0.0,
+            "root_location": [
+              -3.0564,
+              0.0,
+              0.1953
+            ],
+            "bbox_min": [
+              -3.0624,
+              -0.25,
+              0.0001
+            ],
+            "bbox_max": [
+              -2.5626,
+              0.25,
+              0.4999
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 25,
+            "heading_deg": 0.0,
+            "root_location": [
+              -2.6289,
+              0.0,
+              0.4642
+            ],
+            "bbox_min": [
+              -2.7497,
+              -0.25,
+              0.0003
+            ],
+            "bbox_max": [
+              -2.2503,
+              0.25,
+              0.4997
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 31,
+            "heading_deg": 0.0,
+            "root_location": [
+              -2.0696,
+              0.0,
+              0.4551
+            ],
+            "bbox_min": [
+              -2.4625,
+              -0.25,
+              0.0
+            ],
+            "bbox_max": [
+              -1.9625,
+              0.25,
+              0.5
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 37,
+            "heading_deg": 0.0,
+            "root_location": [
+              -1.701,
+              0.0,
+              0.2281
+            ],
+            "bbox_min": [
+              -2.199,
+              -0.25,
+              0.001
+            ],
+            "bbox_max": [
+              -1.701,
+              0.25,
+              0.499
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 43,
+            "heading_deg": 0.0,
+            "root_location": [
+              -1.5854,
+              0.0,
+              0.0347
+            ],
+            "bbox_min": [
+              -1.9621,
+              -0.25,
+              0.0004
+            ],
+            "bbox_max": [
+              -1.4629,
+              0.25,
+              0.4996
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 49,
+            "heading_deg": 0.0,
+            "root_location": [
+              -1.5779,
+              0.0,
+              0.0124
+            ],
+            "bbox_min": [
+              -1.7493,
+              -0.25,
+              0.0007
+            ],
+            "bbox_max": [
+              -1.2507,
+              0.25,
+              0.4993
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 55,
+            "heading_deg": 0.0,
+            "root_location": [
+              -1.5314,
+              0.0,
+              0.1293
+            ],
+            "bbox_min": [
+              -1.5616,
+              -0.25,
+              0.0009
+            ],
+            "bbox_max": [
+              -1.0634,
+              0.25,
+              0.4991
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 61,
+            "heading_deg": 0.0,
+            "root_location": [
+              -1.3973,
+              0.0,
+              0.2864
+            ],
+            "bbox_min": [
+              -1.3997,
+              -0.25,
+              0.0003
+            ],
+            "bbox_max": [
+              -0.9003,
+              0.25,
+              0.4997
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 67,
+            "heading_deg": 0.0,
+            "root_location": [
+              -1.2043,
+              0.0,
+              0.4103
+            ],
+            "bbox_min": [
+              -1.2615,
+              -0.25,
+              0.001
+            ],
+            "bbox_max": [
+              -0.7635,
+              0.25,
+              0.499
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 73,
+            "heading_deg": 0.0,
+            "root_location": [
+              -1.003,
+              0.0,
+              0.4778
+            ],
+            "bbox_min": [
+              -1.1499,
+              -0.25,
+              0.0001
+            ],
+            "bbox_max": [
+              -0.6501,
+              0.25,
+              0.4999
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 79,
+            "heading_deg": 0.0,
+            "root_location": [
+              -0.8312,
+              0.0,
+              0.4993
+            ],
+            "bbox_min": [
+              -1.0618,
+              -0.25,
+              0.0007
+            ],
+            "bbox_max": [
+              -0.5632,
+              0.25,
+              0.4993
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 85,
+            "heading_deg": 0.0,
+            "root_location": [
+              -0.7064,
+              0.0,
+              0.4962
+            ],
+            "bbox_min": [
+              -0.9999,
+              -0.25,
+              0.0001
+            ],
+            "bbox_max": [
+              -0.5001,
+              0.25,
+              0.4999
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 91,
+            "heading_deg": 0.0,
+            "root_location": [
+              -0.6326,
+              0.0,
+              0.4869
+            ],
+            "bbox_min": [
+              -0.9619,
+              -0.25,
+              0.0006
+            ],
+            "bbox_max": [
+              -0.4631,
+              0.25,
+              0.4994
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 97,
+            "heading_deg": 0.0,
+            "root_location": [
+              -0.6084,
+              0.0,
+              0.4826
+            ],
+            "bbox_min": [
+              -0.95,
+              -0.25,
+              0.0
+            ],
+            "bbox_max": [
+              -0.45,
+              0.25,
+              0.5
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 103,
+            "heading_deg": 0.0,
+            "root_location": [
+              -0.6084,
+              0.0,
+              0.4826
+            ],
+            "bbox_min": [
+              -0.95,
+              -0.25,
+              0.0
+            ],
+            "bbox_max": [
+              -0.45,
+              0.25,
+              0.5
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 109,
+            "heading_deg": 0.0,
+            "root_location": [
+              -0.6084,
+              0.0,
+              0.4826
+            ],
+            "bbox_min": [
+              -0.95,
+              -0.25,
+              0.0
+            ],
+            "bbox_max": [
+              -0.45,
+              0.25,
+              0.5
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 115,
+            "heading_deg": 0.0,
+            "root_location": [
+              -0.6084,
+              0.0,
+              0.4826
+            ],
+            "bbox_min": [
+              -0.95,
+              -0.25,
+              0.0
+            ],
+            "bbox_max": [
+              -0.45,
+              0.25,
+              0.5
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 120,
+            "heading_deg": 0.0,
+            "root_location": [
+              -0.6084,
+              0.0,
+              0.4826
+            ],
+            "bbox_min": [
+              -0.95,
+              -0.25,
+              0.0
+            ],
+            "bbox_max": [
+              -0.45,
+              0.25,
+              0.5
+            ],
+            "visible_fraction": 1.0
+          }
+        ],
+        "keyframes": 840,
+        "dims": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "cube": {
+        "source": "primitive",
+        "shape": "cube",
+        "provenance": "procedural_primitive",
+        "anim_target": "cube",
+        "samples": [
+          {
+            "frame": 1,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 7,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 13,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 19,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 25,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 31,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 37,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 43,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 49,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 55,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 61,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 67,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 73,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 79,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 85,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 91,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 97,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 103,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 109,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 115,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          },
+          {
+            "frame": 120,
+            "heading_deg": 0.0,
+            "root_location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "bbox_min": [
+              -0.4,
+              -0.4,
+              0.0
+            ],
+            "bbox_max": [
+              0.4,
+              0.4,
+              0.8
+            ],
+            "visible_fraction": 1.0
+          }
+        ],
+        "keyframes": 840,
+        "dims": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "engine": "BLENDER_EEVEE",
+    "audio_strip": "sfx",
+    "camera": {
+      "location": [
+        1.1837999820709229,
+        -2.825900077819824,
+        4.905200004577637
+      ],
+      "lens": 35.0,
+      "samples": [
+        {
+          "frame": 1,
+          "location": [
+            0.9499,
+            -4.8998,
+            0.8958
+          ],
+          "forward": [
+            -0.44476,
+            0.88953,
+            -0.10453
+          ]
+        },
+        {
+          "frame": 7,
+          "location": [
+            0.9535,
+            -4.8964,
+            0.9298
+          ],
+          "forward": [
+            -0.44445,
+            0.88893,
+            -0.11071
+          ]
+        },
+        {
+          "frame": 13,
+          "location": [
+            0.985,
+            -4.8858,
+            1.0361
+          ],
+          "forward": [
+            -0.44349,
+            0.88699,
+            -0.1287
+          ]
+        },
+        {
+          "frame": 19,
+          "location": [
+            1.0773,
+            -4.8658,
+            1.2089
+          ],
+          "forward": [
+            -0.44167,
+            0.88337,
+            -0.15681
+          ]
+        },
+        {
+          "frame": 25,
+          "location": [
+            1.2192,
+            -4.8334,
+            1.417
+          ],
+          "forward": [
+            -0.43873,
+            0.87747,
+            -0.19381
+          ]
+        },
+        {
+          "frame": 31,
+          "location": [
+            1.3769,
+            -4.7852,
+            1.661
+          ],
+          "forward": [
+            -0.43435,
+            0.8687,
+            -0.2381
+          ]
+        },
+        {
+          "frame": 37,
+          "location": [
+            1.5022,
+            -4.718,
+            1.9314
+          ],
+          "forward": [
+            -0.42826,
+            0.85653,
+            -0.28802
+          ]
+        },
+        {
+          "frame": 43,
+          "location": [
+            1.5583,
+            -4.6295,
+            2.2111
+          ],
+          "forward": [
+            -0.42028,
+            0.84045,
+            -0.34206
+          ]
+        },
+        {
+          "frame": 49,
+          "location": [
+            1.5546,
+            -4.5187,
+            2.5152
+          ],
+          "forward": [
+            -0.41016,
+            0.82034,
+            -0.39852
+          ]
+        },
+        {
+          "frame": 55,
+          "location": [
+            1.5299,
+            -4.3854,
+            2.8364
+          ],
+          "forward": [
+            -0.39807,
+            0.79614,
+            -0.45574
+          ]
+        },
+        {
+          "frame": 61,
+          "location": [
+            1.5124,
+            -4.2315,
+            3.1621
+          ],
+          "forward": [
+            -0.38411,
+            0.7682,
+            -0.51219
+          ]
+        },
+        {
+          "frame": 67,
+          "location": [
+            1.5066,
+            -4.0604,
+            3.4792
+          ],
+          "forward": [
+            -0.36856,
+            0.73714,
+            -0.56639
+          ]
+        },
+        {
+          "frame": 73,
+          "location": [
+            1.5022,
+            -3.8767,
+            3.7778
+          ],
+          "forward": [
+            -0.3519,
+            0.70379,
+            -0.61712
+          ]
+        },
+        {
+          "frame": 79,
+          "location": [
+            1.4864,
+            -3.6867,
+            4.0466
+          ],
+          "forward": [
+            -0.33464,
+            0.66928,
+            -0.66338
+          ]
+        },
+        {
+          "frame": 85,
+          "location": [
+            1.4523,
+            -3.4973,
+            4.2762
+          ],
+          "forward": [
+            -0.31746,
+            0.63491,
+            -0.70435
+          ]
+        },
+        {
+          "frame": 91,
+          "location": [
+            1.4003,
+            -3.3165,
+            4.4691
+          ],
+          "forward": [
+            -0.30105,
+            0.6021,
+            -0.73949
+          ]
+        },
+        {
+          "frame": 97,
+          "location": [
+            1.3383,
+            -3.1526,
+            4.6271
+          ],
+          "forward": [
+            -0.28617,
+            0.57233,
+            -0.76847
+          ]
+        },
+        {
+          "frame": 103,
+          "location": [
+            1.2765,
+            -3.0139,
+            4.7507
+          ],
+          "forward": [
+            -0.27357,
+            0.54714,
+            -0.79107
+          ]
+        },
+        {
+          "frame": 109,
+          "location": [
+            1.225,
+            -2.9083,
+            4.8393
+          ],
+          "forward": [
+            -0.264,
+            0.52798,
+            -0.80719
+          ]
+        },
+        {
+          "frame": 115,
+          "location": [
+            1.1926,
+            -2.8437,
+            4.8912
+          ],
+          "forward": [
+            -0.25812,
+            0.51624,
+            -0.81662
+          ]
+        },
+        {
+          "frame": 120,
+          "location": [
+            1.1838,
+            -2.8259,
+            4.9052
+          ],
+          "forward": [
+            -0.25652,
+            0.51302,
+            -0.81915
+          ]
+        }
+      ],
+      "move": "crane"
+    },
+    "log": [
+      "   0.07s object ball: primitive faces=512",
+      "   0.07s object cube: primitive faces=6",
+      "   0.24s saved blend",
+      "   1.64s preview rendered (frame 97)"
+    ],
+    "total_seconds": 1.64,
+    "_subprocess": {
+      "returncode": 0,
+      "seconds": 3.48,
+      "log": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-171531_cam2_crane/blender_stdout.log"
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 3.484,
+  "tool_calls": [
+    {
+      "tool": "run_blender",
+      "ok": true,
+      "duration_s": 3.481
+    }
+  ],
+  "metrics": {}
+}

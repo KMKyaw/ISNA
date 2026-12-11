@@ -1,0 +1,23 @@
+{
+  "wav": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172850_camagent_C12_short_pan/audio.wav",
+  "sample_rate": 48000,
+  "duration_s": 1.5,
+  "events": [
+    {
+      "id": "s0_thud",
+      "type": "thud",
+      "planned_time": 1.2,
+      "time": 1.2,
+      "frame": 30,
+      "anchored_to": "a0_ball_roll_arrival",
+      "anchor_method": "nearest_contact_same_type",
+      "offset_from_plan_s": 0.0,
+      "volume": 0.8,
+      "derived": false,
+      "duration": null
+    }
+  ],
+  "dialogue": [],
+  "music": null,
+  "license": "procedurally synthesized in this project (numpy); no third-party samples"
+}

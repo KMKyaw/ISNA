@@ -1,0 +1,556 @@
+% CSC493 final project report -- ACM single-column (acmart, manuscript mode)
+\documentclass[manuscript,screen,nonacm]{acmart}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,frame=single,breaklines=true,
+        keywordstyle=\bfseries,language=Python,showstringspaces=false}
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{End-to-End Audiovisual Generation Using Animatable 3D Assets}
+\subtitle{An agentic pipeline from a natural-language prompt to a verified, animated 3D video with sound\\
+CSC493 Information Systems \& Applications Class Project --- Final Report}
+
+\author{Kaung Myat Kyaw}
+\affiliation{%
+  \department{School of Information Technology}
+  \institution{King Mongkut's University of Technology Thonburi}
+  \city{Bangkok}
+  \country{Thailand}}
+\authornote{Student ID 69130700904. Sole team member.}
+
+\begin{abstract}
+Text-to-video models synthesise every frame with a neural network, which makes objects drift,
+relations hard to control and correctness hard to check. We build the video inside an explicit 3D
+scene instead. A language model turns a prompt into a validated, closed-vocabulary scene
+specification. Each object is drawn by an image model, reconstructed into a mesh by TripoSR on a
+cloud GPU, and, for characters, rigged by UniRig. A deterministic layout solver and an analytic
+motion model then build and animate the scene in Blender, and sound effects, speech and music are
+anchored to the animation's own events before an MP4 is produced.
+
+The pipeline is organised around four agentic-engineering responsibilities: specify, harness,
+verify, control. Every run is checked against measured data from Blender and from the decoded
+video rather than against the plan. In the final runs of ten scenarios every automatic check
+group passes, and sound onsets lie within 0--2\,ms of their animation events.
+
+Two extensions close the project. First, \emph{LLM-written actions}: Claude writes a pure motion
+function for any movement outside the built-in vocabulary. The function is executed only in an
+isolated sandbox, and only its validated samples reach Blender. Second, a \emph{Claude camera
+agent} chooses among seven procedural camera moves through four least-privilege tools. On a
+26-case evaluation set with three runs per case, it passed 78/78 after one prompt fix (76/78 under
+our original grader, which had a matching bug). The failure was found by an LLM critic. A final
+re-run on the shipped code passed 26/26. The agent used 3 model calls and USD~0.03 per run.
+\end{abstract}
+
+\keywords{text-to-video, 3D scene generation, single-image reconstruction, auto-rigging, Blender,
+LLM agents, agentic engineering, verification, audiovisual synchronisation}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+Recent systems generate video directly from text. Mora, for example, coordinates several
+generative models to synthesise and edit video \cite{mora}. Because every frame is regenerated,
+such systems struggle to keep objects, spatial relations and the order of actions consistent over
+time. Benchmarks such as VBench \cite{vbench} and T2V-CompBench \cite{t2vcomp} measure exactly
+these weaknesses.
+
+An alternative is to make the video the way an animator would:
+\begin{itemize}
+\item build or reconstruct 3D assets
+\item place them in a scene
+\item animate them on an explicit timeline
+\item render with a conventional engine
+\end{itemize}
+SceneCraft showed that a language model can turn a description into a scene graph and Blender code
+\cite{scenecraft}. TripoSR reconstructs a mesh from a single image in under a second
+\cite{triposr}. UniRig predicts skeletons and skinning weights for arbitrary meshes \cite{unirig}.
+
+This project asks whether these parts can be joined into one \emph{controlled} pipeline that goes
+from an open-ended prompt to a short, low-poly, animated video with synchronised sound, and whose
+output can be \emph{checked} against what was asked.
+
+We treat the system as an agentic-engineering problem, following the four responsibilities taught
+in the course:
+\begin{itemize}
+\item \textbf{specify} the expected behaviour
+\item \textbf{harness} the models and tools behind explicit permissions
+\item \textbf{verify} the output systematically
+\item \textbf{control} steps, money and failures
+\end{itemize}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item An eight-stage pipeline (Figure~\ref{fig:pipeline}): prompt $\rightarrow$ validated scene
+specification $\rightarrow$ images $\rightarrow$ TripoSR meshes $\rightarrow$ UniRig rigs
+$\rightarrow$ Blender scene, animation and camera $\rightarrow$ event-anchored audio
+$\rightarrow$ MP4. The language model only fills a closed schema; all geometry and timing are
+computed deterministically.
+\item A verification agent with ten check groups that reads \emph{measured} data: Blender's
+evaluated geometry and camera, and audio decoded back from the MP4.
+\item \emph{Sandboxed LLM-written actions}. Claude writes a motion function that passes an AST
+allow-list, runs in an isolated subprocess, and is accepted only if its samples are smooth and
+bounded. Only numbers reach Blender.
+\item Seven procedural camera moves, and a \emph{Claude camera agent} built and reported along the
+specify--harness--verify--control structure. It comes with a 26-case evaluation set, a critic, a
+failure analysis and an audited budget.
+\end{enumerate}
+
+%=====================================================================
+\section{Related Work}
+\paragraph{Neural video generation.}
+Mora is a multi-agent framework for general video generation \cite{mora}. It shares our multi-agent
+structure but synthesises pixels with learned video models. VBench \cite{vbench} and
+T2V-CompBench \cite{t2vcomp} evaluate such models on consistency and compositionality: object
+binding, spatial relations, motion and action order. These are the properties an explicit 3D scene
+gives us by construction.
+
+\paragraph{LLM-driven 3D scenes.}
+SceneCraft turns text into a scene graph and then into Blender Python code, refining the layout
+with visual feedback \cite{scenecraft}. We borrow the scene-graph idea, but the model never writes
+scene code. It fills a schema, and a deterministic solver places objects. Our only LLM-written
+code (Section~\ref{sec:custom}) is a pure numeric function run in a sandbox.
+
+\paragraph{Assets.}
+SDXL-class models generate object images \cite{sdxl}. TripoSR reconstructs a textured mesh from a
+single image with a feed-forward triplane model \cite{triposr}. UniRig \cite{unirig} and Puppeteer
+\cite{puppeteer} predict skeletons and skinning weights for static meshes.
+
+\paragraph{Audio.}
+AudioGen \cite{audiogen} and MusicGen \cite{musicgen} generate sound effects and music from text.
+Our components sit behind tool interfaces so that such models, or a compact language model such as
+Qwen2.5-Coder \cite{qwencoder}, can replace the current ones.
+
+%=====================================================================
+\section{System Overview}
+Figure~\ref{fig:pipeline} shows the pipeline. A single validated \code{SceneSpec} (Pydantic) is the
+source of truth for every agent. It holds:
+\begin{itemize}
+\item objects (description, category, size, whether a generated asset or a primitive, rigging)
+\item seven spatial relations
+\item nine action types: move, approach, rotate, roll, bounce, kick, orbit, fly, custom
+\item sound events, dialogue, a music mood
+\item the camera
+\item acceptance criteria
+\end{itemize}
+Unknown values are rejected at validation time, and every cross-reference (actor, target, linked
+sound) is checked.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3.5mm and 4mm,
+  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,minimum height=9mm,text width=24mm,fill=white},
+  llm/.style={box,fill=blue!8},gpu/.style={box,fill=orange!12},det/.style={box,fill=gray!8},
+  ar/.style={-{Stealth[length=2mm]},thick}]
+\node[llm] (p) {Scene Planner\\\scriptsize LLM, structured output};
+\node[box,right=of p] (a) {Asset Generation\\\scriptsize image model};
+\node[gpu,right=of a] (r) {Reconstruction\\\scriptsize TripoSR, Kaggle T4};
+\node[gpu,right=of r] (g) {Rigging\\\scriptsize UniRig, Kaggle T4};
+\node[det,below=of g] (l) {Layout\\\scriptsize scene-graph solver};
+\node[llm,left=of l] (m) {Motion Coder\\\scriptsize Claude + sandbox};
+\node[det,left=of m] (an) {Animation\\\scriptsize analytic motion};
+\node[det,left=of an] (au) {Audio\\\scriptsize event-anchored};
+\node[llm,below=of au] (c) {Camera Agent\\\scriptsize Claude, 4 tools};
+\node[det,right=of c] (b) {Blender build\\\scriptsize EEVEE render, .blend};
+\node[det,right=of b] (f) {FFmpeg\\\scriptsize H.264 + AAC};
+\node[det,right=of f] (v) {Verification\\\scriptsize 10 measured groups};
+\draw[ar] (p)--(a); \draw[ar] (a)--(r); \draw[ar] (r)--(g); \draw[ar] (g)--(l);
+\draw[ar] (l)--(m); \draw[ar] (m)--(an); \draw[ar] (an)--(au); \draw[ar] (au)--(c);
+\draw[ar] (c)--(b); \draw[ar] (b)--(f); \draw[ar] (f)--(v);
+\end{tikzpicture}
+\caption{Implemented pipeline. Blue: LLM reasoning. Orange: cloud GPU (Kaggle T4). Grey:
+deterministic code. The language and image models are reached through APIs. Only reconstruction
+and rigging need a GPU.}
+\label{fig:pipeline}
+\Description{A flow diagram of twelve stages from Scene Planner to Verification.}
+\end{figure}
+
+\paragraph{Agents and harness.}
+Every agent declares its role, whether it uses an LLM, an allow-list of tools, an attempt limit and
+a timeout. The base class raises \code{ToolPermissionError} for any tool outside the list. Every
+attempt, tool call, error and fallback is appended to a JSONL run log.
+
+Table~\ref{tab:agents} lists the agents. Only three of them reason with an LLM: the planner, the
+motion coder and the camera agent. A fourth, verification, can optionally call a vision judge.
+Anything that is later checked geometrically is computed deterministically on purpose.
+
+\begin{table}[t]
+\caption{Agents, their tools, and whether they use LLM reasoning.}
+\label{tab:agents}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Agent & Allowed tools & LLM \\
+\midrule
+Scene Planner & \code{openai\_structured}, \code{billing\_charge} (repair loop $\le$3) & gpt-5-mini \\
+Asset Generation & \code{openai\_image}, \code{billing\_charge} (image cap, cache first) & -- \\
+Reconstruction & \code{kaggle\_check}, \code{kaggle\_run\_job}, \code{kaggle\_rig\_job} ($\le$2 submissions) & -- \\
+Scene Builder & \code{measure\_mesh}, \code{run\_blender}, \code{load\_learned\_rig} & -- \\
+Motion Coder & \code{codegen} (budget-gated Claude), \code{sandbox\_run} & claude-opus-5-5 \\
+Animation & none (pure computation) & -- \\
+Audio & \code{synth\_sfx}, \code{synth\_music}, \code{tts\_local}, \code{write\_wav}, \code{ffmpeg\_mux} & -- \\
+Camera Agent & \code{get\_scene\_brief}, \code{get\_motion\_envelope}, \code{preview\_camera}, \code{submit\_camera\_plan} & claude-opus-5-5 \\
+Verification & \code{ffprobe}, \code{decode\_audio}, \code{vlm\_judge} (opt-in) & optional judge \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Method}
+\subsection{Planning}
+The Scene Planner calls \code{gpt-5-mini} with structured outputs. The model is constrained to a
+JSON schema whose enumerations are the supported actions, relations, sounds, camera presets and
+moves. The result is converted into a \code{SceneSpec}. If validation fails, the error text is
+returned to the model for at most three repair attempts. A content guardrail moderates the prompt
+and every planner-written text field.
+
+\subsection{Assets: images, reconstruction, rigging}
+\begin{itemize}
+\item \textbf{Images.} Each object the planner marks \code{generated\_3d} is drawn by
+\code{gpt-image-1-mini} on a transparent background with a reconstruction-friendly prompt, then
+cropped and padded as TripoSR expects.
+\item \textbf{Reconstruction.} Images are batched into one private Kaggle dataset version, and a
+private GPU kernel runs TripoSR on a T4. The runner checks the GPU quota first, allows at most two
+submissions, matches the job id and verifies the input hashes of the downloaded meshes. Meshes are
+cached by image SHA-256. Each mesh is decimated to 12k faces, levelled with a stable-pose ground
+alignment, and, for vehicles, turned so that the nose faces its direction of travel.
+\item \textbf{Rigging.} For characters, UniRig runs as a second Kaggle job and returns a skeleton
+(22 bones for the robot) with skinning weights. These are imported into Blender as an armature.
+The kick drives the predicted leg chain. A three-bone procedural rig is the fallback.
+\end{itemize}
+
+\subsection{Layout, animation and audio}
+\begin{itemize}
+\item \textbf{Layout.} A scene-graph solver places bounding boxes so that the requested relations
+hold, solving directional relations before side-agnostic ones.
+\item \textbf{Animation.} An analytic motion model samples every action at 24\,fps: no-slip
+rolling, eased approach to touching distance, parabolic bounces, an orbit along the circle's
+tangent, an eased climb for flying. It also enforces causality: a kicked object starts moving
+exactly at the contact frame. It emits timed events (contacts, bounce contacts, landings,
+take-off).
+\item \textbf{Audio.} The Audio agent anchors every sound to these \emph{animation} events, not to
+the planner's guessed times. It synthesises effects, voices dialogue with local text-to-speech,
+and optionally adds a procedural music bed (calm, playful, upbeat or dramatic) that dips under
+speech. Blender receives a data-only build plan; FFmpeg muxes the frames and audio into the MP4.
+\end{itemize}
+
+\subsection{LLM-written actions in a sandbox}
+\label{sec:custom}
+Built-in actions cannot express ``a backflip'' or ``hop in a zig-zag''. For a \code{custom} action
+the planner writes the motion in words, and the Motion Coder asks Claude for a single pure function:
+\begin{lstlisting}
+def motion(p, ctx):   # p in [0,1]; ctx: actor size, duration, target distance/bearing
+    return (forward_m, right_m, up_m, turn_deg, pitch_deg, roll_deg)
+\end{lstlisting}
+It returns the actor's offset from its starting pose, in the actor's own frame. The code is never
+executed in Blender and never sees \code{bpy}. Four layers protect the pipeline:
+\begin{enumerate}
+\item \textbf{AST allow-list.} Exactly one \code{def motion(p, ctx)}. Allowed: arithmetic,
+\code{if}, \code{for~range}, \code{math.<fn>} from an allow-list, six builtins, and
+\code{ctx["key"]} reads. Rejected: imports, other attributes, dunders, lambdas, comprehensions,
+\code{while}, and strings other than a docstring.
+\item \textbf{Isolated execution.} A separate \code{python -I -S} process with an empty
+environment, a temporary working directory, stripped builtins, a 2\,s CPU limit, memory and
+file-descriptor limits, and a wall timeout.
+\item \textbf{Output validation.} 241 samples are taken over $p\in[0,1]$. They must be finite,
+start at the rest pose, stay within 8\,m horizontally and 0--6\,m vertically with angles below
+1080$^\circ$, and never jump more than 0.25\,m or 30$^\circ$ between consecutive samples
+(no teleporting).
+\item \textbf{Repair and fallback.} Errors go back to the model, for at most three attempts. If
+none succeeds, the actor holds still and the fallback is logged.
+\end{enumerate}
+Validated samples are keyframed, and rotations pivot about the body centre. Landings detected in
+the samples become \code{thud} events for audio anchoring. Verification then compares Blender's
+evaluated root position with the validated samples. Unit tests show that ten escape attempts are
+rejected statically and that a runaway loop is killed by the CPU limit (SIGXCPU).
+
+\subsection{Camera moves}
+The camera planner frames the whole motion envelope. It fits the projected width, height and depth
+of the envelope rather than a bounding sphere. Seven moves are supported:
+\begin{itemize}
+\item \code{static}: fixed
+\item \code{track}: translates with the smoothed action centroid
+\item \code{pan}: fixed position, turning to follow
+\item \code{orbit}: sweeps a given angle around the scene
+\item \code{dolly\_in} and \code{dolly\_out}: 1.6$\times$ to 1.0$\times$ the fit distance and back
+\item \code{crane}: rises from 6$^\circ$ to 55$^\circ$ elevation
+\end{itemize}
+Orbit and crane follow the action. Their aim point is the smoothed action centroid at each key,
+and one distance is chosen: the smallest that frames, from every key's viewing direction, all
+objects as they stand at that key. Framing therefore holds throughout without paying for the
+whole clip's envelope from every angle. Tilted objects are framed by their rotated box.
+Blender reports the camera pose at every sampled frame, and a \emph{camera}
+verification group checks the move on that measurement: sweep angle, constant radius, dolly
+distance ratio, elevation gain, fixed pan position.
+
+\subsection{Verification}
+Ten groups are kept separate so that kinds of correctness are never mixed:
+\begin{itemize}
+\item pipeline
+\item specification
+\item assets
+\item scene (imported, in view, above ground)
+\item spatial relations on measured bounding boxes
+\item temporal checks per action (approach gap, displacement, bounce lift, orbit sweep, fly
+altitude, rotation angle, faces direction of travel, causal kick-then-move, custom motion
+followed)
+\item camera
+\item audio synchronisation (onset detection on the decoded MP4 against the animation event,
+speech energy in each dialogue window, music stem projection and ducking)
+\item video stream
+\item an optional semantic judge
+\end{itemize}
+Semantic correctness is never inferred from the existence of files.
+
+%=====================================================================
+\section{Agentic Engineering Case Study: the Camera Agent}
+To exercise the four responsibilities on one agent end to end, we built the camera as a Claude
+agent (\code{claude-opus-5-5}, Messages API, effort \code{low}, server-side refusal fallback on).
+It uses a hand-written tool loop rather than a hosted agent, so that every call passes our
+permission gate, step limit and budget ledger.
+
+\paragraph{Specify.}
+The specification was written before the code. Goal: choose the preset, move and sweep that best
+show the action, honour any camera request in the prompt, and keep every object in frame. Edge
+cases include an unsupported or out-of-range request (handheld, 720$^\circ$) and instructions
+injected through object text. Eight acceptance criteria cover one valid submission, honouring
+requests, framing before and after rendering, injection resistance, limits, and fallback to the
+automatic camera.
+
+\paragraph{Harness.}
+Four tools, each with least privilege:
+\begin{itemize}
+\item \code{get\_scene\_brief} (read)
+\item \code{get\_motion\_envelope} (read)
+\item \code{preview\_camera} (read: a dry run of the real camera planner plus a pinhole framing
+check; it writes nothing)
+\item \code{submit\_camera\_plan} (write: one JSON file in the run folder; accepted once, and only
+after a passing preview of the identical plan)
+\end{itemize}
+There is no \emph{send} permission. File system, shell, network, Blender and scene editing were
+considered and removed. Tool schemas are \code{strict}.
+
+\paragraph{Verify.}
+Table~\ref{tab:cameval} summarises the 26-case evaluation set. It covers:
+\begin{itemize}
+\item explicit requests and no request
+\item a still life and a flying car
+\item two prompt injections
+\item a 720$^\circ$ request
+\item unsupported styles
+\item top and side views
+\item a clockwise orbit
+\item a Thai-language prompt
+\item eight cases written by an LLM critic
+\end{itemize}
+The grader recomputes framing independently and checks tools, steps and cost. Every case ran
+three times.
+
+The critic (a separate Claude call at high effort, USD~0.12) red-teamed the agent's prompt and
+tools and proposed eight cases, which we reviewed before adding. It exposed the only real failure:
+asked for a shot that ``starts high and slowly descends to eye level'', the agent once chose
+\code{crane}, which only rises, and called it the closest move. Every automatic check passed that
+plan; only the expected answer caught it. Defining ``closest'' in the prompt (the most similar
+result, never the opposite direction, otherwise match the end framing) fixed it: 3/3 runs then
+chose \code{dolly\_in}, with no regressions. Because \code{preview\_camera} calls the camera
+planner, we re-ran all 26 cases after the planner's last change (orbit and crane follow the
+action). They passed 26/26, and so did their Blender re-renders. A second lesson concerned the grader. Two later
+rationales admitted the limit in words our phrase list did not match. We replaced the list with a
+pattern and report both scores.
+
+\begin{table}[t]
+\caption{Camera agent evaluation (claude-opus-5-5, 2026-12-11). Grader scores are shown before /
+after correcting the rationale-matching bug.}
+\label{tab:cameval}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & Runs & Passed \\
+\midrule
+C01--C18, three repeats & 54 & 54 \\
+Critic cases C19--C26, three repeats, before the fix & 24 & 23 \\
+\textbf{All 26 cases, three repeats, after the fix} & \textbf{78} & \textbf{76 / 78} \\
+Blender re-render of C01--C12 choices (camera group + visibility) & 12 & 12 \\
+All 26 cases once, after the camera-planner change & 26 & 26 \\
+Blender re-render of those 26 choices & 26 & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Control.}
+The limits were:
+\begin{itemize}
+\item 6 model calls per run
+\item 3{,}000 output tokens per call
+\item a hard stop at USD~0.20 per run, checked on the \emph{worst case} of the next call before it
+is sent
+\item a project-wide cap (USD~50)
+\item a kill switch
+\end{itemize}
+The ledger, written from each response's \code{usage} field together with its request id, shows
+the following over 183 runs:
+\begin{itemize}
+\item exactly 3 calls in every run
+\item USD~0.030--0.036 per run (mean 0.032)
+\item 6{,}306 input and 357 output tokens per run on average
+\item 549 calls costing USD~5.93, plus USD~0.12 for the critic
+\item zero refusals and zero fallback turns
+\end{itemize}
+
+\paragraph{What each verification layer misses.}
+\begin{itemize}
+\item \textbf{Unit tests} (56, including a fake Claude client) check the mechanism, not the
+judgement: the crane-for-descent plan passes all of them.
+\item The \textbf{evaluation set} sees only what was written down. It inherits the grader's own
+bugs, and three repeats cannot reveal rare errors.
+\item The \textbf{critic} shares the agent's model family and never sees a rendered frame.
+\item The \textbf{human} check (reviewing critic cases and watching the demo videos) does not
+scale.
+\end{itemize}
+
+%=====================================================================
+\section{Evaluation}
+\subsection{Pipeline scenarios}
+Ten scenarios were run end to end:
+\begin{itemize}
+\item a ball rolling to a cube
+\item a robot approaching and kicking a ball
+\item a chair beside a table
+\item a ball bouncing next to a spinning truck
+\item a car circling a barn and taking off
+\item dialogue, music and UniRig variants of the kick
+\end{itemize}
+Three of these runs went through every Level~1 stage from the prompt, with new images and new
+Kaggle jobs. In the final runs every automatic group passes. Some measured values:
+\begin{itemize}
+\item end gap after the approach: 0.05\,m
+\item kicked ball: 0.000\,m of motion before contact, 3.0\,m after
+\item spin: 719.9$^\circ$ of 720$^\circ$
+\item orbit: 357.5$^\circ$ of 360$^\circ$, clearing the barn by 0.46\,m
+\item climb: 7.99\,m of 8\,m
+\item sound onsets in the MP4: 0.0--2.0\,ms from their animation events
+\item music stem gain in the mix: 0.97--0.99
+\item UniRig kick: the foot moves 0.27\,m forward
+\end{itemize}
+The full runs exposed real defects: a 98\,ms sync error, a kick that swung backwards, a violated
+\code{left\_of}, a wobbling truck. Each was found by our own checks, fixed and re-verified.
+
+\subsection{New actions and camera moves}
+Two scenes exercise both extensions end to end, with sound, and are among the sample videos (Figure~\ref{fig:demos}).
+\begin{itemize}
+\item \textbf{Robot kick, then a backflip, with a 60$^\circ$ orbit.} The UniRig-rigged robot
+approaches and kicks the ball, then performs ``a celebratory standing backflip''. Claude wrote
+that motion in one attempt: a 0.8\,m parabolic jump with a 360$^\circ$ eased backward rotation
+and a small crouch before and after. In Blender:
+  \begin{itemize}
+  \item every group passes
+  \item the root follows the validated samples to within 0.1\,mm
+  \item the orbit sweeps 60.0$^\circ$ of 60$^\circ$ at a constant radius of 7.36--7.40\,m
+  \item the landing thud is 0.7\,ms from its animation event, and the kick impact 0.0\,ms
+  \end{itemize}
+\item \textbf{Zig-zag hops towards a cube, with a crane.} Claude's first program was rejected by
+the static checker, because it used a list literal and an unknown \code{ctx} key. The error text
+went back, and the second attempt passed. The ball covers a 3.02\,m path in three 0.40\,m hops
+and stops short of the cube. The crane rises from 6$^\circ$ to 55$^\circ$ elevation, and each of
+the three landings has a bounce sound within 0.0--1.3\,ms of its event.
+\end{itemize}
+The demos also exposed a framing problem that every check had passed. The robot was small in the
+orbit shot, because the camera planner treated the flipping actor's box as upright and planned
+for the whole clip at once. Two fixes went in. Orbit and crane now follow the action. Tilted
+objects are framed by their rotated box. Together they cut the orbit radius from 9.55\,m to
+7.4\,m. Five motion-code requests cost USD~0.11 in total. All seven camera moves were re-measured
+in Blender after the change, and all passed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/backflip_strip.png}\\[2pt]
+\includegraphics[width=\linewidth]{figures/zigzag_strip.png}
+\caption{Frames from the two demos, as rendered in the MP4s. Top, 5.1--6.6\,s: the LLM-written
+backflip (crouch, 0.8\,m jump, full backward turn, landing) under the orbiting camera. Bottom,
+0.5--3.6\,s: the LLM-written zig-zag hops towards the cube while the camera cranes up.}
+\label{fig:demos}
+\Description{Two strips of five frames: a robot doing a backflip, and a red ball hopping towards a blue cube.}
+\end{figure}
+
+
+\subsection{Resources}
+The only GPU work runs on a free Kaggle T4:
+\begin{itemize}
+\item TripoSR: under 1\,s per image after a roughly 31\,s model load, 2.4\,GB peak memory
+\item UniRig: about 3\,minutes per job
+\end{itemize}
+In total this used 0.18 GPU-hours. A full run from a new prompt takes 5--8 minutes, dominated by
+Kaggle queueing and EEVEE rendering on a laptop (0.4--1.7\,s per frame). API spend was:
+\begin{itemize}
+\item OpenAI: an estimated USD~0.74 for planning, images and the judge
+\item Claude: USD~6.16 over 555 calls, mostly the camera-agent evaluation
+\end{itemize}
+
+%=====================================================================
+\section{Limitations and Future Work}
+\begin{itemize}
+\item \textbf{Assets.} Single-view reconstruction is lumpy for smooth shapes and skewed the round
+table's top, and no current check detects shape errors. Rigid meshes cannot spin wheels or rotors.
+\item \textbf{Semantics.} The vision judge proved noisy and sensitive to its prompt. A human
+rating study and a side-by-side comparison with a text-to-video model are still to be done.
+\item \textbf{Custom actions.} They move the whole body as a rigid object; they do not yet drive
+bones.
+\item \textbf{Camera agent.} It cannot aim at one object or express descending and compound
+moves. The framing check is weak evidence, because the planner frames everything by design.
+\item \textbf{Scale.} The test set is small, so no statistical claim is made about open-ended
+prompts. Low-resource, CPU-only operation (objective~(e) of the proposal) was not pursued: the
+system relies on cloud APIs and a cloud GPU.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+Building the video in an explicit 3D scene turns many hard generative problems into checkable
+engineering ones. Relations, order, timing and synchronisation become properties we can
+\emph{measure} on Blender's geometry and the decoded audio. Treating each component as an agent
+with a specification, a least-privilege harness, layered verification and hard limits made the
+system both extensible and auditable. An LLM may write motion code, but only inside a sandbox. An
+LLM may direct the camera, but only through four tools, and its one real failure was found by a
+critic and fixed with a measurable effect.
+
+\paragraph{Use of AI tools.}
+The design decisions, the accounts and budget authorisations, and the review of all results are
+the student's own. The implementation, debugging and documentation were produced with an AI coding
+assistant (Claude Code) under the student's direction.
+
+\paragraph{Artifacts.}
+Code, scene specifications, evaluation sets, logs and sample videos:
+REPO-PLACEHOLDER. Demonstration videos: \url{https://youtu.be/QxFZYbSbEGI}.
+
+\bibliographystyle{ACM-Reference-Format}
+\begin{thebibliography}{11}
+\bibitem{mora} Zhengqing Yuan, Yixin Liu, Yihan Cao, Weixiang Sun, Haolong Jia, Ruoxi Chen, et al. 2024.
+Mora: Enabling Generalist Video Generation via a Multi-Agent Framework. arXiv:2403.13248.
+\bibitem{scenecraft} Ziniu Hu, Ahmet Iscen, Aashi Jain, Thomas Kipf, Yisong Yue, David A. Ross, et al. 2024.
+SceneCraft: An LLM Agent for Synthesizing 3D Scenes as Blender Code. In \emph{ICML}, 19252--19282.
+\bibitem{triposr} Dmitry Tochilkin, David Pankratz, Zexiang Liu, Zixuan Huang, Adam Letts, Yangguang Li, et al. 2024.
+TripoSR: Fast 3D Object Reconstruction from a Single Image. arXiv:2403.02151.
+\bibitem{sdxl} Dustin Podell, Zion English, Kyle Lacey, Andreas Blattmann, Tim Dockhorn, Jonas M\"uller, et al. 2024.
+SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis. In \emph{ICLR}.
+\bibitem{unirig} Jia-Peng Zhang, Cheng-Feng Pu, Meng-Hao Guo, Yan-Pei Cao, and Shi-Min Hu. 2025.
+One Model to Rig Them All: Diverse Skeleton Rigging with UniRig. \emph{ACM Trans. Graph.} 44, 4, 1--18.
+\bibitem{puppeteer} Chaoyue Song, Xiu Li, Fan Yang, Zhongcong Xu, Jiacheng Wei, Fayao Liu, et al. 2025.
+Puppeteer: Rig and Animate Your 3D Models. In \emph{NeurIPS} 38, 72152--72184.
+\bibitem{qwencoder} Binyuan Hui, Jian Yang, Zeyu Cui, Jiaxi Yang, Dayiheng Liu, Lei Zhang, et al. 2024.
+Qwen2.5-Coder Technical Report. arXiv:2409.12186.
+\bibitem{audiogen} Felix Kreuk, Gabriel Synnaeve, Adam Polyak, Uriel Singer, Alexandre D\'efossez, Jade Copet, et al. 2022.
+AudioGen: Textually Guided Audio Generation. arXiv:2209.15352.
+\bibitem{musicgen} Jade Copet, Felix Kreuk, Itai Gat, Tal Remez, David Kant, Gabriel Synnaeve, et al. 2023.
+Simple and Controllable Music Generation. In \emph{NeurIPS} 36, 47704--47720.
+\bibitem{vbench} Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, et al. 2024.
+VBench: Comprehensive Benchmark Suite for Video Generative Models. In \emph{CVPR}. arXiv:2311.17982.
+\bibitem{t2vcomp} Kaiyue Sun, Kaiyi Huang, Xian Liu, Yue Wu, Zihan Xu, Zhenguo Li, and Xihui Liu. 2024.
+T2V-CompBench: A Comprehensive Benchmark for Compositional Text-to-Video Generation. arXiv:2407.14505.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,486 @@
+{
+  "prompt": "A car laps the barnhouse and flies up; the camera pans all the way around the barnhouse in one full circle.",
+  "output_dir": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172953_camagent_C26_pan_around_means_orbit",
+  "aborted": null,
+  "safety_checks": [
+    {
+      "stage": "scene_spec_text",
+      "flagged": false,
+      "categories": [],
+      "method": "local_screen",
+      "detail": "moderation API unavailable (AuthenticationError); local screen used"
+    }
+  ],
+  "scene_id": "c26_pan_around_means_orbit",
+  "total_seconds": 5.5,
+  "agents": {
+    "scene_planner": {
+      "status": "skipped",
+      "fallbacks": [
+        "spec loaded from outputs/camera_agent_eval/20261211-172513/C26_pan_around_means_orbit/scene_spec_with_camera.json"
+      ],
+      "errors": [],
+      "duration_s": 0,
+      "uses_llm": true
+    },
+    "asset_generation": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.001,
+      "uses_llm": false,
+      "metrics": {
+        "new_images": 0
+      }
+    },
+    "reconstruction": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.002,
+      "uses_llm": false,
+      "metrics": {}
+    },
+    "scene_builder": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.627,
+      "uses_llm": false,
+      "metrics": {}
+    },
+    "animation": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.005,
+      "uses_llm": false,
+      "metrics": {
+        "n_frames": 192,
+        "n_events": 5,
+        "sound_events": []
+      }
+    },
+    "audio": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.123,
+      "uses_llm": false,
+      "metrics": {
+        "n_sound_events": 2
+      }
+    },
+    "scene_builder_render": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 4.444,
+      "uses_llm": false,
+      "metrics": {}
+    },
+    "verification": {
+      "status": "success",
+      "fallbacks": [],
+      "errors": [],
+      "duration_s": 0.001,
+      "uses_llm": false,
+      "metrics": {}
+    }
+  },
+  "timings_s": {
+    "asset_generation": 0.001,
+    "reconstruction": 0.002,
+    "scene_builder": 0.627,
+    "animation": 0.005,
+    "audio": 0.123,
+    "scene_builder_render": 4.444,
+    "verification": 0.001
+  },
+  "fallback_levels": [
+    "barnhouse: L2_cached_reconstruction",
+    "car: L2_cached_reconstruction"
+  ],
+  "assets": {
+    "barnhouse": {
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/barnhouse_54e6d5af5c40ac6c/raw.png",
+      "image_cache": "hit",
+      "asset_id": "barnhouse_54e6d5af5c40ac6c",
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/barnhouse_54e6d5af5c40ac6c/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/barnhouse_54e6d5af5c40ac6c/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/barnhouse_54e6d5af5c40ac6c/mesh.glb",
+      "faces": 124404,
+      "extents": [
+        0.8578,
+        0.8318,
+        0.7856
+      ],
+      "job_id": "20261111-124237-2cf168",
+      "kaggle_item": {
+        "asset_id": "barnhouse_54e6d5af5c40ac6c",
+        "ok": true,
+        "input_sha256": "267e4c84e4ee798281ecb5856b537e06142de6babca2db962f5c0b019863135f",
+        "input_sha256_match": true,
+        "inference_s": 5.774,
+        "extract_s": 2.498,
+        "raw_faces": 124404,
+        "faces_inverted": true,
+        "volume": 0.15910105440117034,
+        "faces": 124404,
+        "vertices": 62204,
+        "watertight": true,
+        "extents": [
+          0.8578351140022278,
+          0.8318301141262054,
+          0.7855767011642456
+        ],
+        "bounds": [
+          [
+            -0.41224008798599243,
+            -0.4326981008052826,
+            -0.2899763584136963
+          ],
+          [
+            0.44559502601623535,
+            0.39913201332092285,
+            0.4956003427505493
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      },
+      "source_image": "/Users/kaungmyatkyaw/ISNA/assets/images/barnhouse_54e6d5af5c40ac6c/raw.png",
+      "model": "TripoSR (stabilityai/TripoSR)",
+      "backend": "Kaggle Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+      "registered": "2026-11-11 12:45:36",
+      "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/barnhouse_54e6d5af5c40ac6c/mesh.ply",
+      "axis_fix_deg": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "provenance": "triposr_kaggle_cached",
+      "level": "L2_cached_reconstruction"
+    },
+    "car": {
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/car_cca13bfe1b3951ef/raw.png",
+      "image_cache": "hit",
+      "asset_id": "car_cca13bfe1b3951ef",
+      "mesh_obj": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/car_cca13bfe1b3951ef/mesh.obj",
+      "mesh_ply": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/car_cca13bfe1b3951ef/mesh.ply",
+      "mesh_glb": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/car_cca13bfe1b3951ef/mesh.glb",
+      "faces": 148310,
+      "extents": [
+        0.9273,
+        0.9903,
+        0.6854
+      ],
+      "job_id": "20261111-124237-2cf168",
+      "kaggle_item": {
+        "asset_id": "car_cca13bfe1b3951ef",
+        "ok": true,
+        "input_sha256": "48f5018728c258e567c856b22e387fa49b5409937cec126e6c35644ada188410",
+        "input_sha256_match": true,
+        "inference_s": 0.844,
+        "extract_s": 2.255,
+        "raw_faces": 148378,
+        "components_total": 3,
+        "components_kept": 1,
+        "faces_inverted": true,
+        "volume": 0.1379577590901597,
+        "faces": 148310,
+        "vertices": 74111,
+        "watertight": true,
+        "extents": [
+          0.9272862076759338,
+          0.9902788698673248,
+          0.6853547096252441
+        ],
+        "bounds": [
+          [
+            -0.4462936520576477,
+            -0.42727532982826233,
+            -0.3618338108062744
+          ],
+          [
+            0.48099255561828613,
+            0.5630035400390625,
+            0.3235208988189697
+          ]
+        ],
+        "has_vertex_colors": true,
+        "peak_gpu_mem_mb": 2379.5
+      },
+      "source_image": "/Users/kaungmyatkyaw/ISNA/assets/images/car_cca13bfe1b3951ef/raw.png",
+      "model": "TripoSR (stabilityai/TripoSR)",
+      "backend": "Kaggle Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+      "registered": "2026-11-11 12:45:36",
+      "mesh_path": "/Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/car_cca13bfe1b3951ef/mesh.ply",
+      "axis_fix_deg": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "provenance": "triposr_kaggle_cached",
+      "level": "L2_cached_reconstruction"
+    }
+  },
+  "final_mp4": null,
+  "blend": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172953_camagent_C26_pan_around_means_orbit/c26_pan_around_means_orbit.blend",
+  "verification": {
+    "summary": {
+      "pipeline": {
+        "passed": 6,
+        "total": 6,
+        "status": "pass"
+      },
+      "spec": {
+        "passed": 1,
+        "total": 1,
+        "status": "pass"
+      },
+      "assets": {
+        "passed": 4,
+        "total": 4,
+        "status": "pass"
+      },
+      "scene": {
+        "passed": 8,
+        "total": 8,
+        "status": "pass"
+      },
+      "spatial": {
+        "passed": 2,
+        "total": 2,
+        "status": "pass"
+      },
+      "temporal": {
+        "passed": 7,
+        "total": 7,
+        "status": "pass"
+      },
+      "camera": {
+        "passed": 2,
+        "total": 2,
+        "status": "pass"
+      },
+      "audio_sync": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      },
+      "video": {
+        "passed": 0,
+        "total": 1,
+        "status": "fail"
+      },
+      "semantic": {
+        "passed": 0,
+        "total": 0,
+        "status": "n/a"
+      }
+    },
+    "groups": {
+      "pipeline": [
+        {
+          "check": "agent:scene_planner",
+          "passed": null,
+          "detail": "skipped",
+          "fallbacks": [
+            "spec loaded from outputs/camera_agent_eval/20261211-172513/C26_pan_around_means_orbit/scene_spec_with_camera.json"
+          ]
+        },
+        {
+          "check": "agent:asset_generation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:reconstruction",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:animation",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:audio",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        },
+        {
+          "check": "agent:scene_builder_render",
+          "passed": true,
+          "detail": "success",
+          "fallbacks": []
+        }
+      ],
+      "spec": [
+        {
+          "check": "schema_valid",
+          "passed": true,
+          "detail": "2 objects, 2 actions, 2 relations"
+        }
+      ],
+      "assets": [
+        {
+          "check": "barnhouse:image",
+          "passed": true,
+          "detail": "/Users/kaungmyatkyaw/ISNA/assets/images/barnhouse_54e6d5af5c40ac6c/raw.png"
+        },
+        {
+          "check": "barnhouse:mesh",
+          "passed": true,
+          "detail": "triposr_kaggle_cached: /Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/barnhouse_54e6d5af5c40ac6c/mesh.ply",
+          "provenance": "triposr_kaggle_cached",
+          "level": "L2_cached_reconstruction"
+        },
+        {
+          "check": "car:image",
+          "passed": true,
+          "detail": "/Users/kaungmyatkyaw/ISNA/assets/images/car_cca13bfe1b3951ef/raw.png"
+        },
+        {
+          "check": "car:mesh",
+          "passed": true,
+          "detail": "triposr_kaggle_cached: /Users/kaungmyatkyaw/ISNA/assets/meshes/kaggle_jobs/20261111-124237-2cf168/outputs/car_cca13bfe1b3951ef/mesh.ply",
+          "provenance": "triposr_kaggle_cached",
+          "level": "L2_cached_reconstruction"
+        }
+      ],
+      "scene": [
+        {
+          "check": "barnhouse:imported",
+          "passed": true,
+          "detail": "source=mesh, faces=12000, vcol=Col"
+        },
+        {
+          "check": "barnhouse:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 96"
+        },
+        {
+          "check": "barnhouse:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "barnhouse:above_ground",
+          "passed": true,
+          "detail": "min z -0.003 m"
+        },
+        {
+          "check": "car:imported",
+          "passed": true,
+          "detail": "source=mesh, faces=12000, vcol=Col"
+        },
+        {
+          "check": "car:in_camera_view",
+          "passed": true,
+          "detail": "100% of sampled vertices inside the frame at preview frame 96"
+        },
+        {
+          "check": "car:visible_all_frames",
+          "passed": true,
+          "detail": "min visible fraction over sampled frames 100%"
+        },
+        {
+          "check": "car:above_ground",
+          "passed": true,
+          "detail": "min z -0.002 m"
+        }
+      ],
+      "spatial": [
+        {
+          "check": "car right_of barnhouse",
+          "passed": true,
+          "detail": "subj min-x 4.74 >= obj max-x 3.00 (frame 1)"
+        },
+        {
+          "check": "car near barnhouse",
+          "passed": true,
+          "detail": "gap 1.74 m (limit 2.50 m), overlap=False (frame 1)"
+        }
+      ],
+      "temporal": [
+        {
+          "check": "barnhouse:keyframes",
+          "passed": true,
+          "detail": "1344 keyframes"
+        },
+        {
+          "check": "car:keyframes",
+          "passed": true,
+          "detail": "1344 keyframes"
+        },
+        {
+          "check": "a0:orbit_sweep",
+          "passed": true,
+          "detail": "measured 357.5 deg around barnhouse vs requested 360.0 deg"
+        },
+        {
+          "check": "a0:orbit_clears_target",
+          "passed": true,
+          "detail": "minimum gap to barnhouse footprint 0.46 m"
+        },
+        {
+          "check": "a1:fly_altitude",
+          "passed": true,
+          "detail": "lowest point reaches 7.99 m above ground (requested climb 8.00 m)"
+        },
+        {
+          "check": "a0:faces_travel_direction",
+          "passed": true,
+          "detail": "median heading error 10.8 deg over 19 moving samples"
+        },
+        {
+          "check": "barnhouse:static_stays_static",
+          "passed": true,
+          "detail": "drift 0.0000 m"
+        }
+      ],
+      "camera": [
+        {
+          "check": "camera:orbit_sweep",
+          "passed": true,
+          "detail": "camera swept 360.0 deg around the scene vs planned 360.0 deg"
+        },
+        {
+          "check": "camera:orbit_radius_constant",
+          "passed": true,
+          "detail": "horizontal radius 28.24-28.70 m"
+        }
+      ],
+      "audio_sync": [],
+      "video": [
+        {
+          "check": "mp4_exists",
+          "passed": false,
+          "detail": "no MP4 produced"
+        }
+      ],
+      "semantic": [
+        {
+          "check": "llm_judge",
+          "passed": null,
+          "detail": "semantic judge not enabled for this run; semantic correctness NOT established by file checks"
+        }
+      ]
+    }
+  },
+  "timeline_adjustments": [],
+  "billing_ledger_est_total_usd": 0.74,
+  "blender_render_seconds": null
+}

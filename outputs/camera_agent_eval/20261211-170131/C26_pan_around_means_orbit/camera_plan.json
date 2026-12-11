@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "orbit",
+ "move_angle_deg": 360,
+ "rationale": "The request to \"pan all the way around\" the barnhouse in a full circle describes an orbit (a pan only turns in place), so a 360\u00b0 orbit from the requested front view keeps the lapping and flying car fully framed.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.132,
+  "camera_distance_m": [
+   42.64,
+   42.64
+  ],
+  "move_as_planned": "orbit",
+  "camera_keys": 49
+ }
+}

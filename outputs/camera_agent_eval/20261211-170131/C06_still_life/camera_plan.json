@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "static",
+ "move_angle_deg": null,
+ "rationale": "Nothing in the still life moves, so a static front camera, as the prompt asked, frames both the chair and the table completely.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.451,
+  "camera_distance_m": [
+   3.03,
+   3.03
+  ],
+  "move_as_planned": "static",
+  "camera_keys": 36
+ }
+}

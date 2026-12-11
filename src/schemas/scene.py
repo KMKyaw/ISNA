@@ -34,6 +34,8 @@ class ActionType(str, Enum):
     kick = "kick"
     orbit = "orbit"      # travel a circular path around a target (e.g. drive around a house)
     fly = "fly"          # take off: climb to height_m while moving forward distance_m
+    custom = "custom"    # free-form motion described in words; an LLM writes a sandboxed
+                         # motion function whose sampled output (data, not code) is keyframed
 
 
 class RelationType(str, Enum):
@@ -74,6 +76,16 @@ class CameraPreset(str, Enum):
     three_quarter = "three_quarter"
     side = "side"
     top = "top"
+
+
+class CameraMove(str, Enum):
+    static = "static"        # fixed camera framing the whole motion envelope
+    track = "track"          # camera translates with the action centroid
+    pan = "pan"              # camera stays put and turns to follow the action
+    orbit = "orbit"          # camera circles the scene by move_angle_deg
+    dolly_in = "dolly_in"    # camera moves towards the scene
+    dolly_out = "dolly_out"  # camera moves away from the scene
+    crane = "crane"          # camera rises from a low to a high viewpoint
 
 
 class MusicMood(str, Enum):
@@ -142,6 +154,8 @@ class Action(BaseModel):
     angle_deg: Optional[float] = Field(default=None, ge=-1440, le=1440)
     height_m: Optional[float] = Field(default=None, ge=0.0, le=10.0)
     count: Optional[int] = Field(default=None, ge=1, le=8, description="bounces")
+    description: Optional[str] = Field(default=None, max_length=200,
+                                       description="custom actions only: the motion in words")
 
     @model_validator(mode="after")
     def _check(self):
@@ -149,6 +163,8 @@ class Action(BaseModel):
             raise ValueError(f"action {self.id or self.type}: end_time must exceed start_time")
         if self.type in (ActionType.approach, ActionType.kick, ActionType.orbit) and not self.target:
             raise ValueError(f"action '{self.type.value}' requires a target")
+        if self.type == ActionType.custom and not (self.description or "").strip():
+            raise ValueError("action 'custom' requires a description of the motion")
         if self.target is not None and self.target == self.actor:
             raise ValueError("action target cannot equal actor")
         return self
@@ -175,6 +191,10 @@ class CameraSpec(BaseModel):
     look_at: Optional[str] = Field(default=None, description="object id or None = scene centre")
     distance_m: Optional[float] = Field(default=None, ge=1.0, le=50.0)
     follow: bool = Field(default=False, description="slowly track the look_at object")
+    move: Optional[CameraMove] = Field(default=None,
+                                       description="camera move; None = automatic static/track choice")
+    move_angle_deg: Optional[float] = Field(default=None, ge=-360, le=360,
+                                            description="orbit sweep (default 90)")
 
 
 class EnvironmentSpec(BaseModel):

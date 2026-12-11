@@ -1,0 +1,98 @@
+{
+ "stop": "submitted",
+ "steps": 3,
+ "max_steps": 6,
+ "calls": 3,
+ "cost_usd": 0.032992,
+ "run_cap_usd": 0.2,
+ "tokens": {
+  "input": 6383,
+  "output": 373,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "previews": [
+  {
+   "plan": {
+    "preset": "front",
+    "move": "dolly_in",
+    "move_angle_deg": null
+   },
+   "result": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.279,
+    "camera_distance_m": [
+     3.03,
+     4.85
+    ],
+    "move_as_planned": "dolly_in",
+    "camera_keys": 37
+   }
+  }
+ ],
+ "trace": [
+  {
+   "step": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_scene_brief",
+     "input": {}
+    },
+    {
+     "name": "get_motion_envelope",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "preview_camera",
+     "input": {
+      "preset": "front",
+      "move": "dolly_in",
+      "move_angle_deg": null
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "submit_camera_plan",
+     "input": {
+      "preset": "front",
+      "move": "dolly_in",
+      "move_angle_deg": null,
+      "rationale": "A descending shot isn't supported and crane only rises, so I used a front dolly_in, which ends close and level like the requested eye-level finish and keeps both objects fully framed."
+     }
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "preset": "front",
+  "move": "dolly_in",
+  "move_angle_deg": null,
+  "rationale": "A descending shot isn't supported and crane only rises, so I used a front dolly_in, which ends close and level like the requested eye-level finish and keeps both objects fully framed.",
+  "preview": {
+   "min_in_frame": 1.0,
+   "worst_object": null,
+   "worst_frame": null,
+   "min_subject_screen_height": 0.279,
+   "camera_distance_m": [
+    3.03,
+    4.85
+   ],
+   "move_as_planned": "dolly_in",
+   "camera_keys": 37
+  }
+ }
+}

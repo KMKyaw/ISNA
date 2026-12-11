@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "static",
+ "move_angle_deg": null,
+ "rationale": "A static front view, as requested, keeps the car's whole lap around the barnhouse and its climb into the air in frame from start to finish.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.154,
+  "camera_distance_m": [
+   35.55,
+   35.55
+  ],
+  "move_as_planned": "static",
+  "camera_keys": 48
+ }
+}

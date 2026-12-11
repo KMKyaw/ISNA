@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "dolly_in",
+ "move_angle_deg": null,
+ "rationale": "No move here can descend (crane only rises, which is the opposite), so a front dolly_in is used: like the requested shot, it ends closer and at eye level, and it keeps the chair and table fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.279,
+  "camera_distance_m": [
+   3.03,
+   4.85
+  ],
+  "move_as_planned": "dolly_in",
+  "camera_keys": 37
+ }
+}

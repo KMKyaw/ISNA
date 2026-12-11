@@ -1,0 +1,18 @@
+{
+ "preset": "three_quarter",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "Shaky handheld isn't a supported move, so a three-quarter track, the closest supported move, follows the ball toward the cube with both fully framed.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.142,
+  "camera_distance_m": [
+   5.79,
+   5.79
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 31
+ }
+}

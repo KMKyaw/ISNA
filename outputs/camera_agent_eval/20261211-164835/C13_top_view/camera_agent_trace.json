@@ -1,0 +1,98 @@
+{
+ "stop": "submitted",
+ "steps": 3,
+ "max_steps": 6,
+ "calls": 3,
+ "cost_usd": 0.031312,
+ "run_cap_usd": 0.2,
+ "tokens": {
+  "input": 5998,
+  "output": 366,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "previews": [
+  {
+   "plan": {
+    "preset": "top",
+    "move": "static",
+    "move_angle_deg": null
+   },
+   "result": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.179,
+    "camera_distance_m": [
+     4.91,
+     4.91
+    ],
+    "move_as_planned": "static",
+    "camera_keys": 30
+   }
+  }
+ ],
+ "trace": [
+  {
+   "step": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_scene_brief",
+     "input": {}
+    },
+    {
+     "name": "get_motion_envelope",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "preview_camera",
+     "input": {
+      "preset": "top",
+      "move": "static",
+      "move_angle_deg": null
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "submit_camera_plan",
+     "input": {
+      "preset": "top",
+      "move": "static",
+      "move_angle_deg": null,
+      "rationale": "The prompt explicitly asks for a top-down map view (overriding the spec's three_quarter preset), and a static top camera keeps the ball's 2.5 m roll and the cube fully in frame."
+     }
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "preset": "top",
+  "move": "static",
+  "move_angle_deg": null,
+  "rationale": "The prompt explicitly asks for a top-down map view (overriding the spec's three_quarter preset), and a static top camera keeps the ball's 2.5 m roll and the cube fully in frame.",
+  "preview": {
+   "min_in_frame": 1.0,
+   "worst_object": null,
+   "worst_frame": null,
+   "min_subject_screen_height": 0.179,
+   "camera_distance_m": [
+    4.91,
+    4.91
+   ],
+   "move_as_planned": "static",
+   "camera_keys": 30
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "ball": {
+    "provenance": "procedural_primitive",
+    "level": "planner_requested_primitive"
+  },
+  "cube": {
+    "provenance": "procedural_primitive",
+    "level": "planner_requested_primitive"
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "preset": "side",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "The prompt asks for a side view that travels alongside the robot, so a side track follows the walk, kick and roll across the 5.5 m path with everything fully framed; I went with the prompt over the brief's 'front' preset.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.064,
+  "camera_distance_m": [
+   6.16,
+   6.16
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 37
+ }
+}

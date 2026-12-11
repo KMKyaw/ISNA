@@ -1,0 +1,18 @@
+{
+ "preset": "side",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "A \"dolly shot on rails beside the robot moving parallel\" is a lateral tracking shot, not a push-in, so a side-view track follows the walk, kick and roll with everything fully framed.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.066,
+  "camera_distance_m": [
+   5.95,
+   5.95
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 37
+ }
+}

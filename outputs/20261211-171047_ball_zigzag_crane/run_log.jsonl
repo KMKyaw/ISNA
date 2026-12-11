@@ -1,0 +1,32 @@
+{"ts": 1796983847.922, "agent": "orchestrator", "event": "spec_loaded", "msg": "scenes/ball_zigzag_crane.json"}
+{"ts": 1796983848.863, "agent": "guardrail", "event": "check", "status": "ok", "stage": "scene_spec_text", "flagged": false, "categories": [], "method": "local_screen", "detail": "moderation API unavailable (AuthenticationError); local screen used"}
+{"ts": 1796983848.864, "agent": "asset_generation", "event": "start", "msg": "Generate isolated 2D reference images for objects that need 3D reconstruction", "uses_llm": false, "allowed_tools": ["billing_charge", "openai_image"]}
+{"ts": 1796983848.865, "agent": "asset_generation", "event": "end", "status": "success", "duration_s": 0.001, "fallbacks": [], "errors": []}
+{"ts": 1796983848.866, "agent": "scene_builder", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1796983848.866, "agent": "scene_builder", "event": "end", "status": "success", "duration_s": 0.0, "fallbacks": [], "errors": []}
+{"ts": 1796983848.868, "agent": "motion_coder", "event": "start", "msg": "Write, sandbox and validate motion functions for custom actions", "uses_llm": true, "allowed_tools": ["codegen", "sandbox_run"]}
+{"ts": 1796983860.692, "agent": "motion_coder", "event": "tool_call", "tool": "codegen", "ok": true, "duration_s": 11.824}
+{"ts": 1796983860.694, "agent": "motion_coder", "event": "tool_call", "tool": "sandbox_run", "ok": false, "duration_s": 0.002}
+{"ts": 1796983860.695, "agent": "motion_coder", "event": "attempt", "msg": "a0 attempt 1: static check failed: line 24: only ctx[\"key\"] subscripts with keys ['duration_s', 'height_m', 'size_m', 'target_bearing_deg', 'target_distance_m', 'width_m'] are allowed; line 9: List is not allowed"}
+{"ts": 1796983866.93, "agent": "motion_coder", "event": "tool_call", "tool": "codegen", "ok": true, "duration_s": 6.236}
+{"ts": 1796983866.991, "agent": "motion_coder", "event": "tool_call", "tool": "sandbox_run", "ok": true, "duration_s": 0.061}
+{"ts": 1796983866.992, "agent": "motion_coder", "event": "attempt", "msg": "a0 attempt 2: valid"}
+{"ts": 1796983866.993, "agent": "motion_coder", "event": "end", "status": "success", "duration_s": 18.126, "fallbacks": [], "errors": []}
+{"ts": 1796983866.995, "agent": "animation", "event": "start", "msg": "Convert supported actions into keyframe timelines and timed interaction events", "uses_llm": false, "allowed_tools": []}
+{"ts": 1796983866.998, "agent": "animation", "event": "end", "status": "success", "duration_s": 0.003, "fallbacks": [], "errors": []}
+{"ts": 1796983867.0, "agent": "audio", "event": "start", "msg": "Anchor sound events to animation events, synthesize SFX/dialogue, export synced audio", "uses_llm": false, "allowed_tools": ["ffmpeg_mux", "synth_music", "synth_sfx", "tts_local", "write_wav"]}
+{"ts": 1796983867.001, "agent": "audio", "event": "derived_sound", "msg": "thud at 2.83s for a0_landing2"}
+{"ts": 1796983867.001, "agent": "audio", "event": "derived_sound", "msg": "thud at 4.00s for a0_landing3"}
+{"ts": 1796983867.021, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1796983867.022, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1796983867.023, "agent": "audio", "event": "tool_call", "tool": "synth_sfx", "ok": true, "duration_s": 0.001}
+{"ts": 1796983867.025, "agent": "audio", "event": "tool_call", "tool": "write_wav", "ok": true, "duration_s": 0.001}
+{"ts": 1796983867.025, "agent": "audio", "event": "end", "status": "success", "duration_s": 0.025, "fallbacks": [], "errors": []}
+{"ts": 1796983867.033, "agent": "scene_builder_render", "event": "start", "msg": "Normalize assets, solve spatial layout, configure camera/lights, run Blender", "uses_llm": false, "allowed_tools": ["load_learned_rig", "measure_mesh", "run_blender"]}
+{"ts": 1796984024.971, "agent": "scene_builder_render", "event": "tool_call", "tool": "run_blender", "ok": true, "duration_s": 157.934}
+{"ts": 1796984025.005, "agent": "scene_builder_render", "event": "end", "status": "success", "duration_s": 157.968, "fallbacks": [], "errors": []}
+{"ts": 1796984025.957, "agent": "audio", "event": "tool_call", "tool": "ffmpeg_mux", "ok": true, "duration_s": 0.923}
+{"ts": 1796984026.011, "agent": "verification", "event": "start", "msg": "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification", "uses_llm": false, "allowed_tools": ["decode_audio", "ffprobe", "vlm_judge"]}
+{"ts": 1796984026.19, "agent": "verification", "event": "tool_call", "tool": "ffprobe", "ok": true, "duration_s": 0.144}
+{"ts": 1796984026.867, "agent": "verification", "event": "tool_call", "tool": "decode_audio", "ok": true, "duration_s": 0.122}
+{"ts": 1796984027.063, "agent": "verification", "event": "end", "status": "success", "duration_s": 1.051, "fallbacks": [], "errors": []}

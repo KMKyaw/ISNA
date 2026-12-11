@@ -1,0 +1,87 @@
+{
+  "agent": "audio",
+  "status": "success",
+  "output": {
+    "wav": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172924_camagent_C20_flying_car_no_rise/audio.wav",
+    "sample_rate": 48000,
+    "duration_s": 8.0,
+    "events": [
+      {
+        "id": "s0_engine",
+        "type": "engine",
+        "planned_time": 0.0,
+        "time": 0.0,
+        "frame": 1,
+        "anchored_to": "a0_start",
+        "anchor_method": "linked_action_start",
+        "offset_from_plan_s": 0.0,
+        "volume": 0.8,
+        "derived": false,
+        "duration": 5.0
+      },
+      {
+        "id": "s1_whoosh",
+        "type": "whoosh",
+        "planned_time": 5.0,
+        "time": 5.0,
+        "frame": 121,
+        "anchored_to": "a1_start",
+        "anchor_method": "linked_action_start",
+        "offset_from_plan_s": 0.0,
+        "volume": 0.8,
+        "derived": false,
+        "duration": 3.0
+      }
+    ],
+    "dialogue": [],
+    "music": {
+      "mood": "upbeat",
+      "tempo_bpm": 120,
+      "chords": [
+        "D",
+        "G",
+        "A",
+        "G"
+      ],
+      "volume": 0.22,
+      "ducked_windows": [],
+      "stem": "/Users/kaungmyatkyaw/ISNA/outputs/20261211-172924_camagent_C20_flying_car_no_rise/music_stem.wav",
+      "license": "procedurally synthesized in this project (numpy); no third-party samples"
+    },
+    "license": "procedurally synthesized in this project (numpy); no third-party samples"
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.12,
+  "tool_calls": [
+    {
+      "tool": "synth_sfx",
+      "ok": true,
+      "duration_s": 0.015
+    },
+    {
+      "tool": "synth_sfx",
+      "ok": true,
+      "duration_s": 0.005
+    },
+    {
+      "tool": "synth_music",
+      "ok": true,
+      "duration_s": 0.094
+    },
+    {
+      "tool": "write_wav",
+      "ok": true,
+      "duration_s": 0.002
+    },
+    {
+      "tool": "write_wav",
+      "ok": true,
+      "duration_s": 0.001
+    }
+  ],
+  "metrics": {
+    "n_sound_events": 2
+  }
+}

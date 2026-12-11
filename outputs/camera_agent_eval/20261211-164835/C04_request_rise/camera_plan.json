@@ -1,0 +1,18 @@
+{
+ "preset": "three_quarter",
+ "move": "crane",
+ "move_angle_deg": null,
+ "rationale": "The prompt asks for the camera to rise up high to reveal the scene, so a crane from the requested three-quarter view honours that and keeps both ball and cube fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.121,
+  "camera_distance_m": [
+   5.4,
+   5.4
+  ],
+  "move_as_planned": "crane",
+  "camera_keys": 31
+ }
+}

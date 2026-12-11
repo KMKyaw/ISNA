@@ -1,0 +1,104 @@
+{
+  "scene_id": "ball_zigzag_crane",
+  "description": "A red ball hops in a zig-zag towards a blue cube while the camera cranes up.",
+  "prompt": "A red ball hops in a zig-zag towards a blue cube while the camera cranes up.",
+  "duration_seconds": 5.0,
+  "fps": 24,
+  "resolution": [
+    640,
+    480
+  ],
+  "objects": [
+    {
+      "id": "ball",
+      "description": "red ball",
+      "category": "ball",
+      "asset_type": "primitive",
+      "primitive_fallback": "sphere",
+      "color": [
+        0.85,
+        0.1,
+        0.1
+      ],
+      "size_m": 0.5,
+      "position": null,
+      "rotation_z_deg": 0.0,
+      "rigging": false
+    },
+    {
+      "id": "cube",
+      "description": "blue cube",
+      "category": "cube",
+      "asset_type": "primitive",
+      "primitive_fallback": "cube",
+      "color": [
+        0.1,
+        0.25,
+        0.85
+      ],
+      "size_m": 0.8,
+      "position": null,
+      "rotation_z_deg": 0.0,
+      "rigging": false
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "ball",
+      "predicate": "left_of",
+      "object": "cube",
+      "distance_m": 3.0
+    }
+  ],
+  "actions": [
+    {
+      "id": "a0",
+      "actor": "ball",
+      "type": "custom",
+      "target": null,
+      "start_time": 0.5,
+      "end_time": 4.0,
+      "direction": null,
+      "distance_m": null,
+      "angle_deg": null,
+      "height_m": null,
+      "count": null,
+      "description": "hop forward in a zig-zag: three low hops (about 0.4 m high), each hop moving about 0.6 m forward and alternating 0.3 m to the left and right, ending centred"
+    }
+  ],
+  "audio_events": [
+    {
+      "id": "s0_bounce",
+      "type": "bounce",
+      "time": 1.5,
+      "source": "ball",
+      "linked_action": "a0",
+      "volume": 0.8
+    }
+  ],
+  "dialogue": [],
+  "camera": {
+    "preset": "three_quarter",
+    "look_at": null,
+    "distance_m": null,
+    "follow": false,
+    "move": "crane",
+    "move_angle_deg": null
+  },
+  "environment": {
+    "lighting": "studio",
+    "ground_color": [
+      0.55,
+      0.6,
+      0.55
+    ],
+    "background_color": [
+      0.7,
+      0.8,
+      0.95
+    ]
+  },
+  "acceptance_criteria": [],
+  "background_music": null,
+  "music_volume": 0.22
+}

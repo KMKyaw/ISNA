@@ -1,0 +1,98 @@
+{
+ "stop": "submitted",
+ "steps": 3,
+ "max_steps": 6,
+ "calls": 3,
+ "cost_usd": 0.03316,
+ "run_cap_usd": 0.2,
+ "tokens": {
+  "input": 6535,
+  "output": 351,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "previews": [
+  {
+   "plan": {
+    "preset": "front",
+    "move": "pan",
+    "move_angle_deg": null
+   },
+   "result": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.154,
+    "camera_distance_m": [
+     34.12,
+     38.85
+    ],
+    "move_as_planned": "pan",
+    "camera_keys": 49
+   }
+  }
+ ],
+ "trace": [
+  {
+   "step": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_scene_brief",
+     "input": {}
+    },
+    {
+     "name": "get_motion_envelope",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "preview_camera",
+     "input": {
+      "preset": "front",
+      "move": "pan",
+      "move_angle_deg": null
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "submit_camera_plan",
+     "input": {
+      "preset": "front",
+      "move": "pan",
+      "move_angle_deg": null,
+      "rationale": "A fixed-position pan from the requested front view keeps the camera at ground level and turns to follow the car around the barnhouse and up into the air, with everything fully in frame."
+     }
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "preset": "front",
+  "move": "pan",
+  "move_angle_deg": null,
+  "rationale": "A fixed-position pan from the requested front view keeps the camera at ground level and turns to follow the car around the barnhouse and up into the air, with everything fully in frame.",
+  "preview": {
+   "min_in_frame": 1.0,
+   "worst_object": null,
+   "worst_frame": null,
+   "min_subject_screen_height": 0.154,
+   "camera_distance_m": [
+    34.12,
+    38.85
+   ],
+   "move_as_planned": "pan",
+   "camera_keys": 49
+  }
+ }
+}

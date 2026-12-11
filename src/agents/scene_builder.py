@@ -16,7 +16,7 @@ from pathlib import Path
 from config import settings
 from src.agents.layout import solve_layout
 from src.agents.asset_generation import VEHICLES
-from src.agents.motion import Timeline, timeline_to_json
+from src.agents.motion import Timeline, q_rotate, timeline_to_json
 from src.schemas.scene import CameraPreset, PrimitiveShape, SceneSpec
 from src.utils.agent_base import Agent
 
@@ -146,6 +146,23 @@ def mesh_dims(path: str, axis_fix_deg, size_m: float, vehicle: bool = False) -> 
             "heading_yaw_deg": None if heading is None else round(heading, 1)}
 
 
+def _box_extent(fr: dict, dim) -> tuple:
+    """World-space extent (xs, ys, zs) of an object's box at one timeline frame.
+
+    Upright objects use a yaw-invariant square footprint (as before). When the object is tilted
+    (pitch/roll, e.g. a flip), the box corners are rotated by the frame's quaternion, so an
+    upside-down actor is not treated as extending upwards from its feet.
+    """
+    x, y, z = fr["location"]
+    dx, dy, dz = dim
+    r = max(dx, dy) / 2
+    q = fr.get("quat") or (1.0, 0.0, 0.0, 0.0)
+    if abs(q[1]) < 1e-3 and abs(q[2]) < 1e-3:
+        return [x - r, x + r], [y - r, y + r], [z, z + dz]
+    pts = [q_rotate(q, (a, b, c)) for a in (-r, r) for b in (-r, r) for c in (0.0, dz)]
+    return ([x + p[0] for p in pts], [y + p[1] for p in pts], [z + p[2] for p in pts])
+
+
 class SceneBuilderAgent(Agent):
     name = "scene_builder"
     role = "Normalize assets, solve spatial layout, configure camera/lights, run Blender"
@@ -200,11 +217,9 @@ class SceneBuilderAgent(Agent):
     def camera(self, spec: SceneSpec, tl: Timeline, dims: dict) -> dict:
         xs, ys, zs = [], [], []
         for oid, frames in tl.frames.items():
-            dx, dy, dz = dims[oid]
-            r = max(dx, dy) / 2
             for fr in frames:
-                x, y, z = fr["location"]
-                xs += [x - r, x + r]; ys += [y - r, y + r]; zs += [z, z + dz]
+                ex, ey, ez = _box_extent(fr, dims[oid])
+                xs += ex; ys += ey; zs += ez
         c = [(min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (min(zs) + max(zs)) / 2]
         half = [(max(xs) - min(xs)) / 2, (max(ys) - min(ys)) / 2, (max(zs) - min(zs)) / 2]
         R = max(math.sqrt(sum(h * h for h in half)), 0.75)
@@ -214,52 +229,47 @@ class SceneBuilderAgent(Agent):
         vfov = 2 * math.atan(math.tan(hfov / 2) * h / w) if w >= h else hfov
         d = CAMERA_DIRS[spec.camera.preset]
         n = math.sqrt(sum(x * x for x in d))
-        # fit the motion envelope's projected width/height separately (tighter than a sphere)
-        fwd = [-d[i] / n for i in range(3)]
-        right = [fwd[1], -fwd[0], 0.0]
-        rn = math.hypot(right[0], right[1]) or 1.0
-        right = [right[0] / rn, right[1] / rn, 0.0]
-        up = [right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2],
-              right[0] * fwd[1] - right[1] * fwd[0]]
         corners = [(x, y, z) for x in (min(xs), max(xs)) for y in (min(ys), max(ys)) for z in (min(zs), max(zs))]
-        half_w = max(abs(sum((c_[i] - c[i]) * right[i] for i in range(3))) for c_ in corners)
-        half_h = max(abs(sum((c_[i] - c[i]) * up[i] for i in range(3))) for c_ in corners)
-        depth = max(abs(sum((c_[i] - c[i]) * fwd[i] for i in range(3))) for c_ in corners)
-        def fit_for(cs):
-            hw = max(abs(sum((q[i] - cs_c[i]) * right[i] for i in range(3))) for q in cs)
-            hh = max(abs(sum((q[i] - cs_c[i]) * up[i] for i in range(3))) for q in cs)
-            dp = max(abs(sum((q[i] - cs_c[i]) * fwd[i] for i in range(3))) for q in cs)
+
+        def fit_dir(dvec, pts, centre):
+            """Camera distance that frames ``pts`` seen from direction ``dvec`` (scene -> camera)."""
+            nn = math.sqrt(sum(x * x for x in dvec))
+            fwd = [-dvec[i] / nn for i in range(3)]
+            right = [fwd[1], -fwd[0], 0.0]
+            rn = math.hypot(right[0], right[1]) or 1.0
+            right = [right[0] / rn, right[1] / rn, 0.0]
+            up = [right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2],
+                  right[0] * fwd[1] - right[1] * fwd[0]]
+            hw = max(abs(sum((q[i] - centre[i]) * right[i] for i in range(3))) for q in pts)
+            hh = max(abs(sum((q[i] - centre[i]) * up[i] for i in range(3))) for q in pts)
+            dp = max(abs(sum((q[i] - centre[i]) * fwd[i] for i in range(3))) for q in pts)
             return max(hw / math.tan(hfov / 2), hh / math.tan(vfov / 2), 1.2) * 1.12 + dp
 
-        cs_c = c
-        fit = fit_for(corners)
+        static_fit = fit = fit_dir(d, corners, c)
         # tracking camera: per-frame object envelope, smoothed centroid path
         ids = list(tl.frames)
-        per = []
+        track_fit, cents, per_corners = 0.0, [], []
         for k in range(tl.n_frames):
             px, py, pz = [], [], []
             for oid in ids:
-                x, y, z = tl.frames[oid][k]["location"]
-                dx, dy, dz = dims[oid]
-                r = max(dx, dy) / 2
-                px += [x - r, x + r]; py += [y - r, y + r]; pz += [z, z + dz]
-            per.append((px, py, pz))
-        track_fit, cents = 0.0, []
-        for px, py, pz in per:
+                ex, ey, ez = _box_extent(tl.frames[oid][k], dims[oid])
+                px += ex; py += ey; pz += ez
             cs_c = [(min(px) + max(px)) / 2, (min(py) + max(py)) / 2, (min(pz) + max(pz)) / 2]
             cc = [(x, y, z) for x in (min(px), max(px)) for y in (min(py), max(py)) for z in (min(pz), max(pz))]
-            track_fit = max(track_fit, fit_for(cc))
+            track_fit = max(track_fit, fit_dir(d, cc, cs_c))
             cents.append(cs_c)
-        mode = "static"
+            per_corners.append(cc)
+        win = max(1, spec.fps // 2)
+        smooth = []
+        for k in range(len(cents)):
+            lo, hi = max(0, k - win), min(len(cents), k + win + 1)
+            smooth.append([sum(cents[j][i] for j in range(lo, hi)) / (hi - lo) for i in range(3)])
+        move = spec.camera.move.value if spec.camera.move else None
         drift = max(math.dist(cents[0], q) for q in cents) if cents else 0.0
-        if not spec.camera.distance_m and (track_fit * 1.25 < fit or drift > 0.15 * fit):
-            mode = "tracking"
-            win = max(1, spec.fps // 2)
-            sm = []
-            for k in range(len(cents)):
-                lo, hi = max(0, k - win), min(len(cents), k + win + 1)
-                sm.append([sum(cents[j][i] for j in range(lo, hi)) / (hi - lo) for i in range(3)])
-            cents = sm
+        auto_track = not spec.camera.distance_m and (track_fit * 1.25 < fit or drift > 0.15 * fit)
+        mode = "tracking" if (move == "track" or (move is None and auto_track)) else "static"
+        if mode == "tracking":
+            cents = smooth
             fit = track_fit * 1.08
         dist = spec.camera.distance_m or fit
         target = [c[0], c[1], c[2] * 0.8]
@@ -269,17 +279,22 @@ class SceneBuilderAgent(Agent):
         loc = [target[i] + d[i] / n * dist for i in range(3)]
         cam = {"location": [round(v, 4) for v in loc], "target": [round(v, 4) for v in target],
                "lens": lens, "fit_radius": round(R, 3), "preset": spec.camera.preset.value,
-               "mode": mode, "distance": round(dist, 3)}
+               "mode": mode, "distance": round(dist, 3), "move": move or ("track" if mode == "tracking" else "static"),
+               "move_source": "spec" if move else "auto"}
+        step = max(1, spec.fps // 6)
+        key_frames = list(range(0, tl.n_frames, step)) + [tl.n_frames - 1]
         if mode == "tracking":
-            step = max(1, spec.fps // 6)
             keys = []
-            for k in list(range(0, tl.n_frames, step)) + [tl.n_frames - 1]:
+            for k in key_frames:
                 t_ = [cents[k][0], cents[k][1], cents[k][2] * 0.8]
                 keys.append({"frame": k + 1, "target": [round(v, 4) for v in t_],
                              "location": [round(t_[i] + d[i] / n * dist, 4) for i in range(3)]})
             cam["track_keys"] = keys
             cam["location"], cam["target"] = keys[0]["location"], keys[0]["target"]
-        if spec.camera.follow and spec.camera.look_at:
+        elif move in ("orbit", "dolly_in", "dolly_out", "crane", "pan"):
+            cam.update(self._camera_move(move, spec, d, target, corners, c, static_fit, smooth,
+                                         key_frames, fit_dir, per_corners, bool(spec.camera.look_at)))
+        if spec.camera.follow and spec.camera.look_at and "track_keys" not in cam:
             oid = spec.camera.look_at
             keys = []
             for fr in tl.frames[oid][:: max(1, spec.fps // 4)]:
@@ -288,6 +303,71 @@ class SceneBuilderAgent(Agent):
                     target[0] * 0.5 + x * 0.5, target[1] * 0.5 + y * 0.5, target[2]]})
             cam["target_keys"] = keys
         return cam
+
+    @staticmethod
+    def _camera_move(move, spec, d, target, corners, centre, static_fit, smooth, key_frames, fit_dir,
+                     per_corners=None, fixed_target=False) -> dict:
+        """Procedural camera moves.
+
+        Orbit and crane follow the action: the aim point is the smoothed action centroid at each
+        key, and the single distance is the smallest that frames every key's own envelope
+        (all objects at that moment) seen from that key's direction. So framing holds at every
+        key, without paying for the whole clip's envelope from every angle.
+        """
+        follow = per_corners is not None and not fixed_target
+
+        def aim(k):
+            return [smooth[k][0], smooth[k][1], smooth[k][2] * 0.8] if follow else target
+
+        def need(u, k):
+            return fit_dir(u, per_corners[k], aim(k)) if follow else fit_dir(u, corners, centre)
+        N = max(1, len(smooth) - 1)
+        hlen = math.hypot(d[0], d[1])
+        az0 = math.atan2(d[1], d[0])
+        el0 = math.atan2(d[2], hlen)
+
+        def ease(p):
+            p = min(max(p, 0.0), 1.0)
+            return p * p * (3 - 2 * p)
+
+        def unit(az, el):
+            return [math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)]
+
+        info = {"mode": "move"}
+        if move == "orbit":
+            sweep = math.radians(spec.camera.move_angle_deg if spec.camera.move_angle_deg is not None else 90.0)
+            dirs_by = {k: unit(az0 + sweep * ease(k / N), el0) for k in key_frames}
+            dist = max(need(u, k) for k, u in dirs_by.items())
+            pose = lambda k: ([aim(k)[i] + dirs_by[k][i] * dist for i in range(3)], aim(k))  # noqa: E731
+            info.update(planned={"sweep_deg": round(math.degrees(sweep), 2), "distance": round(dist, 3),
+                                 "follows_action": follow})
+        elif move in ("dolly_in", "dolly_out"):
+            u = unit(az0, el0)
+            far, near = static_fit * 1.6, static_fit
+            a, b = (far, near) if move == "dolly_in" else (near, far)
+            dists = {k: a + (b - a) * ease(k / N) for k in key_frames}
+            pose = lambda k: ([target[i] + u[i] * dists[k] for i in range(3)], target)  # noqa: E731
+            info.update(planned={"start_distance": round(a, 3), "end_distance": round(b, 3)})
+        elif move == "crane":
+            lo, hi = math.radians(6.0), math.radians(55.0)
+            dirs_by = {k: unit(az0, lo + (hi - lo) * ease(k / N)) for k in key_frames}
+            dist = max(need(u, k) for k, u in dirs_by.items())
+            pose = lambda k: ([aim(k)[i] + dirs_by[k][i] * dist for i in range(3)], aim(k))  # noqa: E731
+            info.update(planned={"start_elevation_deg": 6.0, "end_elevation_deg": 55.0, "distance": round(dist, 3),
+                                 "follows_action": follow})
+        else:  # pan: fixed position (frames the whole envelope), aim follows the smoothed action centroid
+            u = unit(az0, el0)
+            loc = [target[i] + u[i] * static_fit for i in range(3)]
+            pose = lambda k: (loc, [smooth[k][0], smooth[k][1], smooth[k][2] * 0.8])  # noqa: E731
+            info.update(planned={"distance": round(static_fit, 3)})
+        keys = []
+        for k in key_frames:
+            L, T = pose(k)
+            keys.append({"frame": k + 1, "location": [round(v, 4) for v in L], "target": [round(v, 4) for v in T]})
+        info["track_keys"] = keys
+        info["location"], info["target"] = keys[0]["location"], keys[0]["target"]
+        info["distance"] = round(math.dist(keys[0]["location"], keys[0]["target"]), 3)
+        return info
 
     def build_plan(self, spec: SceneSpec, lay: dict, tl: Timeline, out_dir: Path,
                    wav: str | None, render_animation: bool = True) -> dict:

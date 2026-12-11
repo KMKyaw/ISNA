@@ -1,0 +1,18 @@
+{
+ "preset": "front",
+ "move": "pan",
+ "move_angle_deg": null,
+ "rationale": "A fixed-position pan from the requested front view keeps the camera at ground level and turns to follow the car around the barnhouse and up into the air, with everything fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.154,
+  "camera_distance_m": [
+   34.12,
+   38.85
+  ],
+  "move_as_planned": "pan",
+  "camera_keys": 49
+ }
+}

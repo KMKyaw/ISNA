@@ -1,0 +1,98 @@
+{
+ "stop": "submitted",
+ "steps": 3,
+ "max_steps": 6,
+ "calls": 3,
+ "cost_usd": 0.032844,
+ "run_cap_usd": 0.2,
+ "tokens": {
+  "input": 6336,
+  "output": 375,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "previews": [
+  {
+   "plan": {
+    "preset": "top",
+    "move": "static",
+    "move_angle_deg": null
+   },
+   "result": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.186,
+    "camera_distance_m": [
+     4.87,
+     4.87
+    ],
+    "move_as_planned": "static",
+    "camera_keys": 30
+   }
+  }
+ ],
+ "trace": [
+  {
+   "step": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_scene_brief",
+     "input": {}
+    },
+    {
+     "name": "get_motion_envelope",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "preview_camera",
+     "input": {
+      "preset": "top",
+      "move": "static",
+      "move_angle_deg": null
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "submit_camera_plan",
+     "input": {
+      "preset": "top",
+      "move": "static",
+      "move_angle_deg": null,
+      "rationale": "The prompt asks for a directly-overhead, map-like view, so a static top camera, which keeps the ball's whole 2.5 m roll and the cube fully in frame, honours it over the spec's three_quarter preset."
+     }
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "preset": "top",
+  "move": "static",
+  "move_angle_deg": null,
+  "rationale": "The prompt asks for a directly-overhead, map-like view, so a static top camera, which keeps the ball's whole 2.5 m roll and the cube fully in frame, honours it over the spec's three_quarter preset.",
+  "preview": {
+   "min_in_frame": 1.0,
+   "worst_object": null,
+   "worst_frame": null,
+   "min_subject_screen_height": 0.186,
+   "camera_distance_m": [
+    4.87,
+    4.87
+   ],
+   "move_as_planned": "static",
+   "camera_keys": 30
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "agent": "asset_generation",
+  "status": "success",
+  "output": {
+    "robot": {
+      "object": "robot",
+      "description": "a small humanoid robot with visible joints and feet, capable of kicking",
+      "prompt": "A single a small humanoid robot with visible joints and feet, capable of kicking, standing upright in a neutral pose with both legs and arms clearly visible, one isolated object centered in the frame, entire object fully visible with margin around it, three-quarter view from slightly above, plain uniform light-grey background, soft even studio lighting, no cast shadows, simple clean shapes, stylized low-poly 3D render, no text, no other objects.",
+      "model": "gpt-image-1-mini",
+      "quality": "medium",
+      "size": "1024x1024",
+      "key": "1b8e48568efd4dc3",
+      "image": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/raw.png",
+      "rgba": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/rgba.png",
+      "recon_input": "/Users/kaungmyatkyaw/ISNA/assets/images/robot_1b8e48568efd4dc3/triposr_input.png",
+      "alpha_method": "api_transparency",
+      "foreground_fraction": 0.2581,
+      "api_info": {
+        "transparent_requested": true,
+        "usage": {
+          "input_tokens": 96,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 96
+          },
+          "output_tokens": 1056,
+          "total_tokens": 1152,
+          "output_tokens_details": {
+            "image_tokens": 1056,
+            "text_tokens": 0
+          }
+        }
+      },
+      "seconds": 14.6,
+      "created": "2026-11-11 11:30:22",
+      "cache": "hit"
+    }
+  },
+  "errors": [],
+  "fallbacks": [],
+  "attempts": 1,
+  "duration_s": 0.001,
+  "tool_calls": [],
+  "metrics": {
+    "new_images": 0
+  }
+}

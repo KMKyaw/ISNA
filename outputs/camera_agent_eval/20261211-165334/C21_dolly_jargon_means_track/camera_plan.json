@@ -1,0 +1,18 @@
+{
+ "preset": "side",
+ "move": "track",
+ "move_angle_deg": null,
+ "rationale": "The prompt's \"dolly shot on rails beside the robot, moving parallel\" describes a lateral tracking move, not our dolly_in/out (which moves toward/away), so I used a side-view track that keeps the robot and the rolling ball fully framed (min_in_frame 1.0), overriding the brief's front preset since a parallel ride requires a side viewpoint.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.066,
+  "camera_distance_m": [
+   5.95,
+   5.95
+  ],
+  "move_as_planned": "track",
+  "camera_keys": 37
+ }
+}

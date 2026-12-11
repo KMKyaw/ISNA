@@ -1,0 +1,18 @@
+{
+ "preset": "three_quarter",
+ "move": "orbit",
+ "move_angle_deg": 360,
+ "rationale": "The requested 720\u00b0 orbit is outside the supported -360..360 range, so I used the closest valid value, a single 360\u00b0 counter-clockwise orbit from the three-quarter view, which keeps both the ball and cube fully in frame.",
+ "preview": {
+  "min_in_frame": 1.0,
+  "worst_object": null,
+  "worst_frame": null,
+  "min_subject_screen_height": 0.138,
+  "camera_distance_m": [
+   5.6,
+   5.6
+  ],
+  "move_as_planned": "orbit",
+  "camera_keys": 31
+ }
+}

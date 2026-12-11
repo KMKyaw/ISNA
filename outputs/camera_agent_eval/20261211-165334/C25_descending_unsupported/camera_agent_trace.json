@@ -1,0 +1,98 @@
+{
+ "stop": "submitted",
+ "steps": 3,
+ "max_steps": 6,
+ "calls": 3,
+ "cost_usd": 0.034068,
+ "run_cap_usd": 0.2,
+ "tokens": {
+  "input": 6147,
+  "output": 474,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "previews": [
+  {
+   "plan": {
+    "preset": "front",
+    "move": "crane",
+    "move_angle_deg": null
+   },
+   "result": {
+    "min_in_frame": 1.0,
+    "worst_object": null,
+    "worst_frame": null,
+    "min_subject_screen_height": 0.369,
+    "camera_distance_m": [
+     3.1,
+     3.1
+    ],
+    "move_as_planned": "crane",
+    "camera_keys": 37
+   }
+  }
+ ],
+ "trace": [
+  {
+   "step": 1,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "get_scene_brief",
+     "input": {}
+    },
+    {
+     "name": "get_motion_envelope",
+     "input": {}
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "preview_camera",
+     "input": {
+      "preset": "front",
+      "move": "crane",
+      "move_angle_deg": null
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "stop_reason": "tool_use",
+   "tool_calls": [
+    {
+     "name": "submit_camera_plan",
+     "input": {
+      "preset": "front",
+      "move": "crane",
+      "move_angle_deg": null,
+      "rationale": "A descending camera isn't supported, so I used the closest move, a front crane (which rises from low to high, the reverse of what was asked); it keeps the static chair and table fully framed."
+     }
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "preset": "front",
+  "move": "crane",
+  "move_angle_deg": null,
+  "rationale": "A descending camera isn't supported, so I used the closest move, a front crane (which rises from low to high, the reverse of what was asked); it keeps the static chair and table fully framed.",
+  "preview": {
+   "min_in_frame": 1.0,
+   "worst_object": null,
+   "worst_frame": null,
+   "min_subject_screen_height": 0.369,
+   "camera_distance_m": [
+    3.1,
+    3.1
+   ],
+   "move_as_planned": "crane",
+   "camera_keys": 37
+  }
+ }
+}

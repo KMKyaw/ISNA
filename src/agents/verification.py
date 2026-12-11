@@ -129,6 +129,84 @@ def frame_stats(mp4: Path, times: list[float]) -> list[dict]:
     return out
 
 
+def camera_checks(plan_cam: dict, br_cam: dict) -> list[dict]:
+    """Did the camera do the requested move? Measured from Blender's per-frame camera pose."""
+    move = plan_cam.get("move") or "static"
+    sm = br_cam.get("samples") or []
+    if len(sm) < 2:
+        return [_chk("camera_samples", False, "Blender report has no camera samples")]
+    tgt = plan_cam.get("target") or [0, 0, 0]
+    keys = plan_cam.get("track_keys") or []
+
+    def aim_at(frame):            # aim point in effect at a sampled frame (nearest planned key)
+        if not keys:
+            return tgt
+        return min(keys, key=lambda k: abs(k["frame"] - frame))["target"]
+    L = [q["location"] for q in sm]
+    A = [aim_at(q["frame"]) for q in sm]
+    moved = max(math.dist(L[0], x) for x in L)
+    out = []
+    if move == "static":
+        out.append(_chk("camera:static", moved < 0.01, f"camera moved {moved:.3f} m"))
+    elif move == "track":
+        out.append(_chk("camera:track_moves", moved > 0.1, f"camera travelled up to {moved:.2f} m from its start"))
+    elif move == "orbit":
+        az = [math.atan2(x[1] - a[1], x[0] - a[0]) for x, a in zip(L, A)]
+        swept = math.degrees(sum(((b - a + math.pi) % (2 * math.pi)) - math.pi for a, b in zip(az, az[1:])))
+        want = (plan_cam.get("planned") or {}).get("sweep_deg", 90.0)
+        r = [math.hypot(x[0] - a[0], x[1] - a[1]) for x, a in zip(L, A)]
+        out.append(_chk("camera:orbit_sweep", abs(swept - want) <= max(10.0, 0.1 * abs(want)),
+                        f"camera swept {swept:.1f} deg around the scene vs planned {want:.1f} deg"))
+        out.append(_chk("camera:orbit_radius_constant", (max(r) - min(r)) <= 0.05 * max(r),
+                        f"horizontal radius {min(r):.2f}-{max(r):.2f} m"))
+    elif move in ("dolly_in", "dolly_out"):
+        d0, d1 = math.dist(L[0], tgt), math.dist(L[-1], tgt)
+        ok = d1 <= 0.8 * d0 if move == "dolly_in" else d1 >= 1.25 * d0
+        out.append(_chk(f"camera:{move}", ok, f"distance to target {d0:.2f} m -> {d1:.2f} m"))
+    elif move == "crane":
+        def el(x, a):
+            return math.degrees(math.atan2(x[2] - a[2], math.hypot(x[0] - a[0], x[1] - a[1])))
+        e0, e1 = el(L[0], A[0]), el(L[-1], A[-1])
+        out.append(_chk("camera:crane_rises", e1 - e0 >= 20.0 and L[-1][2] > L[0][2],
+                        f"elevation {e0:.1f} deg -> {e1:.1f} deg; height {L[0][2]:.2f} -> {L[-1][2]:.2f} m"))
+    elif move == "pan":
+        F = [q["forward"] for q in sm]
+        ang = max(math.degrees(math.acos(max(-1.0, min(1.0, sum(a * b for a, b in zip(F[0], f)))))) for f in F)
+        out.append(_chk("camera:pan_fixed_position", moved < 0.01, f"camera moved {moved:.3f} m"))
+        out.append(_chk("camera:pan_turns", ang >= 2.0, f"view direction turned up to {ang:.1f} deg"))
+    return out
+
+
+def custom_motion_checks(spec: SceneSpec, objs: dict, tl: dict) -> list[dict]:
+    """LLM-written motions: the rendered object must follow the sandbox-validated trajectory."""
+    out = []
+    plans = {c["action_id"]: c for c in tl.get("custom_motions", [])}
+    for a in spec.actions:
+        if a.type != ActionType.custom or a.actor not in objs:
+            continue
+        cm = plans.get(a.id)
+        if not cm or cm.get("status") != "ok":
+            out.append(_chk(f"{a.id}:custom_motion_generated", False,
+                            f"no validated motion ({(cm or {}).get('status', 'missing')}); actor held still"))
+            continue
+        out.append(_chk(f"{a.id}:custom_motion_generated", True,
+                        f"{cm['attempts']} attempt(s); sandbox validation passed: {cm['validation']}"))
+        want = {f["frame"]: f["location"] for f in tl["frames"][a.actor]}
+        f0, f1 = spec.t2f(a.start_time), spec.t2f(a.end_time)
+        errs = [math.dist(q["root_location"], want[q["frame"]]) for q in objs[a.actor]["samples"]
+                if f0 <= q["frame"] <= f1 and q["frame"] in want and "root_location" in q]
+        dev = max(errs) if errs else None
+        out.append(_chk(f"{a.id}:custom_motion_rendered", dev is not None and dev <= 0.01,
+                        f"Blender root position vs validated samples: max error "
+                        f"{dev if dev is None else round(dev * 1000, 1)} mm over {len(errs)} sampled frames"))
+        span = cm.get("extent", {})
+        out.append(_chk(f"{a.id}:custom_motion_nontrivial", span.get("path_m", 0) > 0.1 or span.get("turn_deg", 0) > 20
+                        or span.get("max_up_m", 0) > 0.1,
+                        f"path {span.get('path_m', 0):.2f} m, max lift {span.get('max_up_m', 0):.2f} m, "
+                        f"turn {span.get('turn_deg', 0):.0f} deg"))
+    return out
+
+
 class VerificationAgent(Agent):
     name = "verification"
     role = "Check spec, assets, scene, spatial, temporal, audio-sync and video against the specification"
@@ -145,7 +223,7 @@ class VerificationAgent(Agent):
         assets: dict = p.get("assets") or {}
         mp4 = Path(p["mp4"]) if p.get("mp4") else None
         G: dict[str, list] = {k: [] for k in
-                              ("pipeline", "spec", "assets", "scene", "spatial", "temporal", "audio_sync", "video", "semantic")}
+                              ("pipeline", "spec", "assets", "scene", "spatial", "temporal", "camera", "audio_sync", "video", "semantic")}
 
         # ---- pipeline
         for name, st in (p.get("agent_status") or {}).items():
@@ -328,6 +406,10 @@ class VerificationAgent(Agent):
                         return [(s["bbox_min"][i] + s["bbox_max"][i]) / 2 for i in range(3)]
                     drift = math.dist(c2(smp[0]), c2(smp[-1]))
                     G["temporal"].append(_chk(f"{o.id}:static_stays_static", drift < 0.01, f"drift {drift:.4f} m"))
+        # ---- camera move (measured on Blender's evaluated camera, not on the plan)
+        G["camera"] += camera_checks((p.get("plan") or {}).get("camera") or {}, br.get("camera") or {})
+        # ---- custom (LLM-written) motions: Blender trajectory must follow the validated samples
+        G["temporal"] += custom_motion_checks(spec, objs, tl)
         # ---- video + audio sync
         if mp4 and mp4.exists():
             info = self.tool("ffprobe", mp4)
