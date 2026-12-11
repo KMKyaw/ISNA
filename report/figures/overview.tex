@@ -1,0 +1,85 @@
+% Framework overview (two-column-wide figure). Needs tikz with arrows.meta, positioning, fit, calc.
+% Row widths are matched: every row spans from prompt.west to vid.east (about 14.7 cm).
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize, >={Stealth[length=1.8mm]},
+  thumb/.style={draw=black!25, inner sep=0.6pt},
+  lab/.style={font=\sffamily\scriptsize\bfseries, align=center, inner sep=1pt},
+  sub/.style={font=\sffamily\tiny, align=center, text=black!65, inner sep=0.5pt},
+  arr/.style={->, thick, black!60},
+  ext/.style={draw, rounded corners=2pt, align=left, text width=#1, inner sep=3pt,
+              font=\sffamily\tiny, minimum height=1.05cm},
+  resp/.style={draw, rounded corners=2pt, align=left, text width=3.39cm, inner sep=3pt,
+               font=\sffamily\tiny, minimum height=1.2cm, fill=green!7}]
+
+% ---------------- row 1: prompt -> specification -> assets -> video
+\node[draw, rounded corners=2pt, fill=yellow!12, text width=1.95cm, align=left, minimum height=2.25cm,
+      inner sep=3pt] (prompt) at (0,0)
+  {\textbf{Prompt}\\[3pt]\itshape ``A robot approaches a ball and kicks it, then does a celebratory backflip.''};
+
+\node[draw, rounded corners=2pt, fill=blue!6, text width=3.05cm, align=left, minimum height=2.25cm,
+      inner sep=3pt, right=0.32cm of prompt] (spec)
+  {\textbf{Scene specification}\\[2pt]
+   \ttfamily\tiny objects: robot (rigged), ball\\
+   robot left\_of ball\\
+   approach $\rightarrow$ kick $\rightarrow$\\
+   \hspace*{1em}custom ``backflip''\\
+   impact sound @ contact\\
+   camera: orbit 60$^\circ$\\
+   check: ball moves after kick};
+
+\node[thumb, right=0.32cm of spec]  (img)  {\includegraphics[width=1.95cm]{figures/ov_image.png}};
+\node[thumb, right=0.32cm of img]   (mesh) {\includegraphics[width=1.95cm]{figures/ov_mesh.png}};
+\node[thumb, right=0.32cm of mesh]  (rig)  {\includegraphics[width=1.95cm]{figures/ov_rig.png}};
+\node[thumb, right=0.32cm of rig, draw=black!60, line width=0.6pt] (vid)
+     {\includegraphics[width=1.95cm]{figures/ov_frame.png}};
+
+\foreach \a/\b in {prompt/spec, spec/img, img/mesh, mesh/rig, rig/vid} \draw[arr] (\a) -- (\b);
+
+\node[lab, above=1pt of img]  {Image};
+\node[lab, above=1pt of mesh] {3D mesh};
+\node[lab, above=1pt of rig]  {Skeleton + skin};
+\node[lab, above=1pt of vid]  {Video with sound};
+\node[sub, below=1pt of img]  {image model};
+\node[sub, below=1pt of mesh] {TripoSR $\cdot$ Kaggle T4};
+\node[sub, below=1pt of rig]  {UniRig $\cdot$ Kaggle T4};
+\node[sub, below=1pt of vid]  (vidsub) {Blender EEVEE + FFmpeg};
+\node[sub, below=1pt of prompt.south] {natural language};
+\node[sub, below=1pt of spec.south west, anchor=north west] {LLM, structured output};
+
+% ---------------- row 2: what builds and animates the scene
+\node[ext=3.95cm, fill=black!4, anchor=north west] (core) at ($(spec.south west)+(0.14,-0.72)$)
+  {\textbf{Deterministic core} (no LLM): scene-graph layout solver;
+   analytic motion (roll, bounce, kick, orbit, fly\ldots) with causal timing;
+   sound, speech and music anchored to animation events.};
+\node[ext=3.85cm, fill=blue!6, right=0.25cm of core] (coder)
+  {\textbf{Motion Coder} (Claude) writes \texttt{motion(p,\,ctx)}
+   $\rightarrow$ AST allow-list $\rightarrow$ isolated sandbox $\rightarrow$
+   241 samples checked $\rightarrow$ keyframes only.};
+\node[ext=3.23cm, fill=blue!6, right=0.25cm of coder] (cam)
+  {\textbf{Camera Agent} (Claude): 3 read tools and 1 write tool; previews framing, then
+   submits one of 7 moves.};
+\node[draw=black!45, dashed, rounded corners=3pt, inner sep=4pt, fit=(core)(coder)(cam)] (build) {};
+\node[sub, anchor=west, fill=white, inner sep=1.5pt] at ($(build.north west)+(0.15,0)$)
+  {\textbf{builds and animates the Blender scene}};
+
+\draw[arr] ($(spec.south)+(1.15,0)$) -- ($(spec.south |- build.north)+(1.15,0)$);
+\draw[arr] (coder.west) -- (core.east);
+\draw[arr] (build.north -| vid.south) -- (vidsub.south);
+
+% ---------------- row 3: the four responsibilities
+\node[resp, anchor=north west] (S) at ($(prompt.west |- build.south)+(0,-0.42)$)
+  {\textbf{\scriptsize SPECIFY}\\ One validated, closed-vocabulary specification is the single
+   source of truth. The LLM fills it; it never writes scene code.};
+\node[resp, right=0.18cm of S] (H)
+  {\textbf{\scriptsize HARNESS}\\ Nine agents, each with a tool allow-list, attempt limit and
+   timeout; every call, error and fallback is logged.};
+\node[resp, right=0.18cm of H] (V)
+  {\textbf{\scriptsize VERIFY}\\ Ten check groups on \emph{measured} data (Blender geometry and
+   camera, audio decoded from the MP4); tests, eval set, critic, human.};
+\node[resp, right=0.18cm of V] (C)
+  {\textbf{\scriptsize CONTROL}\\ Step and retry limits; USD caps checked before every paid
+   call; kill switch; fallbacks (cached mesh, primitive, still actor, auto camera).};
+
+% output is checked: dashed path from the video down to VERIFY
+\draw[->, thick, dashed, black!55] (vid.east) -- ++(0.28,0) |- ($(V.north)+(0,0.2)$) -- (V.north);
+\end{tikzpicture}

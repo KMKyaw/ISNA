@@ -1,30 +1,35 @@
-% CSC493 final project report -- ACM single-column (acmart, manuscript mode)
-\documentclass[manuscript,screen,nonacm]{acmart}
+% CSC493 final project report -- ACL Rolling Review (ARR) two-column format
+% Official ACL style files: https://github.com/acl-org/acl-style-files
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}   % non-anonymous, page numbers; use [review] for an anonymous ARR submission
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{itemsep=0pt,parsep=0pt,topsep=2pt,partopsep=0pt,leftmargin=*}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
 \usepackage{listings}
 \lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,frame=single,breaklines=true,
         keywordstyle=\bfseries,language=Python,showstringspaces=false}
-\settopmatter{printacmref=false,printccs=false,printfolios=true}
-\renewcommand\footnotetextcopyrightpermission[1]{}
 \newcommand{\code}[1]{\texttt{#1}}
 
-\begin{document}
-
 \title{End-to-End Audiovisual Generation Using Animatable 3D Assets}
-\subtitle{An agentic pipeline from a natural-language prompt to a verified, animated 3D video with sound\\
-CSC493 Information Systems \& Applications Class Project --- Final Report}
 
-\author{Kaung Myat Kyaw}
-\affiliation{%
-  \department{School of Information Technology}
-  \institution{King Mongkut's University of Technology Thonburi}
-  \city{Bangkok}
-  \country{Thailand}}
-\authornote{Student ID 69130700904. Sole team member.}
+\author{Kaung Myat Kyaw \\
+  School of Information Technology \\
+  King Mongkut's University of Technology Thonburi, Bangkok, Thailand \\
+  Student ID 69130700904 \\
+  CSC493 Information Systems \& Applications Class Project --- Final Report}
 
+\begin{document}
+\maketitle
 \begin{abstract}
 Text-to-video models synthesise every frame with a neural network, which makes objects drift,
 relations hard to control and correctness hard to check. We build the video inside an explicit 3D
@@ -48,17 +53,26 @@ our original grader, which had a matching bug). The failure was found by an LLM 
 re-run on the shipped code passed 26/26. The agent used 3 model calls and USD~0.03 per run.
 \end{abstract}
 
-\keywords{text-to-video, 3D scene generation, single-image reconstruction, auto-rigging, Blender,
-LLM agents, agentic engineering, verification, audiovisual synchronisation}
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/overview.tex}}
+\caption{Framework overview. A prompt becomes one validated scene specification (top left), which
+every stage reads. Images, meshes and skeletons are produced by existing models (top row; only
+TripoSR and UniRig use a GPU). A deterministic core builds and animates the Blender scene, and two
+Claude agents extend it: the Motion Coder writes new actions that run only in a sandbox, and the
+Camera Agent chooses the camera move through four least-privilege tools (middle row). The four
+engineering responsibilities apply across the pipeline (bottom row); the rendered video and its
+audio are measured against the specification (dashed arrow).}
+\label{fig:pipeline}
+\end{figure*}
 
-\maketitle
 
 %=====================================================================
 \section{Introduction}
 Recent systems generate video directly from text. Mora, for example, coordinates several
-generative models to synthesise and edit video \cite{mora}. Because every frame is regenerated,
+generative models to synthesise and edit video \citep{mora}. Because every frame is regenerated,
 such systems struggle to keep objects, spatial relations and the order of actions consistent over
-time. Benchmarks such as VBench \cite{vbench} and T2V-CompBench \cite{t2vcomp} measure exactly
+time. Benchmarks such as VBench \citep{vbench} and T2V-CompBench \citep{t2vcomp} measure exactly
 these weaknesses.
 
 An alternative is to make the video the way an animator would:
@@ -69,8 +83,8 @@ An alternative is to make the video the way an animator would:
 \item render with a conventional engine
 \end{itemize}
 SceneCraft showed that a language model can turn a description into a scene graph and Blender code
-\cite{scenecraft}. TripoSR reconstructs a mesh from a single image in under a second
-\cite{triposr}. UniRig predicts skeletons and skinning weights for arbitrary meshes \cite{unirig}.
+\citep{scenecraft}. TripoSR reconstructs a mesh from a single image in under a second
+\citep{triposr}. UniRig predicts skeletons and skinning weights for arbitrary meshes \citep{unirig}.
 
 This project asks whether these parts can be joined into one \emph{controlled} pipeline that goes
 from an open-ended prompt to a short, low-poly, animated video with synchronised sound, and whose
@@ -105,27 +119,27 @@ failure analysis and an audited budget.
 %=====================================================================
 \section{Related Work}
 \paragraph{Neural video generation.}
-Mora is a multi-agent framework for general video generation \cite{mora}. It shares our multi-agent
-structure but synthesises pixels with learned video models. VBench \cite{vbench} and
-T2V-CompBench \cite{t2vcomp} evaluate such models on consistency and compositionality: object
+Mora is a multi-agent framework for general video generation \citep{mora}. It shares our multi-agent
+structure but synthesises pixels with learned video models. VBench \citep{vbench} and
+T2V-CompBench \citep{t2vcomp} evaluate such models on consistency and compositionality: object
 binding, spatial relations, motion and action order. These are the properties an explicit 3D scene
 gives us by construction.
 
 \paragraph{LLM-driven 3D scenes.}
 SceneCraft turns text into a scene graph and then into Blender Python code, refining the layout
-with visual feedback \cite{scenecraft}. We borrow the scene-graph idea, but the model never writes
+with visual feedback \citep{scenecraft}. We borrow the scene-graph idea, but the model never writes
 scene code. It fills a schema, and a deterministic solver places objects. Our only LLM-written
 code (Section~\ref{sec:custom}) is a pure numeric function run in a sandbox.
 
 \paragraph{Assets.}
-SDXL-class models generate object images \cite{sdxl}. TripoSR reconstructs a textured mesh from a
-single image with a feed-forward triplane model \cite{triposr}. UniRig \cite{unirig} and Puppeteer
-\cite{puppeteer} predict skeletons and skinning weights for static meshes.
+SDXL-class models generate object images \citep{sdxl}. TripoSR reconstructs a textured mesh from a
+single image with a feed-forward triplane model \citep{triposr}. UniRig \citep{unirig} and Puppeteer
+\citep{puppeteer} predict skeletons and skinning weights for static meshes.
 
 \paragraph{Audio.}
-AudioGen \cite{audiogen} and MusicGen \cite{musicgen} generate sound effects and music from text.
+AudioGen \citep{audiogen} and MusicGen \citep{musicgen} generate sound effects and music from text.
 Our components sit behind tool interfaces so that such models, or a compact language model such as
-Qwen2.5-Coder \cite{qwencoder}, can replace the current ones.
+Qwen2.5-Coder \citep{qwencoder}, can replace the current ones.
 
 %=====================================================================
 \section{System Overview}
@@ -142,35 +156,6 @@ source of truth for every agent. It holds:
 Unknown values are rejected at validation time, and every cross-reference (actor, target, linked
 sound) is checked.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[node distance=3.5mm and 4mm,
-  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,minimum height=9mm,text width=24mm,fill=white},
-  llm/.style={box,fill=blue!8},gpu/.style={box,fill=orange!12},det/.style={box,fill=gray!8},
-  ar/.style={-{Stealth[length=2mm]},thick}]
-\node[llm] (p) {Scene Planner\\\scriptsize LLM, structured output};
-\node[box,right=of p] (a) {Asset Generation\\\scriptsize image model};
-\node[gpu,right=of a] (r) {Reconstruction\\\scriptsize TripoSR, Kaggle T4};
-\node[gpu,right=of r] (g) {Rigging\\\scriptsize UniRig, Kaggle T4};
-\node[det,below=of g] (l) {Layout\\\scriptsize scene-graph solver};
-\node[llm,left=of l] (m) {Motion Coder\\\scriptsize Claude + sandbox};
-\node[det,left=of m] (an) {Animation\\\scriptsize analytic motion};
-\node[det,left=of an] (au) {Audio\\\scriptsize event-anchored};
-\node[llm,below=of au] (c) {Camera Agent\\\scriptsize Claude, 4 tools};
-\node[det,right=of c] (b) {Blender build\\\scriptsize EEVEE render, .blend};
-\node[det,right=of b] (f) {FFmpeg\\\scriptsize H.264 + AAC};
-\node[det,right=of f] (v) {Verification\\\scriptsize 10 measured groups};
-\draw[ar] (p)--(a); \draw[ar] (a)--(r); \draw[ar] (r)--(g); \draw[ar] (g)--(l);
-\draw[ar] (l)--(m); \draw[ar] (m)--(an); \draw[ar] (an)--(au); \draw[ar] (au)--(c);
-\draw[ar] (c)--(b); \draw[ar] (b)--(f); \draw[ar] (f)--(v);
-\end{tikzpicture}
-\caption{Implemented pipeline. Blue: LLM reasoning. Orange: cloud GPU (Kaggle T4). Grey:
-deterministic code. The language and image models are reached through APIs. Only reconstruction
-and rigging need a GPU.}
-\label{fig:pipeline}
-\Description{A flow diagram of twelve stages from Scene Planner to Verification.}
-\end{figure}
-
 \paragraph{Agents and harness.}
 Every agent declares its role, whether it uses an LLM, an allow-list of tools, an attempt limit and
 a timeout. The base class raises \code{ToolPermissionError} for any tool outside the list. Every
@@ -180,11 +165,11 @@ Table~\ref{tab:agents} lists the agents. Only three of them reason with an LLM: 
 motion coder and the camera agent. A fourth, verification, can optionally call a vision judge.
 Anything that is later checked geometrically is computed deterministically on purpose.
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Agents, their tools, and whether they use LLM reasoning.}
 \label{tab:agents}
 \footnotesize
-\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
 \toprule
 Agent & Allowed tools & LLM \\
 \midrule
@@ -199,7 +184,7 @@ Camera Agent & \code{get\_scene\_brief}, \code{get\_motion\_envelope}, \code{pre
 Verification & \code{ffprobe}, \code{decode\_audio}, \code{vlm\_judge} (opt-in) & optional judge \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
 %=====================================================================
 \section{Method}
@@ -369,7 +354,7 @@ pattern and report both scores.
 after correcting the rationale-matching bug.}
 \label{tab:cameval}
 \footnotesize
-\begin{tabular}{@{}lrr@{}}
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
 \toprule
 Stage & Runs & Passed \\
 \midrule
@@ -380,7 +365,7 @@ Blender re-render of C01--C12 choices (camera group + visibility) & 12 & 12 \\
 All 26 cases once, after the camera-planner change & 26 & 26 \\
 Blender re-render of those 26 choices & 26 & 26 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \paragraph{Control.}
@@ -467,16 +452,15 @@ objects are framed by their rotated box. Together they cut the orbit radius from
 7.4\,m. Five motion-code requests cost USD~0.11 in total. All seven camera moves were re-measured
 in Blender after the change, and all passed.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/backflip_strip.png}\\[2pt]
-\includegraphics[width=\linewidth]{figures/zigzag_strip.png}
+\includegraphics[width=\textwidth]{figures/backflip_strip.png}\\[2pt]
+\includegraphics[width=\textwidth]{figures/zigzag_strip.png}
 \caption{Frames from the two demos, as rendered in the MP4s. Top, 5.1--6.6\,s: the LLM-written
 backflip (crouch, 0.8\,m jump, full backward turn, landing) under the orbiting camera. Bottom,
 0.5--3.6\,s: the LLM-written zig-zag hops towards the cube while the camera cranes up.}
 \label{fig:demos}
-\Description{Two strips of five frames: a robot doing a backflip, and a red ball hopping towards a blue cube.}
-\end{figure}
+\end{figure*}
 
 
 \subsection{Resources}
@@ -493,7 +477,16 @@ Kaggle queueing and EEVEE rendering on a laptop (0.4--1.7\,s per frame). API spe
 \end{itemize}
 
 %=====================================================================
-\section{Limitations and Future Work}
+\section{Conclusion}
+Building the video in an explicit 3D scene turns many hard generative problems into checkable
+engineering ones. Relations, order, timing and synchronisation become properties we can
+\emph{measure} on Blender's geometry and the decoded audio. Treating each component as an agent
+with a specification, a least-privilege harness, layered verification and hard limits made the
+system both extensible and auditable. An LLM may write motion code, but only inside a sandbox. An
+LLM may direct the camera, but only through four tools, and its one real failure was found by a
+critic and fixed with a measurable effect.
+
+\section*{Limitations}
 \begin{itemize}
 \item \textbf{Assets.} Single-view reconstruction is lumpy for smooth shapes and skewed the round
 table's top, and no current check detects shape errors. Rigid meshes cannot spin wheels or rotors.
@@ -504,53 +497,23 @@ bones.
 \item \textbf{Camera agent.} It cannot aim at one object or express descending and compound
 moves. The framing check is weak evidence, because the planner frames everything by design.
 \item \textbf{Scale.} The test set is small, so no statistical claim is made about open-ended
-prompts. Low-resource, CPU-only operation (objective~(e) of the proposal) was not pursued: the
-system relies on cloud APIs and a cloud GPU.
+prompts. The system relies on cloud APIs for language and images and on a cloud GPU for
+reconstruction and rigging.
 \end{itemize}
 
-%=====================================================================
-\section{Conclusion}
-Building the video in an explicit 3D scene turns many hard generative problems into checkable
-engineering ones. Relations, order, timing and synchronisation become properties we can
-\emph{measure} on Blender's geometry and the decoded audio. Treating each component as an agent
-with a specification, a least-privilege harness, layered verification and hard limits made the
-system both extensible and auditable. An LLM may write motion code, but only inside a sandbox. An
-LLM may direct the camera, but only through four tools, and its one real failure was found by a
-critic and fixed with a measurable effect.
+\paragraph{Future work.} A human rating study and a side-by-side comparison with a text-to-video
+model on the same prompts; a shape-fidelity check; custom actions that drive bones; and a camera
+agent that can aim at one object.
 
-\paragraph{Use of AI tools.}
+\section*{Use of AI Assistants}
 The design decisions, the accounts and budget authorisations, and the review of all results are
 the student's own. The implementation, debugging and documentation were produced with an AI coding
 assistant (Claude Code) under the student's direction.
 
-\paragraph{Artifacts.}
+\section*{Code and Data}
 Code, scene specifications, evaluation sets, logs and sample videos:
 \url{https://github.com/KMKyaw/ISNA} (private; access on request). Demonstration videos: \url{https://youtu.be/QxFZYbSbEGI}.
 
-\bibliographystyle{ACM-Reference-Format}
-\begin{thebibliography}{11}
-\bibitem{mora} Zhengqing Yuan, Yixin Liu, Yihan Cao, Weixiang Sun, Haolong Jia, Ruoxi Chen, et al. 2024.
-Mora: Enabling Generalist Video Generation via a Multi-Agent Framework. arXiv:2403.13248.
-\bibitem{scenecraft} Ziniu Hu, Ahmet Iscen, Aashi Jain, Thomas Kipf, Yisong Yue, David A. Ross, et al. 2024.
-SceneCraft: An LLM Agent for Synthesizing 3D Scenes as Blender Code. In \emph{ICML}, 19252--19282.
-\bibitem{triposr} Dmitry Tochilkin, David Pankratz, Zexiang Liu, Zixuan Huang, Adam Letts, Yangguang Li, et al. 2024.
-TripoSR: Fast 3D Object Reconstruction from a Single Image. arXiv:2403.02151.
-\bibitem{sdxl} Dustin Podell, Zion English, Kyle Lacey, Andreas Blattmann, Tim Dockhorn, Jonas M\"uller, et al. 2024.
-SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis. In \emph{ICLR}.
-\bibitem{unirig} Jia-Peng Zhang, Cheng-Feng Pu, Meng-Hao Guo, Yan-Pei Cao, and Shi-Min Hu. 2025.
-One Model to Rig Them All: Diverse Skeleton Rigging with UniRig. \emph{ACM Trans. Graph.} 44, 4, 1--18.
-\bibitem{puppeteer} Chaoyue Song, Xiu Li, Fan Yang, Zhongcong Xu, Jiacheng Wei, Fayao Liu, et al. 2025.
-Puppeteer: Rig and Animate Your 3D Models. In \emph{NeurIPS} 38, 72152--72184.
-\bibitem{qwencoder} Binyuan Hui, Jian Yang, Zeyu Cui, Jiaxi Yang, Dayiheng Liu, Lei Zhang, et al. 2024.
-Qwen2.5-Coder Technical Report. arXiv:2409.12186.
-\bibitem{audiogen} Felix Kreuk, Gabriel Synnaeve, Adam Polyak, Uriel Singer, Alexandre D\'efossez, Jade Copet, et al. 2022.
-AudioGen: Textually Guided Audio Generation. arXiv:2209.15352.
-\bibitem{musicgen} Jade Copet, Felix Kreuk, Itai Gat, Tal Remez, David Kant, Gabriel Synnaeve, et al. 2023.
-Simple and Controllable Music Generation. In \emph{NeurIPS} 36, 47704--47720.
-\bibitem{vbench} Ziqi Huang, Yinan He, Jiashuo Yu, Fan Zhang, Chenyang Si, Yuming Jiang, et al. 2024.
-VBench: Comprehensive Benchmark Suite for Video Generative Models. In \emph{CVPR}. arXiv:2311.17982.
-\bibitem{t2vcomp} Kaiyue Sun, Kaiyi Huang, Xian Liu, Yue Wu, Zihan Xu, Zhenguo Li, and Xihui Liu. 2024.
-T2V-CompBench: A Comprehensive Benchmark for Compositional Text-to-Video Generation. arXiv:2407.14505.
-\end{thebibliography}
+\bibliography{references}
 
 \end{document}
