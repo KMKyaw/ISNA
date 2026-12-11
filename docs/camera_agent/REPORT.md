@@ -111,7 +111,7 @@ Run folders: `outputs/camera_agent_eval/<timestamp>/` (results.json, per-case tr
 | **Tests** | 56 offline unit tests (pytest), including a fake Claude client that tests the harness: preview-before-submit, tool blocking, step limit, budget stop, kill switch; plus Blender's measured camera checks (orbit sweep, dolly distance, crane elevation, fixed pan position) and visibility on every frame | Whether the choice is *right* for the prompt. A crane for a descending shot passes every test (C25). Tests check the mechanism, not the judgement. |
 | **Evaluation set** | 26 cases × 3 runs with expected results, graded independently of the agent's self-report | Only what someone thought to write down. It also inherits the grader's own errors (the phrase-match bug), and with 3 runs per case it cannot see rare (< ~5%) mistakes. |
 | **Critic** | A separate Claude call at high effort ([`scripts/critic_camera_agent.py`](../../scripts/critic_camera_agent.py), $0.12) red-teamed the agent's prompt, tools and existing cases. It proposed 8 new cases; I reviewed them and added all 8. It found the one real failure (C25). | Its blind spots overlap the agent's, being the same model family. It proposes cases and expectations but cannot judge the *visual* result, because it never sees a frame. |
-| **Human** | I reviewed the critic's cases before adding them, read the failing traces, and watched the rendered demo videos | Does not scale: I can check a handful of videos, not 157 runs. Taste also varies (is a 45° or a 90° orbit "slow"?). |
+| **Human** | I reviewed the critic's cases before adding them, read the failing traces, and watched the rendered demo videos | Does not scale: I can check a handful of videos, not 183 runs. Taste also varies (is a 45° or a 90° orbit "slow"?). |
 
 ## (d) Control
 
@@ -135,8 +135,8 @@ its `usage` field. Each entry is also appended to `outputs/claude_usage.jsonl`.
 |---|---|---|
 | Model calls per run | 6 | **3 in every run**: read both briefs, preview, submit. 178 runs needed one preview and 5 needed two. |
 | Cost per run | $0.20 | mean **$0.032**, max **$0.036**, min $0.030 |
-| Input tokens per run | (bounded by step limit) | mean 6,306, max 6,873 |
-| Output tokens per run | 3,000 per call | mean 357 per run; the most in one call was 243 |
+| Input tokens per run | (bounded by step limit) | mean 6,307, max 6,873 |
+| Output tokens per run | 3,000 per call | mean 358 per run (max 486); the most in one call was 243 |
 | Worst-case pre-check (largest) | — | $0.072 per call, checked before sending; never close to the cap |
 | Total, camera agent | — | **549 calls, $5.93** |
 | Total, all Claude use (+ critic $0.12, motion coder $0.11) | $50 | **555 calls, $6.16** (12.3% of the cap) |
