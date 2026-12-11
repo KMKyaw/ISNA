@@ -14,7 +14,7 @@ prompt → Scene Planner (LLM, structured outputs) → validated scene graph
 ```
 
 See `docs/architecture.md` (design), `docs/implementation.md` (details and shims),
-`docs/evaluation.md` (measured results), `docs/progress_report.md`, `docs/presentation_outline.md`.
+`docs/evaluation.md` (measured results).
 
 ## New in December 2026: LLM-written actions, camera moves, Claude camera agent
 

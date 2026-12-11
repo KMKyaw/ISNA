@@ -18,12 +18,10 @@ docs/evidence/views/*_image.png
 kaggle/rig_inputs_staging/
 kaggle/push_staging_*/
 
-# LaTeX build files
-report/*.aux
-report/*.log
-report/*.fls
-report/*.fdb_latexmk
-report/*.out
-report/*.synctex.gz
-report/*.bbl
-report/*.blg
+# Report, slides and presentation material are kept out of the repo (code only)
+report/
+docs/presentation_outline.md
+docs/presentation_transcript.md
+docs/progress_report.md
+docs/KM_CSC493_progress_report.pdf
+docs/camera_agent/ANSWER.md
