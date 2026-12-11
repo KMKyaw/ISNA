@@ -1,13 +1,11 @@
-% CSC493 final project report -- ACL Rolling Review (ARR) two-column format
-% Official ACL style files: https://github.com/acl-org/acl-style-files
+% CSC493 final project report -- standard LaTeX article class, no template
 \documentclass[11pt]{article}
-\usepackage[preprint]{acl}   % non-anonymous, page numbers; use [review] for an anonymous ARR submission
-\usepackage{times}
-\usepackage{latexsym}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
-\usepackage{inconsolata}
+\usepackage[numbers]{natbib}
+\usepackage{url}
+\usepackage{hyperref}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -24,9 +22,11 @@
 
 \author{Kaung Myat Kyaw \\
   School of Information Technology \\
-  King Mongkut's University of Technology Thonburi, Bangkok, Thailand \\
+  King Mongkut's University of Technology Thonburi \\
+  Bangkok, Thailand \\
   Student ID 69130700904 \\
-  CSC493 Information Systems \& Applications Class Project --- Final Report}
+  CSC493 Information Systems \& Applications \\
+  Class Project --- Final Report}
 
 \begin{document}
 \maketitle
@@ -53,7 +53,7 @@ our original grader, which had a matching bug). The failure was found by an LLM 
 re-run on the shipped code passed 26/26. The agent used 3 model calls and USD~0.03 per run.
 \end{abstract}
 
-\begin{figure*}[t]
+\begin{figure}[!ht]
 \centering
 \resizebox{\textwidth}{!}{\input{figures/overview.tex}}
 \caption{Framework overview. A prompt becomes one validated scene specification (top left), which
@@ -64,7 +64,7 @@ Camera Agent chooses the camera move through four least-privilege tools (middle 
 engineering responsibilities apply across the pipeline (bottom row); the rendered video and its
 audio are measured against the specification (dashed arrow).}
 \label{fig:pipeline}
-\end{figure*}
+\end{figure}
 
 
 %=====================================================================
@@ -165,7 +165,7 @@ Table~\ref{tab:agents} lists the agents. Only three of them reason with an LLM: 
 motion coder and the camera agent. A fourth, verification, can optionally call a vision judge.
 Anything that is later checked geometrically is computed deterministically on purpose.
 
-\begin{table*}[t]
+\begin{table}[t]
 \caption{Agents, their tools, and whether they use LLM reasoning.}
 \label{tab:agents}
 \footnotesize
@@ -184,7 +184,7 @@ Camera Agent & \code{get\_scene\_brief}, \code{get\_motion\_envelope}, \code{pre
 Verification & \code{ffprobe}, \code{decode\_audio}, \code{vlm\_judge} (opt-in) & optional judge \\
 \bottomrule
 \end{tabularx}
-\end{table*}
+\end{table}
 
 %=====================================================================
 \section{Method}
@@ -354,7 +354,7 @@ pattern and report both scores.
 after correcting the rationale-matching bug.}
 \label{tab:cameval}
 \footnotesize
-\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}
 \toprule
 Stage & Runs & Passed \\
 \midrule
@@ -452,7 +452,7 @@ objects are framed by their rotated box. Together they cut the orbit radius from
 7.4\,m. Five motion-code requests cost USD~0.11 in total. All seven camera moves were re-measured
 in Blender after the change, and all passed.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/backflip_strip.png}\\[2pt]
 \includegraphics[width=\textwidth]{figures/zigzag_strip.png}
@@ -460,7 +460,7 @@ in Blender after the change, and all passed.
 backflip (crouch, 0.8\,m jump, full backward turn, landing) under the orbiting camera. Bottom,
 0.5--3.6\,s: the LLM-written zig-zag hops towards the cube while the camera cranes up.}
 \label{fig:demos}
-\end{figure*}
+\end{figure}
 
 
 \subsection{Resources}
@@ -514,6 +514,7 @@ assistant (Claude Code) under the student's direction.
 Code, scene specifications, evaluation sets, logs and sample videos:
 \url{https://github.com/KMKyaw/ISNA} (private; access on request). Demonstration videos: \url{https://youtu.be/QxFZYbSbEGI}.
 
+\bibliographystyle{plainnat}
 \bibliography{references}
 
 \end{document}
